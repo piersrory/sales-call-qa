@@ -31,7 +31,10 @@ CHEAP, STRONG = "claude-haiku-5-5", "claude-sonnet-5-5"
 
 def load_labels() -> dict[tuple[str, str], Verdict]:
     with open(REPO_ROOT / "data" / "labels.csv") as f:
-        return {(r["call_id"], r["criterion"]): Verdict(r["expected"]) for r in csv.DictReader(f)}
+        return {
+            (r["call_id"], r["criterion"]): Verdict(r["expected"])
+            for r in csv.DictReader(f)
+        }
 
 
 def load_run(model: str, version: str) -> dict[str, AssessmentRecord]:
@@ -44,7 +47,9 @@ def load_run(model: str, version: str) -> dict[str, AssessmentRecord]:
 
 def cost(record: AssessmentRecord, model: str) -> float:
     input_price, output_price = PRICES[model]
-    return (record.input_tokens * input_price + record.output_tokens * output_price) / 1_000_000
+    return (
+        record.input_tokens * input_price + record.output_tokens * output_price
+    ) / 1_000_000
 
 
 @dataclass
@@ -102,7 +107,9 @@ class Score:
         return self.caught / flagged if flagged else None
 
 
-def score(run: Run, labels: dict[tuple[str, str], Verdict], criterion: str | None = None) -> Score:
+def score(
+    run: Run, labels: dict[tuple[str, str], Verdict], criterion: str | None = None
+) -> Score:
     """Breach-catching score for the whole run, or for one criterion."""
     s = Score()
     for call_id, record in run.records.items():
@@ -142,6 +149,20 @@ def quotes_found(run: Run) -> float:
     return sum(checked) / len(checked)
 
 
+def wilson(successes: int, n: int, z: float = 1.96) -> tuple[float, float] | None:
+    """Wilson score interval for a proportion, 95% confidence by default."""
+    if n == 0:
+        return None
+    p = successes / n
+    denominator = 1 + z**2 / n
+    centre = p + z**2 / (2 * n)
+    margin = z * ((p * (1 - p) + z**2 / (4 * n)) / n) ** 0.5
+    low = (centre - margin) / denominator
+    high = (centre + margin) / denominator
+    # Floating-point rounding can land a hair outside 0 to 1 (e.g. 1.0000000000000002 for 5/5)
+    return max(0.0, low), min(1.0, high)
+
+
 def pct(value: float | None) -> str:
     return "–" if value is None else f"{value:.0%}"
 
@@ -173,27 +194,43 @@ def report(runs: list[Run], labels: dict[tuple[str, str], Verdict]) -> str:
             f"| {statistics.median(run.seconds.values()):.1f} |"
         )
 
-    out += ["", "| Rubric item | " + " | ".join(f"Recall ({r.name}) | Precision ({r.name})" for r in runs) + " |"]
+    out += [
+        "",
+        "| Rubric item | "
+        + " | ".join(f"Recall ({r.name}) | Precision ({r.name})" for r in runs)
+        + " |",
+    ]
     out.append("|---|" + "---|---|" * len(runs))
     for criterion in RUBRIC:
         cells = []
         for run in runs:
             s = score(run, labels, criterion.id)
-            cells += [f"{pct(s.recall)} ({s.caught}/{s.caught + s.missed})",
-                      f"{pct(s.precision)} ({s.caught}/{s.caught + s.false_alarms})"]
+            cells += [
+                f"{pct(s.recall)} ({s.caught}/{s.caught + s.missed})",
+                f"{pct(s.precision)} ({s.caught}/{s.caught + s.false_alarms})",
+            ]
         out.append(f"| {criterion.id} | " + " | ".join(cells) + " |")
 
     for run in runs:
         lines = disagreements(run, labels)
         out += ["", f"Disagreements with the answer key, {run.name}: {len(lines)}"]
         if lines:
-            out += ["", "| Call | Criterion | Expected | Got | At | Reason |", "|---|---|---|---|---|---|", *lines]
+            out += [
+                "",
+                "| Call | Criterion | Expected | Got | At | Reason |",
+                "|---|---|---|---|---|---|",
+                *lines,
+            ]
     return "\n".join(out)
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Score saved assessments against data/labels.csv.")
-    parser.add_argument("--version", default="v1", help="prompt version to score (default v1)")
+    parser = argparse.ArgumentParser(
+        description="Score saved assessments against data/labels.csv."
+    )
+    parser.add_argument(
+        "--version", default="v1", help="prompt version to score (default v1)"
+    )
     args = parser.parse_args()
 
     labels = load_labels()
@@ -203,7 +240,9 @@ def main() -> None:
         if (ASSESSMENTS_DIR / model / args.version).is_dir()
     }
     if not runs:
-        raise SystemExit(f"No saved assessments for prompt {args.version} in {ASSESSMENTS_DIR}")
+        raise SystemExit(
+            f"No saved assessments for prompt {args.version} in {ASSESSMENTS_DIR}"
+        )
     ordered = list(runs.values())
     if CHEAP in runs and STRONG in runs:
         ordered.append(recheck_run(runs[CHEAP], runs[STRONG], args.version))
