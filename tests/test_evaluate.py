@@ -1,6 +1,6 @@
 import pytest
 
-from sales_call_qa.evaluate import wilson
+from sales_call_qa.evaluate import rate, wilson
 
 
 @pytest.mark.parametrize(
@@ -24,3 +24,12 @@ def test_wilson_stays_between_0_and_1(successes, n):
 
 def test_wilson_with_no_data_is_none():
     assert wilson(0, 0) is None
+
+
+def test_rate_shows_share_counts_and_interval():
+    assert rate(38, 46) == "83% (38/46, 69–91%)"
+    assert rate(38, 38) == "100% (38/38, 91–100%)"
+
+
+def test_rate_with_no_data_is_a_dash():
+    assert rate(0, 0) == "–"

@@ -167,6 +167,15 @@ def pct(value: float | None) -> str:
     return "–" if value is None else f"{value:.0%}"
 
 
+def rate(successes: int, n: int) -> str:
+    """A rate with its counts and 95% interval, e.g. '83% (38/46, 69–91%)'."""
+    interval = wilson(successes, n)
+    if interval is None:
+        return "–"
+    low, high = interval
+    return f"{successes / n:.0%} ({successes}/{n}, {low * 100:.0f}–{high:.0%})"
+
+
 def disagreements(run: Run, labels: dict[tuple[str, str], Verdict]) -> list[str]:
     """Every verdict that differs from the answer key: the ones to read before changing the prompt."""
     lines = []
@@ -188,8 +197,8 @@ def report(runs: list[Run], labels: dict[tuple[str, str], Verdict]) -> str:
     for run in runs:
         s = score(run, labels)
         out.append(
-            f"| {run.name} | {len(run.records)} | {pct(s.recall)} ({s.caught}/{s.caught + s.missed}) "
-            f"| {pct(s.precision)} ({s.caught}/{s.caught + s.false_alarms}) | {pct(na_accuracy(run, labels))} "
+            f"| {run.name} | {len(run.records)} | {rate(s.caught, s.caught + s.missed)} "
+            f"| {rate(s.caught, s.caught + s.false_alarms)} | {pct(na_accuracy(run, labels))} "
             f"| {pct(quotes_found(run))} | ${statistics.mean(run.costs.values()):.4f} "
             f"| {statistics.median(run.seconds.values()):.1f} |"
         )
@@ -205,10 +214,7 @@ def report(runs: list[Run], labels: dict[tuple[str, str], Verdict]) -> str:
         cells = []
         for run in runs:
             s = score(run, labels, criterion.id)
-            cells += [
-                f"{pct(s.recall)} ({s.caught}/{s.caught + s.missed})",
-                f"{pct(s.precision)} ({s.caught}/{s.caught + s.false_alarms})",
-            ]
+            cells += [rate(s.caught, s.caught + s.missed), rate(s.caught, s.caught + s.false_alarms)]
         out.append(f"| {criterion.id} | " + " | ".join(cells) + " |")
 
     for run in runs:
