@@ -6,9 +6,9 @@ Automated QA for life insurance sales calls: Claude checks every call against a 
 
 | Set-up | Breaches caught (recall) | Flags that were real (precision) | Quotes verified | Cost per call | Seconds per call |
 |---|---|---|---|---|---|
-| **Claude Haiku 5.5, prompt v2 (chosen)** | **100%** (38/38) | **83%** (38/46) | 98% | $0.0015 | 9.8 |
+| **Claude Haiku 5.5, prompt v2 (chosen)** | **100%** (38/38, 91–100%) | **83%** (38/46, 69–91%) | 98% | $0.0015 | 9.8 |
 
-Measured on 40 fake calls with 38 planted breaches. The full comparison is under [Results](#results).
+Measured on 40 fake calls with 38 planted breaches. Ranges are 95% confidence intervals: with 38 breaches, catching all 38 shows recall is at least 91%, not that it's 100%. The full comparison is under [Results](#results).
 
 ## Why
 
@@ -44,12 +44,14 @@ flowchart LR
 
 | Run | Recall | Precision | n/a accuracy | Quotes verified | Cost per call | Seconds per call |
 |---|---|---|---|---|---|---|
-| Haiku 5.5, v1 | 100% (38/38) | 59% (38/64) | 87% | 98% | $0.0016 | 10.6 |
-| Sonnet 5.5, v1 | 97% (37/38) | 70% (37/53) | 91% | 100% | $0.0162 | 6.4 |
-| Haiku, with Sonnet re-checking the calls Haiku flags, v1 | 97% (37/38) | 71% (37/52) | 91% | 100% | $0.0151 | 16.8 |
-| **Haiku 5.5, v2** | **100%** (38/38) | **83%** (38/46) | 90% | 98% | $0.0015 | 9.8 |
+| Haiku 5.5, v1 | 100% (38/38, 91–100%) | 59% (38/64, 47–71%) | 87% | 98% | $0.0016 | 10.6 |
+| Sonnet 5.5, v1 | 97% (37/38, 87–100%) | 70% (37/53, 56–80%) | 91% | 100% | $0.0162 | 6.4 |
+| Haiku, with Sonnet re-checking the calls Haiku flags, v1 | 97% (37/38, 87–100%) | 71% (37/52, 58–82%) | 91% | 100% | $0.0151 | 16.8 |
+| **Haiku 5.5, v2** | **100%** (38/38, 91–100%) | **83%** (38/46, 69–91%) | 90% | 98% | $0.0015 | 9.8 |
 
 Recall matters most here: a missed breach is the expensive mistake. Precision matters next: too many false alarms and reviewers stop trusting the flags. Costs use Anthropic's list prices as of October 2026.
+
+**How sure these are.** The ranges are 95% Wilson intervals. Haiku's and Sonnet's recall ranges almost completely overlap, so one missed breach in 38 doesn't show Sonnet is worse at catching breaches; the case for Haiku is the tenfold cost difference. Precision from v1 to v2 barely overlaps (47–71% against 69–91%), so that improvement is very likely real. Each rubric item has only four or five planted breaches, where five out of five shows only that recall is at least 57%, so the table below shows where false alarms come from but can't rank the items.
 
 ### By rubric item (Haiku, v1 → v2)
 
@@ -110,7 +112,7 @@ Run `uv run evaluate` (or `--version v2`) to regenerate these tables and list ev
 
 ## What I'd do next with real data
 
-- Replace the made-up rubric with the criteria the compliance team already uses, have reviewers label a sample of real calls against them, and re-measure recall and precision per item.
+- Replace the made-up rubric with the criteria the compliance team already uses, have reviewers label a sample of real calls against them, and re-measure recall and precision per item. Showing at least 90% recall on every item needs about 35 breaches per item, against four or five now.
 - Agree with compliance whether money worries alone count as vulnerability; it's where most remaining false alarms are, and it's a rubric question before it's a model question.
 - Add a review step where reviewers agree with or overturn each flag, and feed overturned verdicts back as new labels.
 - Strengthen redaction with names mentioned during the call and a test set of names from every market, and switch the webhook to HMAC signatures.
