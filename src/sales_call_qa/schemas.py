@@ -51,6 +51,10 @@ class ItemVerdict(BaseModel):
     evidence: str  # exact words from the transcript
     timestamp: str  # mm:ss of the evidence
     reason: str  # one sentence
+    # After the reason, so the model weighs the evidence before saying how sure it is
+    confidence: int = Field(
+        description="How likely the verdict is to be correct, from 0 to 100"
+    )
 
 
 class Assessment(BaseModel):
@@ -64,6 +68,8 @@ class CheckedVerdict(ItemVerdict):
     evidence_verified: (
         bool | None
     )  # None when there's no evidence to check (market n/a rows)
+    # None for market n/a rows (code, not the model, decided those) and runs before v3
+    confidence: int | None = None
 
 
 class AssessmentRecord(BaseModel):

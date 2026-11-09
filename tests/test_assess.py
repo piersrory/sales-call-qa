@@ -14,7 +14,7 @@ from sales_call_qa.schemas import Assessment, ItemVerdict, Verdict
 def model_answer(call) -> Assessment:
     """A stand-in for Claude's reply: a pass for every criterion it was asked about."""
     return Assessment(verdicts=[
-        ItemVerdict(criterion=c.id, verdict=Verdict.PASS, evidence="...", timestamp="00:00", reason="...")
+        ItemVerdict(criterion=c.id, verdict=Verdict.PASS, evidence="...", timestamp="00:00", reason="...", confidence=90)
         for c in PACK.applicable(call)
     ])
 
@@ -42,7 +42,7 @@ QUOTE = "just letting you know this call is recorded"  # said by the agent at 00
 def honest_answer() -> Assessment:
     """Every criterion asked about, each quoting real words with the right timestamp."""
     return Assessment(verdicts=[
-        ItemVerdict(criterion=c.id, verdict=Verdict.PASS, evidence=QUOTE, timestamp="00:00", reason="...")
+        ItemVerdict(criterion=c.id, verdict=Verdict.PASS, evidence=QUOTE, timestamp="00:00", reason="...", confidence=90)
         for c in PACK.applicable(CALL)
     ])
 
@@ -99,3 +99,9 @@ def test_an_invented_quote_is_flagged_not_dropped():
     assert len(verdicts) == len(answer.verdicts)  # kept, so it's counted and reviewed
     assert verdicts[0].evidence_verified is False
     assert all(v.evidence_verified for v in verdicts[1:])
+
+
+def test_a_confidence_outside_0_to_100_is_caught():
+    answer = honest_answer()
+    answer.verdicts[0].confidence = 850
+    assert any("confidence outside" in p for p in check_assessment(CALL, answer))

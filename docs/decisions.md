@@ -22,6 +22,15 @@ Short records of design choices: what was decided, why, and what was left for la
 
 **Left for later.**
 - `assess.py` still takes `DEFAULT_MODEL`, `MAX_ATTEMPTS` and `fallback_options` from `generate_calls.py`, which is a pack tool. They belong in a small toolkit module.
-- The n/a rows added by `with_market_rows` say "Doesn't apply in the {market} market", which is domain wording. Change it with v3.
 - `Call` and `Turn` are still call-shaped. A domain that isn't a conversation would need a more general input type.
 - The data stays in `data/` rather than moving under the pack.
+
+## 2026-11-09: Prompt v3, with a confidence for each verdict
+
+**Decision.** Every verdict now carries `confidence`: a whole number from 0 to 100 for how likely the verdict is to be correct. The prompt is split: the pack's `system_prompt` holds the domain instructions, and the toolkit's `ASSESSOR_RULES` (quoting, evidence, n/a, confidence) follow it. Together they are v3.
+
+**Why a number, and why "the verdict is correct".** A number allows an actual-vs-expected check by confidence band, a Brier score, and ranking verdicts for review. Bands such as low, medium and high allow none of those, though a reviewer screen can still show bands made from the number. "The verdict is correct" works for pass, fail and n/a alike, whereas "the probability of a breach" is awkward for n/a.
+
+**Confidence comes after the reason** in the schema, so the model weighs the evidence before saying how sure it is. The prompt asks it to use the whole range, because models asked for a number tend to cluster at 90 to 95. The schema can't enforce 0 to 100, so `check_assessment` retries when a confidence is out of range.
+
+**What changed from v2, and the risk.** Besides the confidence, the generic lines were reworded to make sense without the domain, and the order changed (domain first, then generic rules). So a difference between v2 and v3 results could come from either the split or the confidence instruction. If the headline results move, that's the first thing to check.
