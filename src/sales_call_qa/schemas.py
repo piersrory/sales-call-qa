@@ -5,8 +5,6 @@ from enum import StrEnum
 
 from pydantic import BaseModel, Field
 
-from sales_call_qa.markets import Market
-
 
 class Speaker(StrEnum):
     AGENT = "Agent"
@@ -35,7 +33,7 @@ class Call(BaseModel):
     """One call as a phone system would hand it over: metadata and turns, no labels."""
 
     call_id: str
-    market: Market
+    market: str  # the pack decides what markets exist, e.g. "AU"
     agent_id: str
     agent_name: str
     customer_name: str
@@ -63,7 +61,9 @@ class CheckedVerdict(ItemVerdict):
     """A verdict as saved: what Claude said, plus whether code found its evidence in the
     transcript. Kept separate from ItemVerdict so Claude is never asked to mark its own work."""
 
-    evidence_verified: bool | None  # None when there's no evidence to check (market n/a rows)
+    evidence_verified: (
+        bool | None
+    )  # None when there's no evidence to check (market n/a rows)
 
 
 class AssessmentRecord(BaseModel):

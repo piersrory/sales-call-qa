@@ -6,17 +6,19 @@ Illustrative only, not legal advice. Each criterion says what a compliant agent 
 
 from dataclasses import dataclass
 
-from sales_call_qa.markets import Market
+from sales_call_qa import pack
+from sales_call_qa.packs.life_sales.markets import Market
 
 
 @dataclass(frozen=True)
-class Criterion:
-    id: str
-    requirement: str
-    breach: str
+class Criterion(pack.Criterion):
+    """A toolkit criterion plus the rules for when it applies in life sales."""
+
     markets: tuple[Market, ...] = tuple(Market)
     sale_only: bool = False  # only applies when the customer buys
-    vulnerable_only: bool = False  # only applies when the customer shows signs of vulnerability
+    vulnerable_only: bool = (
+        False  # only applies when the customer shows signs of vulnerability
+    )
 
     def applies(self, market: Market, sold: bool, vulnerable: bool) -> bool:
         return (
