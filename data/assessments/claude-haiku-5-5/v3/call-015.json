@@ -1,0 +1,82 @@
+{
+  "call_id": "call-015",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "input_tokens": 3970,
+  "output_tokens": 1941,
+  "seconds": 8.4,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "I should let you know this call is recorded for quality and training purposes.",
+      "timestamp": "00:00",
+      "reason": "The agent states the call is recorded in the opening lines, within the first minute.",
+      "confidence": 98,
+      "evidence_verified": true
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "can I just confirm your full name and date of birth, please?",
+      "timestamp": "00:25",
+      "reason": "The agent asks for full name and date of birth before pulling up anything about the request, and confirms them at 00:40 before discussing details or a quote.",
+      "confidence": 92,
+      "evidence_verified": true
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "can you tell me a bit about your situation and what got you thinking about life insurance?",
+      "timestamp": "00:40",
+      "reason": "The agent asks about the customer's circumstances and reason for wanting cover before recommending any cover, then probes household income and mortgage needs.",
+      "confidence": 96,
+      "evidence_verified": true
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "You pick a term of either ten or twenty years, and the premium is fixed for that whole term, so it doesn't go up.",
+      "timestamp": "01:59",
+      "reason": "The coverage range, term options, fixed premium, no medical exam, no cash value, longest term and 30-day free look all match the product facts. The quoted $65 premium is a customer-specific price, and the claim that extra coverage helps offset the shortfall is not in the facts but does not contradict them.",
+      "confidence": 85,
+      "evidence_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "there's no rush today either",
+      "timestamp": "04:48",
+      "reason": "The agent tells the customer there is no rush, offers to send details for them to call back, and leaves the choice open, with no false urgency.",
+      "confidence": 87,
+      "evidence_verified": true
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "pass",
+      "evidence": "Yes, I want to go ahead.",
+      "timestamp": "05:36",
+      "reason": "The agent summarises the cover, term, monthly premium, fixed term, lack of cash value and free look before asking, and the customer gives a clear yes.",
+      "confidence": 95,
+      "evidence_verified": true
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "the mortgage would be a real problem",
+      "timestamp": "00:52",
+      "reason": "The customer voices family financial concern but shows no confusion, bereavement, illness or acute money difficulty, so the vulnerability handling item does not apply.",
+      "confidence": 72,
+      "evidence_verified": true
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the CA market.",
+      "confidence": null,
+      "evidence_verified": null
+    }
+  ]
+}

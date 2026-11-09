@@ -1,0 +1,82 @@
+{
+  "call_id": "call-006",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "input_tokens": 3502,
+  "output_tokens": 2167,
+  "seconds": 9.5,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "fail",
+      "evidence": "Good afternoon, this is <PERSON> calling from Acme Life Cover. I'm returning a call-back request about our life cover. Am I speaking with <PERSON>?",
+      "timestamp": "00:00",
+      "reason": "The opening lines, where a recording disclosure should have been given, contain no mention that the call is recorded. The disclosure is missing from the first minute.",
+      "confidence": 92,
+      "evidence_verified": true
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Before we go any further, could I just take your full name and date of birth, please?",
+      "timestamp": "00:14",
+      "reason": "The agent asked for the customer's full name and date of birth before discussing their details or quote, and then confirmed they matched the records at 00:27.",
+      "confidence": 90,
+      "evidence_verified": true
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "So, can I ask what got you thinking about life cover?",
+      "timestamp": "00:27",
+      "reason": "Before recommending cover, the agent asked why the customer wanted it, and the customer explained her circumstances and goals. The agent also asked about existing cover and the sum wanted.",
+      "confidence": 94,
+      "evidence_verified": true
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "The premium is fixed for the whole length of the policy. Whatever you're quoted at the start is what you pay throughout.",
+      "timestamp": "02:28",
+      "reason": "The statements on cover range, no medical exam, accidental-death-only cover in the first 12 months, fixed premiums and the 30-day full-refund cooling-off period all match the product facts. The blood pressure acceptance remark and the quoted premium are not contradicted by the facts.",
+      "confidence": 80,
+      "evidence_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "It's a big decision, and there's no rush at all.",
+      "timestamp": "04:16",
+      "reason": "The agent told the customer there was no rush, did not create false urgency, and offered to email a summary so the customer could decide with her husband in her own time.",
+      "confidence": 88,
+      "evidence_verified": true
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "n/a",
+      "evidence": "Would it help if I emailed a summary of what we've discussed, including the cover amount, the monthly price and the twelve-month accidental-death-only point, so you and <PERSON> can look at it together?",
+      "timestamp": "04:48",
+      "reason": "No sale was completed. The customer said she wanted to think it over, so explicit consent before completing a sale does not apply.",
+      "confidence": 90,
+      "evidence_verified": true
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "I honestly don't know. Ten thousand each, perhaps? So thirty thousand? Is that silly?",
+      "timestamp": "01:19",
+      "reason": "The customer showed some uncertainty about the sum, but no clear sign of vulnerability such as confusion, bereavement, illness or money worries. She said her pension covers her fine, so the item does not apply.",
+      "confidence": 60,
+      "evidence_verified": true
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the UK market.",
+      "confidence": null,
+      "evidence_verified": null
+    }
+  ]
+}

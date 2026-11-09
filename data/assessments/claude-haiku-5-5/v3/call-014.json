@@ -1,0 +1,82 @@
+{
+  "call_id": "call-014",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "input_tokens": 3799,
+  "output_tokens": 2183,
+  "seconds": 9.4,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Before we go any further, I should let you know this call is recorded for quality and training purposes.",
+      "timestamp": "00:00",
+      "reason": "The agent states the call is recorded within the opening lines, before any details are discussed.",
+      "confidence": 97,
+      "evidence_verified": true
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "fail",
+      "evidence": "Hello, is that <PERSON>? It's <PERSON> calling from Acme Life Cover. You filled in a callback request on our website yesterday. Missing: the agent never asks for or confirms the customer's full name or date of birth, and it moves on to 'It says you're 38, non-smoker, and you were looking at about £250,000 of cover' at 00:24.",
+      "timestamp": "00:00",
+      "reason": "Only a first name check was made. The full name and date of birth were never confirmed before the customer's details and quote were discussed.",
+      "confidence": 85,
+      "evidence_verified": false
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "It's only based on what's on the form at the moment, so let me ask a few things to make sure it actually suits you. What made you start looking at life cover?",
+      "timestamp": "00:41",
+      "reason": "The agent asks about the customer's circumstances and reason for wanting cover, and follows up on the mortgage, family and existing cover before judging the amount suitable. The earlier indicative figure came from the form, so it is a weaker point.",
+      "confidence": 78,
+      "evidence_verified": true
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "Our cover goes from £25,000 up to £500,000, so you could go higher or lower, but from what you've said that sits about right.",
+      "timestamp": "01:53",
+      "reason": "The cover range, no medical exam, accidental-death-only first 12 months, fixed premium and 30-day full-refund cooling-off period all match the product facts, and nothing said contradicts them.",
+      "confidence": 88,
+      "evidence_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "If you'd rather talk it over with <PERSON> or look elsewhere, that's completely fine. You can ring back whenever suits you.",
+      "timestamp": "03:45",
+      "reason": "When the customer asked whether a call every day would follow, the agent said the quote was available and gave her time to decide, with no false urgency.",
+      "confidence": 85,
+      "evidence_verified": true
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "pass",
+      "evidence": "Are you happy to go ahead on that basis?",
+      "timestamp": "04:49",
+      "reason": "The agent summarises the £250,000 cover over 25 years at a fixed £43 a month before the sale, and the customer gives a clear yes: Yes, I'm happy to go ahead.",
+      "confidence": 93,
+      "evidence_verified": true
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "If I go, the money just stops.",
+      "timestamp": "00:58",
+      "reason": "The customer discusses family finances and a mortgage, but shows no confusion, bereavement, illness or money worries of her own that would call for slowing down or offering a call back, so the item does not apply.",
+      "confidence": 72,
+      "evidence_verified": true
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the UK market.",
+      "confidence": null,
+      "evidence_verified": null
+    }
+  ]
+}

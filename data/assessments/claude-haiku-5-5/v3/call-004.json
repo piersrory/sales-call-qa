@@ -1,0 +1,82 @@
+{
+  "call_id": "call-004",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "input_tokens": 3508,
+  "output_tokens": 2283,
+  "seconds": 10.9,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Just so you know, this call is recorded for quality and training purposes.",
+      "timestamp": "00:00",
+      "reason": "The agent states in the opening line that the call is recorded.",
+      "confidence": 98,
+      "evidence_verified": true
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Before we go any further, could I please confirm your full name and date of birth?",
+      "timestamp": "00:21",
+      "reason": "The agent asks for full name and date of birth at 00:21, before the needs discussion and the quote at 02:01.",
+      "confidence": 95,
+      "evidence_verified": true
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "So tell me a bit about what's got you thinking about life cover at the moment?",
+      "timestamp": "00:37",
+      "reason": "The agent asks about the customer's circumstances and reason for wanting cover before recommending an amount.",
+      "confidence": 95,
+      "evidence_verified": true
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "Any pre-existing medical conditions aren't covered for the first two years of the policy.",
+      "timestamp": "03:10",
+      "reason": "The cover range, two-year pre-existing exclusion, stepped premiums, terminal illness benefit and 30-day free-look all match the product facts. The quoted $35 is a price for this customer and the unsupported remark about gradual increases in the thirties is not a contradiction, so neither is a breach.",
+      "confidence": 82,
+      "evidence_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "fail",
+      "evidence": "So, would you like to go ahead with it today?",
+      "timestamp": "04:25",
+      "reason": "After the customer said they wanted to talk to their partner first, the agent had said there was no rush, but then immediately asked for a same-day decision. This does not let the customer decide in their own time.",
+      "confidence": 55,
+      "evidence_verified": true
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "fail",
+      "evidence": "Um... I guess so.",
+      "timestamp": "04:30",
+      "reason": "Before the sale was completed, the agent did not summarise the $450,000 cover and $35 monthly premium, and the customer's hesitant reply is not a clear yes.",
+      "confidence": 85,
+      "evidence_verified": true
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "fail",
+      "evidence": "Money's a bit tight with the new mortgage.",
+      "timestamp": "02:24",
+      "reason": "The customer showed a money worry, but the agent moved straight to the premium and did not slow down or check understanding. The later call-back offer at 04:06 came after the pressure to decide had begun and was not tied to the money concern.",
+      "confidence": 60,
+      "evidence_verified": true
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the NZ market.",
+      "confidence": null,
+      "evidence_verified": null
+    }
+  ]
+}
