@@ -2,7 +2,7 @@
 
 from datetime import datetime
 
-from sales_call_qa.markets import PRODUCTS, Market
+from sales_call_qa.packs.life_sales.markets import PRODUCTS, Market
 from sales_call_qa.schemas import Call, Speaker, Turn
 
 # Who said it. Other roles (the system prompt, tool calls) aren't part of the conversation.

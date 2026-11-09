@@ -26,13 +26,13 @@ import anthropic
 import pydantic
 from dotenv import load_dotenv
 
-from sales_call_qa.markets import PRODUCTS, TIMEZONES, Market, Product
-from sales_call_qa.rubric import RUBRIC
+from sales_call_qa.packs.life_sales.markets import PRODUCTS, TIMEZONES, Market, Product
+from sales_call_qa.packs.life_sales.rubric import RUBRIC
+from sales_call_qa.pack import REPO_ROOT
 from sales_call_qa.schemas import Call, Dialogue, Speaker, Verdict
 
 log = logging.getLogger(__name__)
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_MODEL = "claude-opus-5-5"
 LAST_CALL_DAY = date(2026, 10, 30)  # calls are spread over the 4 weeks up to this day
 MIN_TURNS = 16

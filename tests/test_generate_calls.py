@@ -1,6 +1,6 @@
 from sales_call_qa.generate_calls import MIN_TURNS, check_dialogue, make_plans
-from sales_call_qa.markets import Market
-from sales_call_qa.rubric import RUBRIC
+from sales_call_qa.packs.life_sales.markets import Market
+from sales_call_qa.packs.life_sales.rubric import RUBRIC
 from sales_call_qa.schemas import Dialogue, Speaker, Turn, Verdict
 
 PLANS = make_plans(40, seed=7)

@@ -14,9 +14,7 @@ import statistics
 from dataclasses import dataclass
 from pathlib import Path
 
-from sales_call_qa.assess import ASSESSMENTS_DIR
-from sales_call_qa.generate_calls import REPO_ROOT
-from sales_call_qa.rubric import RUBRIC
+from sales_call_qa.assess import ASSESSMENTS_DIR, PACK
 from sales_call_qa.schemas import AssessmentRecord, Verdict
 
 # Dollars per million tokens (input, output), from Anthropic's pricing page, October 2026.
@@ -30,7 +28,7 @@ CHEAP, STRONG = "claude-haiku-5-5", "claude-sonnet-5-5"
 
 
 def load_labels() -> dict[tuple[str, str], Verdict]:
-    with open(REPO_ROOT / "data" / "labels.csv") as f:
+    with open(PACK.data_dir / "labels.csv") as f:
         return {
             (r["call_id"], r["criterion"]): Verdict(r["expected"])
             for r in csv.DictReader(f)
@@ -210,7 +208,7 @@ def report(runs: list[Run], labels: dict[tuple[str, str], Verdict]) -> str:
         + " |",
     ]
     out.append("|---|" + "---|---|" * len(runs))
-    for criterion in RUBRIC:
+    for criterion in PACK.criteria:
         cells = []
         for run in runs:
             s = score(run, labels, criterion.id)

@@ -10,7 +10,7 @@ import os
 from dotenv import load_dotenv
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
 
-from sales_call_qa.generate_calls import REPO_ROOT
+from sales_call_qa.pack import REPO_ROOT
 from sales_call_qa.pipeline import process_call
 
 load_dotenv(REPO_ROOT / ".env")

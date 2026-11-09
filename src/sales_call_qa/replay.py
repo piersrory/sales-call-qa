@@ -10,7 +10,7 @@ import httpx
 from dotenv import load_dotenv
 
 from sales_call_qa.assess import load_call
-from sales_call_qa.generate_calls import REPO_ROOT
+from sales_call_qa.pack import REPO_ROOT
 from sales_call_qa.schemas import Call, Speaker
 
 URL = "http://127.0.0.1:8001/webhooks/vapi"

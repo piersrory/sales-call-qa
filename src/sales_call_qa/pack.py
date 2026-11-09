@@ -5,6 +5,8 @@ specific to one problem, such as its rubric, reference facts and prompt, lives i
 under packs/, and the toolkit reads it through a DomainPack.
 """
 
+import importlib
+import os
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
@@ -32,3 +34,10 @@ class DomainPack:
     applicable: Callable[[Call], list[Criterion]]  # the items to ask about for this call
     context: Callable[[Call], str]  # reference text shown above the transcript
     data_dir: Path  # holds calls/, labels.csv and assessments/
+
+
+def load_pack(name: str | None = None) -> DomainPack:
+    """The pack in packs/<name>, by default the one named by the DOMAIN_PACK environment
+    variable, so a new domain is a new folder and a setting, with no toolkit changes."""
+    name = name or os.environ.get("DOMAIN_PACK", "life_sales")
+    return importlib.import_module(f"sales_call_qa.packs.{name}").PACK

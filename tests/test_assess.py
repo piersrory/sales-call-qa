@@ -1,5 +1,5 @@
 from sales_call_qa.assess import (
-    applicable_criteria,
+    PACK,
     check_assessment,
     format_transcript,
     load_call,
@@ -8,7 +8,6 @@ from sales_call_qa.assess import (
     verify_evidence,
     with_market_rows,
 )
-from sales_call_qa.rubric import RUBRIC
 from sales_call_qa.schemas import Assessment, ItemVerdict, Verdict
 
 
@@ -16,7 +15,7 @@ def model_answer(call) -> Assessment:
     """A stand-in for Claude's reply: a pass for every criterion it was asked about."""
     return Assessment(verdicts=[
         ItemVerdict(criterion=c.id, verdict=Verdict.PASS, evidence="...", timestamp="00:00", reason="...")
-        for c in applicable_criteria(call.market)
+        for c in PACK.applicable(call)
     ])
 
 
@@ -24,7 +23,7 @@ def test_every_call_ends_up_with_one_row_per_criterion_in_rubric_order():
     for call_id in ["call-001", "call-002"]:  # AU, then UK
         call = load_call(call_id)
         verdicts = with_market_rows(call, verify_evidence(model_answer(call), redacted_turns(call)))
-        assert [v.criterion for v in verdicts] == [c.id for c in RUBRIC]
+        assert [v.criterion for v in verdicts] == [c.id for c in PACK.criteria]
 
 
 def test_criteria_outside_the_market_are_filled_in_as_not_applicable():
@@ -44,7 +43,7 @@ def honest_answer() -> Assessment:
     """Every criterion asked about, each quoting real words with the right timestamp."""
     return Assessment(verdicts=[
         ItemVerdict(criterion=c.id, verdict=Verdict.PASS, evidence=QUOTE, timestamp="00:00", reason="...")
-        for c in applicable_criteria(CALL.market)
+        for c in PACK.applicable(CALL)
     ])
 
 
