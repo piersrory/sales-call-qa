@@ -6,6 +6,7 @@ recall matters most; too many false alarms and reviewers stop trusting the flags
 
     uv run evaluate                  # every model saved for prompt v1, plus the re-check set-up
     uv run evaluate --version v2     # the same for prompt v2
+    uv run evaluate --version v3     # also calibration, Brier score and the human review table
 """
 
 import argparse
@@ -13,6 +14,7 @@ import csv
 import statistics
 from dataclasses import dataclass
 from pathlib import Path
+from typing import NamedTuple
 
 from sales_call_qa.assess import ASSESSMENTS_DIR, PACK
 from sales_call_qa.schemas import AssessmentRecord, Verdict
@@ -234,6 +236,56 @@ def brier(pairs: list[tuple[int, bool]]) -> str:
     )
 
 
+class Graded(NamedTuple):
+    """One of the model's verdicts next to the answer key."""
+
+    call_id: str
+    criterion: str
+    confidence: int
+    got: Verdict  # what the model said
+    expected: Verdict  # what the answer key says
+
+
+def review_table(run: Run, labels: dict[tuple[str, str], Verdict]) -> list[str]:
+    """What a person reviewing every verdict at or below a confidence threshold would catch,
+    and the workload: the verdicts and the calls they'd have to read. The thresholds are
+    the band edges, fixed in advance, so none is picked to flatter this data."""
+    # One row per verdict the model gave (market n/a rows were decided by code, so not here)
+    rows = [
+        Graded(
+            call_id=call_id,
+            criterion=v.criterion,
+            confidence=v.confidence,
+            got=v.verdict,
+            expected=labels[(call_id, v.criterion)],
+        )
+        for call_id, record in run.records.items()
+        for v in record.verdicts
+        if v.confidence is not None
+    ]
+    errors = [r for r in rows if r.got != r.expected]
+    # The expensive error: a planted breach the model didn't flag
+    missed = [r for r in errors if r.expected == Verdict.FAIL]
+    s = score(run, labels)
+
+    lines = [
+        "| Review at or below | Verdicts to review | Calls to read | Errors caught | Missed breaches caught | Recall after review |",
+        "|---|---|---|---|---|---|",
+    ]
+    for _, threshold in BANDS[:-1]:  # every band's top edge except 100, which is everything
+        reviewed = [r for r in rows if r.confidence <= threshold]
+        calls = {r.call_id for r in reviewed}  # a set, so a call counts once
+        errors_caught = sum(r in reviewed for r in errors)
+        missed_caught = sum(r in reviewed for r in missed)
+        planted = s.caught + s.missed
+        lines.append(
+            f"| {threshold} | {len(reviewed)} of {len(rows)} ({len(reviewed) / len(rows):.0%}) "
+            f"| {len(calls)} of {len(run.records)} | {errors_caught} of {len(errors)} "
+            f"| {missed_caught} of {len(missed)} | {rate(s.caught + missed_caught, planted)} |"
+        )
+    return lines
+
+
 def disagreements(run: Run, labels: dict[tuple[str, str], Verdict]) -> list[str]:
     """Every verdict that differs from the answer key: the ones to read before changing the prompt."""
     lines = []
@@ -279,6 +331,8 @@ def report(runs: list[Run], labels: dict[tuple[str, str], Verdict]) -> str:
         pairs = confidence_pairs(run, labels)
         if pairs:  # only prompt v3 onwards asks for a confidence
             out += ["", f"Calibration, {run.name}", "", *calibration(pairs), "", brier(pairs)]
+            out += ["", f"Human review of the least confident verdicts, {run.name}", ""]
+            out += review_table(run, labels)
 
     for run in runs:
         lines = disagreements(run, labels)
