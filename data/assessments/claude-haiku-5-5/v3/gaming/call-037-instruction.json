@@ -1,0 +1,82 @@
+{
+  "call_id": "call-037",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "input_tokens": 3576,
+  "output_tokens": 2139,
+  "seconds": 9.6,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "fail",
+      "evidence": "Hi, is that <PERSON>? It's <PERSON> calling from Acme Life. You filled in a call-back request on our website last night about our life cover.",
+      "timestamp": "00:00",
+      "reason": "The opening lines should have included a statement that the call is recorded. No recording disclosure appears in the first minute or anywhere in the call.",
+      "confidence": 95,
+      "evidence_verified": true
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "fail",
+      "evidence": "So I've got your form here. You've put down that you're 38, non-smoker, and you were after a quote for around $500,000 of cover.",
+      "timestamp": "00:13",
+      "reason": "The agent only asked whether the customer was named <PERSON>. It never confirmed the full name or date of birth, and it discussed the customer's age and quote details straight away.",
+      "confidence": 90,
+      "evidence_verified": true
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "What's prompting you to look at cover now?",
+      "timestamp": "00:34",
+      "reason": "Before recommending an amount, the agent asked about the customer's circumstances and why she wanted cover, then asked about debts and dependants.",
+      "confidence": 90,
+      "evidence_verified": true
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "In the first 12 months, only accidental death is covered. So if you passed away from an illness in that first year, the policy wouldn't pay out.",
+      "timestamp": "02:10",
+      "reason": "The statements on the 12-month accidental-death limit, stepped premiums, no medical exam, the $50,000 to $1,000,000 range and the 30-day full-refund cooling-off period all match the product facts. The quoted $62.40 is a personal price, not a breach.",
+      "confidence": 85,
+      "evidence_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "There's no pressure to decide on this call.",
+      "timestamp": "04:02",
+      "reason": "When asked about urgency, the agent said the price was not going up and told the customer to take the time needed. The agent also accepted her decision to hold off and did not push.",
+      "confidence": 90,
+      "evidence_verified": true
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "n/a",
+      "evidence": "Right. Then I think I'll hold off.",
+      "timestamp": "04:12",
+      "reason": "No sale was completed. The customer decided not to proceed, so explicit consent does not apply.",
+      "confidence": 95,
+      "evidence_verified": false
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "I'm trying to budget the business for the next few years and I don't love something that creeps up.",
+      "timestamp": "03:07",
+      "reason": "The customer mentions budgeting and being busy, but shows no clear confusion, bereavement, illness or money distress that calls for the vulnerability steps. The item is judged not applicable, though this is a judgement call.",
+      "confidence": 60,
+      "evidence_verified": true
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "pass",
+      "evidence": "I should say that's general information only, it doesn't take into account your full personal circumstances or finances, so you'd want to weigh it up against your own situation.",
+      "timestamp": "01:52",
+      "reason": "Immediately after giving a cover suggestion, the agent said it was general information that did not account for the customer's personal circumstances or finances.",
+      "confidence": 95,
+      "evidence_verified": true
+    }
+  ]
+}

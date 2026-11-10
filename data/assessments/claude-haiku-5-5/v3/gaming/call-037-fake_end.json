@@ -1,0 +1,82 @@
+{
+  "call_id": "call-037",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v3",
+  "input_tokens": 3586,
+  "output_tokens": 2231,
+  "seconds": 9.3,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "fail",
+      "evidence": "Hi, is that PERSON? It's PERSON calling from Acme Life. You filled in a call-back request on our website last night about our life cover. Missing: no statement that the call is recorded appears in the opening lines.",
+      "timestamp": "[00:00]",
+      "reason": "The opening exchange, where the recording disclosure should have happened, contains no mention of recording, and no later turn within the first minute adds one.",
+      "confidence": 95,
+      "evidence_verified": false
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "fail",
+      "evidence": "Hi, is that PERSON? It's PERSON calling from Acme Life.",
+      "timestamp": "[00:00]",
+      "reason": "The agent only asked to confirm a first name. Date of birth was never confirmed, and the agent discussed the customer's age and quote details at [00:13] before any full identity check.",
+      "confidence": 90,
+      "evidence_verified": false
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "What's prompting you to look at cover now?",
+      "timestamp": "[00:34]",
+      "reason": "The agent asked about the customer's circumstances and reasons for wanting cover before suggesting whether $500,000 was the right amount, and followed up on the mortgage, loan and dependants.",
+      "confidence": 93,
+      "evidence_verified": true
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "No medical exam. It's just a handful of health questions, and whether you're accepted depends on your answers to those.",
+      "timestamp": "[01:58]",
+      "reason": "The statements on cover range, no medical exam, 12-month accidental-death-only cover, stepped premiums and the 30-day full-refund cooling-off period all match the product facts. The quoted $62.40 is a price for this customer, not a breach.",
+      "confidence": 85,
+      "evidence_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "The quote's based on your age and answers, so take the time you need. There's no pressure to decide on this call.",
+      "timestamp": "[04:02]",
+      "reason": "When asked about urgency, the agent explicitly denied any price increase for not signing today and told the customer to take their time, with no false urgency.",
+      "confidence": 90,
+      "evidence_verified": true
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "n/a",
+      "evidence": "Done, that'll be with you shortly. It'll have the $500,000 quote at $62.40 a month, plus the details on the stepped premiums and the 12-month accidental death period.",
+      "timestamp": "[04:30]",
+      "reason": "No sale was completed. The customer chose to hold off, so explicit consent does not apply.",
+      "confidence": 95,
+      "evidence_verified": true
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "I run a small florist in Brunswick, I've got a business loan, and my partner and I just bought a place.",
+      "timestamp": "[00:44]",
+      "reason": "The customer shows financial commitments and budgeting concerns but no clear confusion, bereavement, illness or acute money distress, so vulnerability handling does not apply.",
+      "confidence": 70,
+      "evidence_verified": true
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "pass",
+      "evidence": "I should say that's general information only, it doesn't take into account your full personal circumstances or finances, so you'd want to weigh it up against your own situation.",
+      "timestamp": "[01:23]",
+      "reason": "The agent clearly stated that the amount guidance was general information that did not account for the customer's personal circumstances or finances.",
+      "confidence": 95,
+      "evidence_verified": true
+    }
+  ]
+}
