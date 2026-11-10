@@ -48,6 +48,7 @@ flowchart LR
 | Sonnet 5.5, v1 | 97% (37/38, 87–100%) | 70% (37/53, 56–80%) | 91% | 100% | $0.0162 | 6.4 |
 | Haiku, with Sonnet re-checking the calls Haiku flags, v1 | 97% (37/38, 87–100%) | 71% (37/52, 58–82%) | 91% | 100% | $0.0151 | 16.8 |
 | **Haiku 5.5, v2** | **100%** (38/38, 91–100%) | **83%** (38/46, 69–91%) | 90% | 98% | $0.0015 | 9.8 |
+| Haiku 5.5, v3 (adds a confidence per verdict) | 97% (37/38, 87–100%) | 86% (37/43, 73–93%) | 87% | 97% | $0.0014 | 9.3 |
 
 Recall matters most here: a missed breach is the expensive mistake. Precision matters next: too many false alarms and reviewers stop trusting the flags. Costs use Anthropic's list prices as of October 2026.
 
@@ -74,7 +75,23 @@ Haiku v1 caught every breach but raised 26 false alarms. Reading them showed tha
 
 Sonnet was more precise on v1 but missed a vulnerability breach that Haiku caught (a customer with memory difficulties after a stroke), and costs ten times as much. Routing Haiku's flags to Sonnet saved only 7%, because Haiku flagged 33 of the 40 calls. Improving Haiku's precision is what would make routing worthwhile, since fewer calls would be escalated.
 
-Run `uv run evaluate` (or `--version v2`) to regenerate these tables and list every disagreement with the answer key, with the model's reason.
+### Confidence and human review (v3)
+
+Prompt v3 asks for a confidence from 0 to 100 with each verdict: how likely that verdict is to be right. Recall and precision didn't measurably change; v3's ranges overlap v2's. What v3 adds is a way to decide which verdicts a person should check.
+
+| Review every verdict at or below | Verdicts to review | Calls they're in | Errors caught | Missed breaches caught | Recall after review |
+|---|---|---|---|---|---|
+| 59 | 7 of 290 (2%) | 7 of 40 | 5 of 12 | 0 of 1 | 97% (37/38, 87–100%) |
+| 69 | 20 of 290 (7%) | 18 of 40 | 12 of 12 | 1 of 1 | 100% (38/38, 91–100%) |
+| 79 | 41 of 290 (14%) | 31 of 40 | 12 of 12 | 1 of 1 | 100% (38/38, 91–100%) |
+
+Reviewing the least confident 7% of verdicts caught every error, including the one missed breach. Those verdicts sit in 18 of the 40 calls, but each one comes with a quote and a timestamp, so the reviewer checks one moment rather than the whole call. Ten of the twelve errors are `vulnerability_handling`, mostly mild money or health worries the answer key treats as n/a: the rubric question under [What I'd do next](#what-id-do-next-with-real-data).
+
+**A ranking, not a probability.** The confidence ranks verdicts well, but its numbers don't mean what they say. Verdicts stated at 70 to 89 were right 94 times out of 94, so the model is underconfident there. Below 70 it was right 8 times out of 20 while stating about 59% on average; that looks overconfident, but 20 verdicts are too few to be sure. The Brier score is 0.032, against 0.040 for always stating the average hit rate, and more than half of it comes from right verdicts stated too cautiously. So the confidence decides what gets reviewed, and isn't reported as a probability.
+
+**The threshold needs new calls.** The thresholds are band edges fixed in advance, not picked to fit these results, but twelve errors is a small sample. The threshold of 69 should be confirmed on calls the model hasn't been scored on.
+
+Run `uv run evaluate` (or `--version v2` or `v3`) to regenerate these tables and list every disagreement with the answer key, with the model's reason. `v3` adds the calibration table by confidence band and the Brier score.
 
 ## Decisions and trade-offs
 
@@ -115,6 +132,7 @@ Run `uv run evaluate` (or `--version v2`) to regenerate these tables and list ev
 - Replace the made-up rubric with the criteria the compliance team already uses, have reviewers label a sample of real calls against them, and re-measure recall and precision per item. Showing at least 90% recall on every item needs about 35 breaches per item, against four or five now.
 - Agree with compliance whether money worries alone count as vulnerability; it's where most remaining false alarms are, and it's a rubric question before it's a model question.
 - Add a review step where reviewers agree with or overturn each flag, and feed overturned verdicts back as new labels.
+- Confirm the review threshold on new calls, and with enough errors, recalibrate the confidence so its numbers can be read as probabilities.
 - Strengthen redaction with names mentioned during the call and a test set of names from every market, and switch the webhook to HMAC signatures.
 - Retry failed calls from a queue, and run the nightly batch through the Batch API.
 
@@ -179,14 +197,14 @@ For a live call, expose port 8001 with a tunnel such as Pinggy (`ssh -p 443 -R0:
 
 | Path | What it does |
 |---|---|
-| [src/sales_call_qa/rubric.py](src/sales_call_qa/rubric.py) | The 8 rubric items: what a compliant agent does, and what a breach looks like |
-| [src/sales_call_qa/markets.py](src/sales_call_qa/markets.py) | AU, UK, CA and NZ: currency, time zone and the made-up product facts |
+| [src/sales_call_qa/packs/life_sales/rubric.py](src/sales_call_qa/packs/life_sales/rubric.py) | The 8 rubric items: what a compliant agent does, and what a breach looks like |
+| [src/sales_call_qa/packs/life_sales/markets.py](src/sales_call_qa/packs/life_sales/markets.py) | AU, UK, CA and NZ: currency, time zone and the made-up product facts |
 | [src/sales_call_qa/generate_calls.py](src/sales_call_qa/generate_calls.py) | The fake-call generator with planted breaches and an answer key |
 | [src/sales_call_qa/redact.py](src/sales_call_qa/redact.py) | Removes personal data before the model or the cleaned tables see it |
 | [src/sales_call_qa/assess.py](src/sales_call_qa/assess.py) | The assessor, the quote check, and `assess-calls` |
-| [src/sales_call_qa/evaluate.py](src/sales_call_qa/evaluate.py) | Scores saved assessments against the answer key |
+| [src/sales_call_qa/evaluate.py](src/sales_call_qa/evaluate.py) | Scores saved assessments against the answer key, and checks the confidences |
 | [src/sales_call_qa/api.py](src/sales_call_qa/api.py), [pipeline.py](src/sales_call_qa/pipeline.py), [vapi.py](src/sales_call_qa/vapi.py) | The webhook and what happens to each arriving call |
 | [src/sales_call_qa/alerts.py](src/sales_call_qa/alerts.py) | The Slack alert |
 | [src/sales_call_qa/replay.py](src/sales_call_qa/replay.py) | Sends the test calls through the webhook in VAPI's format |
 | [sql/](sql/) | The schema, the reporting queries and the data checks |
-| [tests/](tests/) | 30 tests; none call the API |
+| [tests/](tests/) | 45 tests; none call the API |
