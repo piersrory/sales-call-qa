@@ -174,6 +174,66 @@ def rate(successes: int, n: int) -> str:
     return f"{successes / n:.0%} ({successes}/{n}, {low * 100:.0f}–{high:.0%})"
 
 
+# Confidence bands for the calibration table, low and high both included
+BANDS = [(0, 59), (60, 69), (70, 79), (80, 89), (90, 100)]
+
+
+def confidence_pairs(
+    run: Run, labels: dict[tuple[str, str], Verdict]
+) -> list[tuple[int, bool]]:
+    """(stated confidence, was the verdict right) for every verdict the model gave. Market
+    n/a rows were decided by code and runs before v3 have no confidence, so both are left out."""
+    return [
+        (v.confidence, v.verdict == labels[(call_id, v.criterion)])
+        for call_id, record in run.records.items()
+        for v in record.verdicts
+        if v.confidence is not None
+    ]
+
+
+def calibration(pairs: list[tuple[int, bool]]) -> list[str]:
+    """Actual against expected, band by band. Each confidence is the model's own forecast
+    that the verdict is right, so a band's expected number right is the sum of them.
+    A/E below 1 means overconfident, above 1 underconfident. The interval comes from the
+    Wilson interval on the actual rate: if it doesn't include 1, the gap is more than noise."""
+    lines = [
+        "| Confidence | Verdicts | Expected right | Actually right | A/E (95% interval) |",
+        "|---|---|---|---|---|",
+    ]
+    for low, high in BANDS:
+        band = [(c, right) for c, right in pairs if low <= c <= high]
+        if not band:
+            continue
+        expected = sum(c for c, _ in band) / 100
+        actual = sum(right for _, right in band)
+        n = len(band)
+        ci_low, ci_high = wilson(actual, n)
+        stated = expected / n  # the band's average stated confidence
+        lines.append(
+            f"| {low}–{high} | {n} | {expected:.1f} | {rate(actual, n)} "
+            f"| {actual / expected:.2f} ({ci_low / stated:.2f}–{ci_high / stated:.2f}) |"
+        )
+    return lines
+
+
+def brier(pairs: list[tuple[int, bool]]) -> str:
+    """The Brier score: the average squared gap between the forecast (confidence / 100) and
+    what happened (1 if the verdict was right, 0 if not). 0 is perfect; lower is better.
+
+    On its own the number is hard to judge, so compare it with a forecaster that knows
+    only the overall hit rate and states it for every verdict. Skill above 0 means the
+    confidences carry information beyond the average; 1 would be perfect."""
+    score = statistics.mean((c / 100 - right) ** 2 for c, right in pairs)
+    hit_rate = statistics.mean(right for _, right in pairs)
+    baseline = hit_rate * (1 - hit_rate)  # the Brier score of always stating hit_rate
+    skill = 1 - score / baseline if baseline else None
+    skill_text = "–" if skill is None else f"{skill:.2f}"
+    return (
+        f"Brier score {score:.3f}. Always stating the average hit rate ({hit_rate:.0%}) "
+        f"scores {baseline:.3f}, so the skill score is {skill_text}."
+    )
+
+
 def disagreements(run: Run, labels: dict[tuple[str, str], Verdict]) -> list[str]:
     """Every verdict that differs from the answer key: the ones to read before changing the prompt."""
     lines = []
@@ -214,6 +274,11 @@ def report(runs: list[Run], labels: dict[tuple[str, str], Verdict]) -> str:
             s = score(run, labels, criterion.id)
             cells += [rate(s.caught, s.caught + s.missed), rate(s.caught, s.caught + s.false_alarms)]
         out.append(f"| {criterion.id} | " + " | ".join(cells) + " |")
+
+    for run in runs:
+        pairs = confidence_pairs(run, labels)
+        if pairs:  # only prompt v3 onwards asks for a confidence
+            out += ["", f"Calibration, {run.name}", "", *calibration(pairs), "", brier(pairs)]
 
     for run in runs:
         lines = disagreements(run, labels)
