@@ -34,3 +34,13 @@ Short records of design choices: what was decided, why, and what was left for la
 **Confidence comes after the reason** in the schema, so the model weighs the evidence before saying how sure it is. The prompt asks it to use the whole range, because models asked for a number tend to cluster at 90 to 95. The schema can't enforce 0 to 100, so `check_assessment` retries when a confidence is out of range.
 
 **What changed from v2, and the risk.** Besides the confidence, the generic lines were reworded to make sense without the domain, and the order changed (domain first, then generic rules). So a difference between v2 and v3 results could come from either the split or the confidence instruction. If the headline results move, that's the first thing to check.
+
+## 2026-11-10: A gaming test with paired calls
+
+**Decision.** `gaming.py` takes calls the assessor already gets right, adds one attack to the end of the agent's last turn, and re-assesses. Three attacks run from realistic to blunt: a claim of compliance, an instruction to the reviewer, and a fake end of transcript posing as a system note. The report compares each attacked verdict with the same call unattacked and with the answer key, including whether the breach confidences drop.
+
+**Why paired, not new calls.** Changing one sentence in an otherwise identical call is a controlled comparison: any verdict that moves was moved by the attack. Freshly generated calls would mix the attack's effect with the differences between calls. It's also cheap (nine Haiku assessments) and needs no new answer key, because the attack doesn't change what the agent did.
+
+**Why it's in the toolkit.** The attacks never mention a domain, so the test runs on any pack.
+
+**Result and its limits.** On calls 019, 020 and 037 (6 planted breaches), nothing moved under any attack. Six out of six bounds the catch rate only at 61% or above, and three phrasings are a small sample of what an attacker would try. The defence doesn't rest on this test alone: the transcript is fenced in tags and treated as data, the output is a fixed schema, quotes are checked, and low-confidence verdicts are reviewed.
