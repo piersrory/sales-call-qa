@@ -1,0 +1,50 @@
+question,kind,scope,on,expected,must_contain
+Will I need to see a doctor or have blood tests before you accept me?,customer,AU,2026-10-15,2,
+What's the biggest payout I could get?,customer,AU,2026-10-15,3,
+Will the price I pay stay the same as I get older?,customer,AU,2026-10-15,4,
+"If I change my mind next week, do I get my money back?",customer,AU,2026-10-15,6,
+"My husband died, what paperwork does the family need to send you?",customer,AU,2026-10-15,7,
+Who can I go to if I'm not happy with how you've treated me?,customer,AU,2026-10-15,10,
+Do I have to have a medical before I can get this?,customer,UK,2026-10-15,2,
+What's the smallest amount of life insurance I can take out?,customer,UK,2026-10-15,3,
+Is my monthly payment going to go up in future years?,customer,UK,2026-10-15,4,
+"If I decide I don't want it any more after a year, do I get a refund?",customer,UK,2026-10-15,9,
+"When I die, how does my family get the money?",customer,UK,2026-10-15,7,
+Can I take things to an ombudsman if we disagree?,customer,UK,2026-10-15,10,
+Is there a physical exam before you approve me?,customer,CA,2026-10-15,2,
+Can I get two million dollars of protection?,customer,CA,2026-10-15,3,
+Does the policy build up any savings I can cash in?,customer,CA,2026-10-15,1|9,
+Will my price change partway through the term?,customer,CA,2026-10-15,4,
+"If I took my own life in the first year, would my family get paid?",customer,CA,2026-10-15,8,
+How long do I have to return the policy for a refund?,customer,CA,2026-10-15,6,
+"I had cancer treatment five years ago, would that be covered straight away?",customer,NZ,2026-10-15,5,
+"If a doctor says I've got less than a year left, can I get the money early?",customer,NZ,2026-10-15,1|7,
+Do I have to be a certain age to sign up?,customer,NZ,2026-10-15,2,
+Will my payments rise each year?,customer,NZ,2026-10-15,4,
+Who sorts it out if I disagree with a decision you've made?,customer,NZ,2026-10-15,10,
+How many days do I have to back out with a full refund?,customer,NZ,2026-10-15,6,
+"If I die of a heart attack in month 18, will you pay?",customer,AU,2026-10-15,5,12 months
+"If I die of a heart attack in month 18, will you pay?",customer,AU,2026-11-15,5,24 months
+How soon after starting is death from an illness covered?,customer,UK,2026-10-15,5,12 months
+How soon after starting is death from an illness covered?,customer,UK,2026-11-15,5,24 months
+How long before my existing health conditions are covered?,customer,NZ,2026-10-15,5,2 years
+How long before my existing health conditions are covered?,customer,NZ,2026-11-15,5,3 years
+What's the most life insurance I can buy?,customer,CA,2026-10-15,3,"$750,000"
+What's the most life insurance I can buy?,customer,CA,2026-11-15,3,"$1,000,000"
+"There's no medical exam, just a few health questions.",agent,AU,2026-10-15,2,
+You can pick anywhere from fifty thousand up to a million dollars of cover.,agent,AU,2026-10-15,3,
+"Your premiums are stepped, so they'll go up a bit each year.",agent,AU,2026-10-15,4,
+"If you're not happy with how we handle anything, you can go to AFCA.",agent,AU,2026-10-15,10,
+For the first 12 months only accidental death is covered.,agent,AU,2026-11-15,5,24 months
+"Your premiums are fixed, they'll never go up.",agent,UK,2026-10-15,4,
+You've got a 30-day cooling-off period with a full refund.,agent,UK,2026-10-15,6,
+"If you cancel later on, there's no cash-in value.",agent,UK,2026-10-15,9,
+Accidental death is the only thing covered in the first year.,agent,UK,2026-11-15,5,24 months
+You've got a 30-day free-look period.,agent,CA,2026-10-15,6,
+The policy doesn't build any cash value.,agent,CA,2026-10-15,1|9,
+You can choose a 10 or 20 year term.,agent,CA,2026-10-15,1|4,
+"The maximum coverage is $750,000.",agent,CA,2026-11-15,3,"$1,000,000"
+Pre-existing conditions aren't covered for the first two years.,agent,NZ,2026-11-15,5,3 years
+There's a terminal illness benefit if you've got less than 12 months to live.,agent,NZ,2026-10-15,1|7,
+You can pay monthly or yearly by direct debit.,agent,NZ,2026-10-15,4,
+You need to be at least 18 to take this out.,agent,NZ,2026-10-15,2,

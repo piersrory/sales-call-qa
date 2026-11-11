@@ -58,6 +58,9 @@ class DomainPack:
     data_dir: Path  # holds calls/, labels.csv and assessments/
     # Reference documents for the RAG kit. The default, list, returns an empty list: no documents
     documents: Callable[[], list[Section]] = list
+    # How the RAG kit searches the documents: keywords, meaning or hybrid. Choose it with
+    # evaluate-retrieval on queries like the real ones, not by default
+    search_method: str = "hybrid"
     # What a live call is assumed to be when its metadata doesn't say, e.g. {"market": "AU"}
     call_defaults: dict[str, str] = field(default_factory=dict)
 

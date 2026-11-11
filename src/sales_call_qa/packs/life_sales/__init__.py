@@ -44,6 +44,9 @@ PACK = DomainPack(
     context=context,
     data_dir=REPO_ROOT / "data",
     documents=sections,
+    # Chosen by evaluate-retrieval on 11 Nov 2026: meaning-only search found the right clause
+    # first for 48 of 49 queries, hybrid for 40 (see docs/decisions.md)
+    search_method="meaning",
     # The live voice agent sells the AU product
     call_defaults={"market": "AU", "product": PRODUCTS["AU"].name, "agent_name": "Sam"},
 )

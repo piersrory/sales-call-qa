@@ -2,7 +2,7 @@ from collections import Counter
 from datetime import date
 
 from sales_call_qa.toolkit.pack import Section, load_pack
-from sales_call_qa.toolkit.rag import embedding_text, fuse, to_vector
+from sales_call_qa.toolkit.rag import embedding_text, fuse, ordered, to_vector
 
 
 def test_the_life_sales_pack_supplies_every_clause_of_every_wording():
@@ -38,3 +38,10 @@ def test_fusion_favours_a_section_both_rankings_like():
     assert scores[2] == 1 / 52 + 1 / 51  # 2nd by meaning, 1st by keywords
     assert scores[1] == 1 / 51  # 1st by meaning only
     assert max(scores, key=scores.get) == 2
+
+
+def test_each_search_method_orders_the_sections_its_own_way():
+    by_meaning, by_keyword = [1, 2, 3], [2, 4]
+    assert ordered(by_meaning, by_keyword, "meaning") == [1, 2, 3]
+    assert ordered(by_meaning, by_keyword, "keywords") == [2, 4]
+    assert ordered(by_meaning, by_keyword, "hybrid")[0] == 2

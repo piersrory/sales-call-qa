@@ -179,21 +179,41 @@ def fuse(*rankings: list[int], k: int = RRF_K) -> dict[int, float]:
     return scores
 
 
-def search(question: str, scope: str, on: date, pack: str | None = None, limit: int = 5) -> list[Hit]:
-    """The sections that best answer the question, from the versions in force on the date."""
-    params = {
-        "pack": pack or load_pack().name,
-        "scope": scope,
-        "on": on,
-        "question": question,
-        "vector": to_vector(embed([question])[0]),
-        "pool": POOL,
-    }
+def rankings(
+    conn: psycopg.Connection, question: str, vector: list[float], scope: str, on: date, pack: str
+) -> tuple[list[int], list[int]]:
+    """Section ids in force on the date, best first: by meaning, and by keywords."""
+    params = {"pack": pack, "scope": scope, "on": on, "question": question, "vector": to_vector(vector), "pool": POOL}
+    by_meaning = [row[0] for row in conn.execute(BY_MEANING, params)]
+    by_keyword = [row[0] for row in conn.execute(BY_KEYWORD, params)]
+    return by_meaning, by_keyword
+
+
+# The ways to search; a pack picks one (search_method), from evidence in evaluate-retrieval
+METHODS = ("keywords", "meaning", "hybrid")
+
+
+def ordered(by_meaning: list[int], by_keyword: list[int], method: str) -> list[int]:
+    """Section ids best first, by one ranking or by the two fused."""
+    if method == "meaning":
+        return by_meaning
+    if method == "keywords":
+        return by_keyword
+    scores = fuse(by_meaning, by_keyword)
+    return sorted(scores, key=scores.get, reverse=True)
+
+
+def search(
+    question: str, scope: str, on: date, pack: str | None = None, method: str | None = None, limit: int = 5
+) -> list[Hit]:
+    """The sections that best answer the question, from the versions in force on the date.
+    The method defaults to the pack's search_method."""
+    domain = load_pack(pack)
+    vector = embed([question])[0]
     with psycopg.connect(database_url()) as conn:
-        by_meaning = [row[0] for row in conn.execute(BY_MEANING, params)]
-        by_keyword = [row[0] for row in conn.execute(BY_KEYWORD, params)]
-        scores = fuse(by_meaning, by_keyword)
-        top = sorted(scores, key=scores.get, reverse=True)[:limit]
+        by_meaning, by_keyword = rankings(conn, question, vector, scope, on, domain.name)
+        top = ordered(by_meaning, by_keyword, method or domain.search_method)[:limit]
+        scores = fuse(by_meaning, by_keyword)  # shown on every hit, whichever method ordered them
         rows = conn.execute(
             """SELECT id, scope, document, version, effective_from, effective_to, number, title, body, context
                FROM document_sections WHERE id = ANY(%s)""",
@@ -219,11 +239,13 @@ def search_main() -> None:
     parser.add_argument("question")
     parser.add_argument("--scope", required=True, help="what the documents apply to, e.g. a market: AU")
     parser.add_argument("--on", type=date.fromisoformat, default=date.today(), help="the date of sale (default: today)")
+    parser.add_argument("--method", choices=METHODS, help="how to search (default: the pack's search_method)")
     parser.add_argument("--limit", type=int, default=5)
     args = parser.parse_args()
     load_dotenv(REPO_ROOT / ".env")
 
-    for n, hit in enumerate(search(args.question, args.scope, args.on, limit=args.limit), start=1):
+    hits = search(args.question, args.scope, args.on, method=args.method, limit=args.limit)
+    for n, hit in enumerate(hits, start=1):
         s = hit.section
         print(
             f"{n}. {s.scope} version {s.version}, clause {s.number} ({s.title})   score {hit.score:.4f}, "

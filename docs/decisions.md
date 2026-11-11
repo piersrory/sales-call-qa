@@ -62,3 +62,23 @@ Short records of design choices: what was decided, why, and what was left for la
 **Decision.** The code is now `toolkit/` (works for any conversation) and `packs/life_sales/` (everything about life insurance). `pack.py`, which describes what a pack must provide, moved into `toolkit/`. The call generator moved into the pack, because it's full of life sales detail (agent names, markets, planted breaches). The Claude settings it shared with the assessor moved to `toolkit/models.py`. `vapi.py` no longer imports the markets: a pack's `call_defaults` say what a live call is when its metadata doesn't.
 
 **Why.** The folder layout now says what the code does: the toolkit imports nothing from a pack except through `load_pack`, which a grep can check.
+
+## 2026-11-11: Meaning-only search for life sales, chosen by a retrieval eval
+
+**Decision.** The life sales pack searches its policy wordings by meaning only (`search_method="meaning"`). Keyword and hybrid search stay in the toolkit for packs that search exact identifiers.
+
+**Evidence.** `evaluate-retrieval` scores 49 queries, each with a date of sale and the clauses that answer it, against a random-guess baseline (hit@1 11%):
+
+| Queries | Keywords | Meaning | Hybrid |
+|---|---|---|---|
+| 32 customer questions | 56% | 97% | 72% |
+| 17 agent claims, written before any results | 94% | 100% | 100% |
+| Version check: the top clause quotes the figure in force (12) | 9 | 12 | 10 |
+
+On the customer questions, hybrid was wrong where meaning was right 8 times, and never the reverse: an exact McNemar p of about 0.008.
+
+**Why hybrid lost.** Customers don't use the policy's words ("payout" vs "cover amount", "money back" vs "refund"), and the keyword ranking matched filler words ("get older") and words in every clause ("life insurance"). Reciprocal rank fusion gives that noisy ranking an equal vote, so one accidental match can outvote the right answer. BM25 would down-weight words common to every clause, but it isn't in Postgres's built-in search or on Azure's managed Postgres.
+
+**What does the compliance work.** Every outdated-rule claim ("for the first 12 months…" on 15 Nov) was matched to the version in force under all three methods, because the date filter runs before ranking. The superseded clause is never a candidate.
+
+**Not tuned.** This chose between three fixed methods. No fusion weights were fitted to these queries, which would repeat the in-sample problem the review threshold has.
