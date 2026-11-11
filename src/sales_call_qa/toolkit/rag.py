@@ -1,4 +1,6 @@
-"""The RAG kit, part 1: put a domain pack's reference documents into Postgres, ready to search.
+"""The RAG kit: put a domain pack's reference documents into Postgres, then search them.
+
+Ingest:
 
 1. The pack supplies its documents already split into sections. For policy wordings that's
    one clause each, so a search result is a clause a verdict can cite.
@@ -13,6 +15,14 @@
     docker exec -i qa-postgres psql -U postgres < sql/documents.sql   # once: makes the table
     uv run ingest-documents                                           # re-running replaces the pack's rows
 
+Search (hybrid, filtered by date):
+
+1. Only sections in force on the date of sale, in the right scope, are searched at all.
+2. Postgres ranks them two ways: by meaning (closest embeddings) and by keywords.
+3. fuse() merges the two rankings, so a section near the top of both wins.
+
+    uv run search-documents "Am I covered if I die of a heart attack in month 3?" --scope AU --on 2026-10-15
+
 The embedding client reads OPENAI_API_KEY, and OPENAI_BASE_URL if it's set, so the same
 code runs through OpenRouter (there, also set EMBEDDING_MODEL=openai/text-embedding-3-small).
 """
@@ -21,6 +31,8 @@ import argparse
 import asyncio
 import logging
 import os
+from dataclasses import dataclass
+from datetime import date
 
 import anthropic
 import openai
@@ -118,6 +130,106 @@ def store(pack: str, sections: list[Section], contexts: list[str], vectors: list
                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s::vector)""",
                 rows,
             )
+
+
+RRF_K = 50  # damps the gap between ranks: 1st scores 1/51, 2nd 1/52, so one list can't dominate
+POOL = 20  # how many sections each ranking contributes before they're merged
+
+# Only sections of this pack and scope that were in force on the date. The filter runs
+# before ranking, so a superseded version never competes for a place in the results.
+IN_FORCE = """pack = %(pack)s AND scope = %(scope)s
+    AND effective_from <= %(on)s AND (effective_to IS NULL OR %(on)s < effective_to)"""
+
+# <=> is pgvector's cosine distance: 0 means the same direction, so same meaning
+BY_MEANING = f"""SELECT id FROM document_sections
+    WHERE {IN_FORCE}
+    ORDER BY embedding <=> %(vector)s::vector
+    LIMIT %(pool)s"""
+
+# The question's words joined with OR (|), not AND: a question rarely uses every word a
+# clause does. ts_rank_cd then ranks sections matching more of them, closer together, higher.
+BY_KEYWORD = f"""SELECT id FROM document_sections,
+        to_tsquery('english', replace(plainto_tsquery('english', %(question)s)::text, '&', '|')) AS query
+    WHERE {IN_FORCE} AND keywords @@ query
+    ORDER BY ts_rank_cd(keywords, query) DESC
+    LIMIT %(pool)s"""
+
+
+@dataclass(frozen=True)
+class Hit:
+    """One search result, with how each ranking placed it (None: not in that ranking)."""
+
+    id: int
+    section: Section
+    context: str
+    score: float
+    meaning_rank: int | None
+    keyword_rank: int | None
+
+
+def fuse(*rankings: list[int], k: int = RRF_K) -> dict[int, float]:
+    """Reciprocal rank fusion. Each ranking gives an item 1 / (k + its rank), and an item's
+    scores add up across rankings, so one near the top of both beats one top of only one.
+    It uses ranks, not raw scores, because cosine distances and keyword scores aren't on
+    the same scale."""
+    scores: dict[int, float] = {}
+    for ranking in rankings:
+        for rank, item in enumerate(ranking, start=1):
+            scores[item] = scores.get(item, 0) + 1 / (k + rank)
+    return scores
+
+
+def search(question: str, scope: str, on: date, pack: str | None = None, limit: int = 5) -> list[Hit]:
+    """The sections that best answer the question, from the versions in force on the date."""
+    params = {
+        "pack": pack or load_pack().name,
+        "scope": scope,
+        "on": on,
+        "question": question,
+        "vector": to_vector(embed([question])[0]),
+        "pool": POOL,
+    }
+    with psycopg.connect(database_url()) as conn:
+        by_meaning = [row[0] for row in conn.execute(BY_MEANING, params)]
+        by_keyword = [row[0] for row in conn.execute(BY_KEYWORD, params)]
+        scores = fuse(by_meaning, by_keyword)
+        top = sorted(scores, key=scores.get, reverse=True)[:limit]
+        rows = conn.execute(
+            """SELECT id, scope, document, version, effective_from, effective_to, number, title, body, context
+               FROM document_sections WHERE id = ANY(%s)""",
+            (top,),
+        ).fetchall()
+    by_id = {row[0]: row for row in rows}
+    hits = []
+    for id_ in top:
+        _, scope_, document, version, start, end, number, title, body, context = by_id[id_]
+        hits.append(Hit(
+            id=id_,
+            section=Section(scope_, document, version, start, end, number, title, body),
+            context=context,
+            score=scores[id_],
+            meaning_rank=by_meaning.index(id_) + 1 if id_ in by_meaning else None,
+            keyword_rank=by_keyword.index(id_) + 1 if id_ in by_keyword else None,
+        ))
+    return hits
+
+
+def search_main() -> None:
+    parser = argparse.ArgumentParser(description="Search a domain pack's documents, as the assessor will.")
+    parser.add_argument("question")
+    parser.add_argument("--scope", required=True, help="what the documents apply to, e.g. a market: AU")
+    parser.add_argument("--on", type=date.fromisoformat, default=date.today(), help="the date of sale (default: today)")
+    parser.add_argument("--limit", type=int, default=5)
+    args = parser.parse_args()
+    load_dotenv(REPO_ROOT / ".env")
+
+    for n, hit in enumerate(search(args.question, args.scope, args.on, limit=args.limit), start=1):
+        s = hit.section
+        print(
+            f"{n}. {s.scope} version {s.version}, clause {s.number} ({s.title})   score {hit.score:.4f}, "
+            f"meaning #{hit.meaning_rank or '-'}, keywords #{hit.keyword_rank or '-'}"
+        )
+        print(f"   {s.text[:120]}...")
 
 
 def main() -> None:

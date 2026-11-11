@@ -2,7 +2,7 @@ from collections import Counter
 from datetime import date
 
 from sales_call_qa.toolkit.pack import Section, load_pack
-from sales_call_qa.toolkit.rag import embedding_text, to_vector
+from sales_call_qa.toolkit.rag import embedding_text, fuse, to_vector
 
 
 def test_the_life_sales_pack_supplies_every_clause_of_every_wording():
@@ -29,3 +29,12 @@ def test_the_embedded_text_has_the_context_then_the_clause():
 
 def test_vectors_are_written_in_pgvector_form():
     assert to_vector([0.5, -1.0, 2e-05]) == "[0.5,-1.0,2e-05]"
+
+
+def test_fusion_favours_a_section_both_rankings_like():
+    by_meaning = [1, 2, 3]  # section ids, best first
+    by_keyword = [2, 4]
+    scores = fuse(by_meaning, by_keyword, k=50)
+    assert scores[2] == 1 / 52 + 1 / 51  # 2nd by meaning, 1st by keywords
+    assert scores[1] == 1 / 51  # 1st by meaning only
+    assert max(scores, key=scores.get) == 2

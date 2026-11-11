@@ -28,6 +28,7 @@ evaluate = "sales_call_qa.toolkit.evaluate:main"
 gaming-test = "sales_call_qa.toolkit.gaming:main"
 write-policies = "sales_call_qa.packs.life_sales.policies:main"
 ingest-documents = "sales_call_qa.toolkit.rag:main"
+search-documents = "sales_call_qa.toolkit.rag:search_main"
 
 [build-system]
 requires = ["uv_build>=0.11.26,<0.12.0"]
