@@ -25,7 +25,7 @@ import anthropic
 from dotenv import load_dotenv
 from pydantic import BaseModel, Field
 
-from sales_call_qa.pack import REPO_ROOT
+from sales_call_qa.pack import REPO_ROOT, Section
 from sales_call_qa.packs.life_sales.markets import PRODUCTS, Market
 
 log = logging.getLogger(__name__)
@@ -202,6 +202,24 @@ def from_markdown(text: str) -> Policy:
 
 def load_policies() -> list[Policy]:
     return [from_markdown(p.read_text()) for p in sorted(POLICIES_DIR.glob("*.md"))]
+
+
+def sections() -> list[Section]:
+    """Every clause of every wording, in the form the RAG kit ingests."""
+    return [
+        Section(
+            scope=str(p.market),
+            document=f"{p.product}: policy wording",
+            version=p.version,
+            effective_from=p.effective_from,
+            effective_to=p.effective_to,
+            number=c.number,
+            title=c.title,
+            text=c.text,
+        )
+        for p in load_policies()
+        for c in p.clauses
+    ]
 
 
 def main() -> None:

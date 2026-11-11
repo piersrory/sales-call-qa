@@ -27,6 +27,7 @@ assess-calls = "sales_call_qa.assess:main"
 evaluate = "sales_call_qa.evaluate:main"
 gaming-test = "sales_call_qa.gaming:main"
 write-policies = "sales_call_qa.packs.life_sales.policies:main"
+ingest-documents = "sales_call_qa.rag:main"
 
 [build-system]
 requires = ["uv_build>=0.11.26,<0.12.0"]

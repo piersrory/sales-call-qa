@@ -9,6 +9,7 @@ import importlib
 import os
 from collections.abc import Callable
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
 
 from sales_call_qa.schemas import Call
@@ -26,6 +27,27 @@ class Criterion:
 
 
 @dataclass(frozen=True)
+class Section:
+    """One searchable piece of a reference document, such as one clause of a policy wording.
+
+    Documents have versions, each in force from effective_from up to, but not including,
+    effective_to, so a search can find the wording that applied on the date of a sale.
+    """
+
+    scope: str  # what the document applies to, such as a market
+    document: str  # its title
+    version: int
+    effective_from: date
+    effective_to: date | None  # the day the next version starts; None means still in force
+    number: str
+    title: str
+    text: str
+
+    def in_force(self, on: date) -> bool:
+        return self.effective_from <= on and (self.effective_to is None or on < self.effective_to)
+
+
+@dataclass(frozen=True)
 class DomainPack:
     name: str
     criteria: tuple[Criterion, ...]  # every rubric item, in report order
@@ -34,6 +56,8 @@ class DomainPack:
     applicable: Callable[[Call], list[Criterion]]  # the items to ask about for this call
     context: Callable[[Call], str]  # reference text shown above the transcript
     data_dir: Path  # holds calls/, labels.csv and assessments/
+    # Reference documents for the RAG kit. The default, list, returns an empty list: no documents
+    documents: Callable[[], list[Section]] = list
 
 
 def load_pack(name: str | None = None) -> DomainPack:

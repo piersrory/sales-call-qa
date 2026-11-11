@@ -5,6 +5,7 @@ Everything the toolkit needs to know about this problem is built here into PACK.
 
 from sales_call_qa.pack import REPO_ROOT, DomainPack
 from sales_call_qa.packs.life_sales.markets import PRODUCTS
+from sales_call_qa.packs.life_sales.policies import sections
 from sales_call_qa.packs.life_sales.rubric import RUBRIC, Criterion
 from sales_call_qa.schemas import Call
 
@@ -42,4 +43,5 @@ PACK = DomainPack(
     applicable=applicable,
     context=context,
     data_dir=REPO_ROOT / "data",
+    documents=sections,
 )
