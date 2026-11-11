@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "sales-call-qa": {
+      "command": "uv",
+      "args": ["run", "mcp-server"]
+    }
+  }
+}

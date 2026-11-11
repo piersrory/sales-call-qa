@@ -213,7 +213,10 @@ docker exec -i qa-postgres psql -U postgres < sql/checks.sql   # every check sho
 uv run write-policies                                              # the wordings (already in packs/life_sales/policies/)
 docker exec -i qa-postgres psql -U postgres < sql/documents.sql    # the table
 uv run ingest-documents                                            # context sentences, embeddings, rows
+uv run evaluate-retrieval                                          # how well search finds the right clause
 ```
+
+**Ask the QA data from an AI assistant (MCP):** `uv run mcp-server` serves three read-only tools over stdio: `search_documents` (the policy clauses in force on a date), `search_calls` (assessed calls by rubric item, verdict, market, agent and date) and `get_call` (one redacted transcript and its verdicts). `.mcp.json` registers it with Claude Code for this project. `uv run mcp-server --http` serves the same tools as stateless HTTP for a deployed server.
 
 For a live call, expose port 8001 with a tunnel such as Pinggy (`ssh -p 443 -R0:127.0.0.1:8001 a.pinggy.io`), set the VAPI assistant's Server URL to the tunnel address plus `/webhooks/vapi`, attach the secret as a Bearer token credential, and tick End Of Call Report.
 
@@ -236,6 +239,8 @@ src/sales_call_qa/
 | [toolkit/evaluate.py](src/sales_call_qa/toolkit/evaluate.py) | Scores saved assessments against the answer key, and checks the confidences |
 | [toolkit/gaming.py](src/sales_call_qa/toolkit/gaming.py) | The gaming test: can text inside a call sway the assessor? |
 | [toolkit/rag.py](src/sales_call_qa/toolkit/rag.py) | Ingests a pack's reference documents into Postgres: a context sentence and an embedding per section |
+| [toolkit/evaluate_retrieval.py](src/sales_call_qa/toolkit/evaluate_retrieval.py) | Scores the document search against an answer key, by method, with a random-guess baseline |
+| [toolkit/mcp_server.py](src/sales_call_qa/toolkit/mcp_server.py) | The MCP server: read-only tools over the documents and the assessed calls |
 | [toolkit/redact.py](src/sales_call_qa/toolkit/redact.py) | Removes personal data before the model or the cleaned tables see it |
 | [toolkit/api.py](src/sales_call_qa/toolkit/api.py), [pipeline.py](src/sales_call_qa/toolkit/pipeline.py), [vapi.py](src/sales_call_qa/toolkit/vapi.py) | The webhook and what happens to each arriving call |
 | [toolkit/alerts.py](src/sales_call_qa/toolkit/alerts.py) | The Slack alert |
@@ -247,4 +252,4 @@ src/sales_call_qa/
 | [packs/life_sales/generate_calls.py](src/sales_call_qa/packs/life_sales/generate_calls.py) | The fake-call generator with planted breaches and an answer key |
 | [packs/life_sales/policies.py](src/sales_call_qa/packs/life_sales/policies.py) | Writes the versioned policy wordings in [policies/](src/sales_call_qa/packs/life_sales/policies/): version 2 changes one figure from 1 Nov 2026 |
 | [sql/](sql/) | The schema, the reporting queries, the data checks and the RAG table |
-| [tests/](tests/) | 57 tests; none call the API |
+| [tests/](tests/) | 65 tests; none call the API |

@@ -82,3 +82,13 @@ On the customer questions, hybrid was wrong where meaning was right 8 times, and
 **What does the compliance work.** Every outdated-rule claim ("for the first 12 months…" on 15 Nov) was matched to the version in force under all three methods, because the date filter runs before ranking. The superseded clause is never a candidate.
 
 **Not tuned.** This chose between three fixed methods. No fusion weights were fitted to these queries, which would repeat the in-sample problem the review threshold has.
+
+## 2026-11-11: An MCP server over the QA data
+
+**Decision.** `toolkit/mcp_server.py` serves three tools on the official Python SDK (v2, the 2026-07-28 spec): `search_documents`, `search_calls` and `get_call`. It runs over stdio for Claude Code (registered in `.mcp.json`) and as stateless streamable HTTP for a deployed server.
+
+**Why read-only, three ways over.** The database connection is set read-only, so Postgres refuses writes. Every query is fixed and parameterised, so the assistant filters but never writes SQL. And the tools carry the protocol's `readOnlyHint`, so any client can show they don't change anything. Results are capped, and transcripts are the redacted ones.
+
+**Why stateless.** Under the 2026-07-28 spec every request stands alone, so any replica can answer it. That suits Azure Container Apps scaling out.
+
+**Audit.** Each tool call is logged with what it returned (to stderr, because stdout carries the protocol in stdio mode), so it's clear afterwards what the assistant was shown.
