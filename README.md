@@ -29,11 +29,11 @@ flowchart LR
     D[(sales.csv)] --> Q
 ```
 
-1. **Webhook** ([api.py](src/sales_call_qa/api.py)): VAPI posts an end-of-call report. The endpoint checks a shared secret in constant time, ignores other message types, replies straight away and assesses in the background, so VAPI never waits on the model.
-2. **Store the raw payload** ([pipeline.py](src/sales_call_qa/pipeline.py)): untouched, in `raw_events`, keyed on the call ID. `ON CONFLICT DO NOTHING` makes a repeated delivery harmless.
-3. **Convert** ([vapi.py](src/sales_call_qa/vapi.py)): VAPI's messages become the transcript format the assessor uses.
-4. **Redact** ([redact.py](src/sales_call_qa/redact.py)): names, dates of birth, phone numbers, emails and card numbers become placeholders such as `<PERSON>` before anything reaches the model or the cleaned `calls` table.
-5. **Assess** ([assess.py](src/sales_call_qa/assess.py)): one Claude call per sales call returns a verdict for each rubric item (pass, fail or n/a) with an exact quote, its timestamp and a one-line reason. Rules that code already knows, such as an Australia-only item, are filled in by code rather than the model.
+1. **Webhook** ([api.py](src/sales_call_qa/toolkit/api.py)): VAPI posts an end-of-call report. The endpoint checks a shared secret in constant time, ignores other message types, replies straight away and assesses in the background, so VAPI never waits on the model.
+2. **Store the raw payload** ([pipeline.py](src/sales_call_qa/toolkit/pipeline.py)): untouched, in `raw_events`, keyed on the call ID. `ON CONFLICT DO NOTHING` makes a repeated delivery harmless.
+3. **Convert** ([vapi.py](src/sales_call_qa/toolkit/vapi.py)): VAPI's messages become the transcript format the assessor uses.
+4. **Redact** ([redact.py](src/sales_call_qa/toolkit/redact.py)): names, dates of birth, phone numbers, emails and card numbers become placeholders such as `<PERSON>` before anything reaches the model or the cleaned `calls` table.
+5. **Assess** ([assess.py](src/sales_call_qa/toolkit/assess.py)): one Claude call per sales call returns a verdict for each rubric item (pass, fail or n/a) with an exact quote, its timestamp and a one-line reason. Rules that code already knows, such as an Australia-only item, are filled in by code rather than the model.
 6. **Check every quote**: code confirms each quote really appears in the redacted transcript. A quote that can't be found is saved with `evidence_verified = false` and flagged, not silently retried.
 7. **Store and alert**: the run (model, prompt version, tokens, seconds) and its eight verdicts go to Postgres, every call ends `assessed` or `failed` with its error, and any breach is posted to Slack with the agent's quoted words.
 8. **Report** ([sql/](sql/)): hand-written SQL joins verdicts to sales data.
@@ -172,7 +172,7 @@ Needs Python 3.13, [uv](https://docs.astral.sh/uv/), Docker, and gitleaks (`brew
 
 ```bash
 uv sync
-cp .env.example .env              # add ANTHROPIC_API_KEY, VAPI_WEBHOOK_SECRET and (optional) SLACK_WEBHOOK_URL
+cp .env.example .env              # add ANTHROPIC_API_KEY, VAPI_WEBHOOK_SECRET, OPENAI_API_KEY (embeddings) and (optional) SLACK_WEBHOOK_URL
 uv run pre-commit install         # gitleaks blocks any commit containing a secret
 uv run pytest
 ```
@@ -196,32 +196,55 @@ uv run gaming-test call-019 call-020 call-037    # the gaming test
 **The pipeline:**
 
 ```bash
-docker run --name qa-postgres -e POSTGRES_PASSWORD=postgres -p 5433:5432 -d postgres:17
+docker run --name qa-postgres -e POSTGRES_PASSWORD=postgres -p 5433:5432 -d pgvector/pgvector:pg17   # Postgres 17 with pgvector
 docker exec -i qa-postgres psql -U postgres < sql/schema.sql
 docker exec -i qa-postgres psql -U postgres -c "COPY sales FROM STDIN WITH (FORMAT csv, HEADER true)" < data/sales.csv
 docker exec -i qa-postgres psql -U postgres -c "INSERT INTO fx_rates VALUES ('AUD', 1), ('GBP', 1.95), ('CAD', 1.10), ('NZD', 0.91)"
 
-uv run uvicorn sales_call_qa.api:app --port 8001    # the webhook
-uv run python -m sales_call_qa.replay               # in another terminal: the 40 test calls, through the webhook
+uv run uvicorn sales_call_qa.toolkit.api:app --port 8001    # the webhook
+uv run python -m sales_call_qa.toolkit.replay               # in another terminal: the 40 test calls, through the webhook
 docker exec -i qa-postgres psql -U postgres < sql/breach_rates.sql
 docker exec -i qa-postgres psql -U postgres < sql/checks.sql   # every check should return no rows
+```
+
+**Policy search (RAG)**, with the database above running:
+
+```bash
+uv run write-policies                                              # the wordings (already in packs/life_sales/policies/)
+docker exec -i qa-postgres psql -U postgres < sql/documents.sql    # the table
+uv run ingest-documents                                            # context sentences, embeddings, rows
 ```
 
 For a live call, expose port 8001 with a tunnel such as Pinggy (`ssh -p 443 -R0:127.0.0.1:8001 a.pinggy.io`), set the VAPI assistant's Server URL to the tunnel address plus `/webhooks/vapi`, attach the secret as a Bearer token credential, and tick End Of Call Report.
 
 ## Project layout
 
+The code is in two halves. `toolkit/` works for any kind of conversation and never names a domain. `packs/life_sales/` holds everything about life insurance sales calls. A new problem is a new pack folder, with no toolkit changes.
+
+```
+src/sales_call_qa/
+├── toolkit/            assess, evaluate, gaming test, RAG, redaction, webhook, alerts
+│   └── pack.py         what a pack must provide (DomainPack, Section)
+└── packs/
+    └── life_sales/     rubric, markets, policy wordings, test-call generator
+```
+
 | Path | What it does |
 |---|---|
-| [src/sales_call_qa/packs/life_sales/rubric.py](src/sales_call_qa/packs/life_sales/rubric.py) | The 8 rubric items: what a compliant agent does, and what a breach looks like |
-| [src/sales_call_qa/packs/life_sales/markets.py](src/sales_call_qa/packs/life_sales/markets.py) | AU, UK, CA and NZ: currency, time zone and the made-up product facts |
-| [src/sales_call_qa/generate_calls.py](src/sales_call_qa/generate_calls.py) | The fake-call generator with planted breaches and an answer key |
-| [src/sales_call_qa/redact.py](src/sales_call_qa/redact.py) | Removes personal data before the model or the cleaned tables see it |
-| [src/sales_call_qa/assess.py](src/sales_call_qa/assess.py) | The assessor, the quote check, and `assess-calls` |
-| [src/sales_call_qa/evaluate.py](src/sales_call_qa/evaluate.py) | Scores saved assessments against the answer key, and checks the confidences |
-| [src/sales_call_qa/gaming.py](src/sales_call_qa/gaming.py) | The gaming test: can text inside a call sway the assessor? |
-| [src/sales_call_qa/api.py](src/sales_call_qa/api.py), [pipeline.py](src/sales_call_qa/pipeline.py), [vapi.py](src/sales_call_qa/vapi.py) | The webhook and what happens to each arriving call |
-| [src/sales_call_qa/alerts.py](src/sales_call_qa/alerts.py) | The Slack alert |
-| [src/sales_call_qa/replay.py](src/sales_call_qa/replay.py) | Sends the test calls through the webhook in VAPI's format |
-| [sql/](sql/) | The schema, the reporting queries and the data checks |
-| [tests/](tests/) | 45 tests; none call the API |
+| [toolkit/pack.py](src/sales_call_qa/toolkit/pack.py) | What a domain pack must provide, and `load_pack`, which picks one by the `DOMAIN_PACK` setting |
+| [toolkit/assess.py](src/sales_call_qa/toolkit/assess.py) | The assessor, the quote check, and `assess-calls` |
+| [toolkit/evaluate.py](src/sales_call_qa/toolkit/evaluate.py) | Scores saved assessments against the answer key, and checks the confidences |
+| [toolkit/gaming.py](src/sales_call_qa/toolkit/gaming.py) | The gaming test: can text inside a call sway the assessor? |
+| [toolkit/rag.py](src/sales_call_qa/toolkit/rag.py) | Ingests a pack's reference documents into Postgres: a context sentence and an embedding per section |
+| [toolkit/redact.py](src/sales_call_qa/toolkit/redact.py) | Removes personal data before the model or the cleaned tables see it |
+| [toolkit/api.py](src/sales_call_qa/toolkit/api.py), [pipeline.py](src/sales_call_qa/toolkit/pipeline.py), [vapi.py](src/sales_call_qa/toolkit/vapi.py) | The webhook and what happens to each arriving call |
+| [toolkit/alerts.py](src/sales_call_qa/toolkit/alerts.py) | The Slack alert |
+| [toolkit/replay.py](src/sales_call_qa/toolkit/replay.py) | Sends the test calls through the webhook in VAPI's format |
+| [toolkit/models.py](src/sales_call_qa/toolkit/models.py) | Settings shared by everything that calls Claude |
+| [packs/life_sales/\_\_init\_\_.py](src/sales_call_qa/packs/life_sales/__init__.py) | The pack itself: the assessor's domain prompt, which items apply, and the product facts shown to it |
+| [packs/life_sales/rubric.py](src/sales_call_qa/packs/life_sales/rubric.py) | The 8 rubric items: what a compliant agent does, and what a breach looks like |
+| [packs/life_sales/markets.py](src/sales_call_qa/packs/life_sales/markets.py) | AU, UK, CA and NZ: currency, time zone and the made-up product facts |
+| [packs/life_sales/generate_calls.py](src/sales_call_qa/packs/life_sales/generate_calls.py) | The fake-call generator with planted breaches and an answer key |
+| [packs/life_sales/policies.py](src/sales_call_qa/packs/life_sales/policies.py) | Writes the versioned policy wordings in [policies/](src/sales_call_qa/packs/life_sales/policies/): version 2 changes one figure from 1 Nov 2026 |
+| [sql/](sql/) | The schema, the reporting queries, the data checks and the RAG table |
+| [tests/](tests/) | 57 tests; none call the API |

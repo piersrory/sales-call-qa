@@ -1,4 +1,4 @@
-from sales_call_qa.redact import redact
+from sales_call_qa.toolkit.redact import redact
 
 
 def test_name_and_date_of_birth_are_replaced():

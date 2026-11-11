@@ -1,5 +1,5 @@
-from sales_call_qa.alerts import breach_message
-from sales_call_qa.schemas import AssessmentRecord, CheckedVerdict, Verdict
+from sales_call_qa.toolkit.alerts import breach_message
+from sales_call_qa.toolkit.schemas import AssessmentRecord, CheckedVerdict, Verdict
 
 
 def record(*verdicts: CheckedVerdict) -> AssessmentRecord:

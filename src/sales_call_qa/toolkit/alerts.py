@@ -4,7 +4,7 @@ import os
 
 import httpx
 
-from sales_call_qa.schemas import AssessmentRecord, Verdict
+from sales_call_qa.toolkit.schemas import AssessmentRecord, Verdict
 
 
 def breach_message(record: AssessmentRecord) -> str | None:

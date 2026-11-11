@@ -3,11 +3,11 @@
 Everything the toolkit needs to know about this problem is built here into PACK.
 """
 
-from sales_call_qa.pack import REPO_ROOT, DomainPack
+from sales_call_qa.toolkit.pack import REPO_ROOT, DomainPack
 from sales_call_qa.packs.life_sales.markets import PRODUCTS
 from sales_call_qa.packs.life_sales.policies import sections
 from sales_call_qa.packs.life_sales.rubric import RUBRIC, Criterion
-from sales_call_qa.schemas import Call
+from sales_call_qa.toolkit.schemas import Call
 
 # The domain half of the assessor's instructions. The toolkit adds the generic rules
 # (quoting, evidence, confidence) after it: see ASSESSOR_RULES in assess.py.
@@ -44,4 +44,6 @@ PACK = DomainPack(
     context=context,
     data_dir=REPO_ROOT / "data",
     documents=sections,
+    # The live voice agent sells the AU product
+    call_defaults={"market": "AU", "product": PRODUCTS["AU"].name, "agent_name": "Sam"},
 )

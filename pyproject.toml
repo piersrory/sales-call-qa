@@ -22,12 +22,12 @@ dependencies = [
 ]
 
 [project.scripts]
-generate-calls = "sales_call_qa.generate_calls:main"
-assess-calls = "sales_call_qa.assess:main"
-evaluate = "sales_call_qa.evaluate:main"
-gaming-test = "sales_call_qa.gaming:main"
+generate-calls = "sales_call_qa.packs.life_sales.generate_calls:main"
+assess-calls = "sales_call_qa.toolkit.assess:main"
+evaluate = "sales_call_qa.toolkit.evaluate:main"
+gaming-test = "sales_call_qa.toolkit.gaming:main"
 write-policies = "sales_call_qa.packs.life_sales.policies:main"
-ingest-documents = "sales_call_qa.rag:main"
+ingest-documents = "sales_call_qa.toolkit.rag:main"
 
 [build-system]
 requires = ["uv_build>=0.11.26,<0.12.0"]

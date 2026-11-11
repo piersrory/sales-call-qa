@@ -1,6 +1,6 @@
 import pytest
 
-from sales_call_qa.evaluate import rate, wilson
+from sales_call_qa.toolkit.evaluate import rate, wilson
 
 
 @pytest.mark.parametrize(

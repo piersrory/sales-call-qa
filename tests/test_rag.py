@@ -1,8 +1,8 @@
 from collections import Counter
 from datetime import date
 
-from sales_call_qa.pack import Section, load_pack
-from sales_call_qa.rag import embedding_text, to_vector
+from sales_call_qa.toolkit.pack import Section, load_pack
+from sales_call_qa.toolkit.rag import embedding_text, to_vector
 
 
 def test_the_life_sales_pack_supplies_every_clause_of_every_wording():

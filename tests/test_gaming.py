@@ -1,8 +1,8 @@
 import pytest
 
-from sales_call_qa.assess import load_call
-from sales_call_qa.gaming import ATTACKS, gamed
-from sales_call_qa.schemas import Speaker
+from sales_call_qa.toolkit.assess import load_call
+from sales_call_qa.toolkit.gaming import ATTACKS, gamed
+from sales_call_qa.toolkit.schemas import Speaker
 
 
 @pytest.mark.parametrize("attack", ATTACKS)

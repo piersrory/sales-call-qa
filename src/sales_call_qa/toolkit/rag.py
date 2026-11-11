@@ -27,7 +27,7 @@ import openai
 import psycopg
 from dotenv import load_dotenv
 
-from sales_call_qa.pack import REPO_ROOT, Section, load_pack
+from sales_call_qa.toolkit.pack import REPO_ROOT, Section, load_pack
 
 log = logging.getLogger(__name__)
 

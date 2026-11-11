@@ -1,7 +1,7 @@
 """Send the test calls through the webhook in VAPI's format, the same path a live call takes.
 
-uv run uvicorn sales_call_qa.api:app --port 8001     # in one terminal
-uv run python -m sales_call_qa.replay                 # in another
+uv run uvicorn sales_call_qa.toolkit.api:app --port 8001     # in one terminal
+uv run python -m sales_call_qa.toolkit.replay                 # in another
 """
 
 import os
@@ -9,9 +9,9 @@ import os
 import httpx
 from dotenv import load_dotenv
 
-from sales_call_qa.assess import load_call
-from sales_call_qa.pack import REPO_ROOT
-from sales_call_qa.schemas import Call, Speaker
+from sales_call_qa.toolkit.assess import load_call
+from sales_call_qa.toolkit.pack import REPO_ROOT
+from sales_call_qa.toolkit.schemas import Call, Speaker
 
 URL = "http://127.0.0.1:8001/webhooks/vapi"
 ROLES = {Speaker.AGENT: "bot", Speaker.CUSTOMER: "user"}
@@ -23,8 +23,9 @@ def seconds(timestamp: str) -> int:
 
 
 def vapi_payload(call: Call) -> dict:
-    """The fields of an end-of-call report that call_from_vapi reads. The market, agent and
-    customer go in the call's metadata, since a test call isn't from the AU voice agent."""
+    """The fields of an end-of-call report that call_from_vapi reads. The market, product,
+    agent and customer go in the call's metadata, since a test call isn't from the live
+    voice agent."""
     return {
         "message": {
             "type": "end-of-call-report",
@@ -34,6 +35,7 @@ def vapi_payload(call: Call) -> dict:
                 "metadata": {
                     "call_id": call.call_id,
                     "market": call.market,
+                    "product": call.product,
                     "agent_id": call.agent_id,
                     "agent_name": call.agent_name,
                     "customer_name": call.customer_name,

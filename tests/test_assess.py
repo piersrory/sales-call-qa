@@ -1,4 +1,4 @@
-from sales_call_qa.assess import (
+from sales_call_qa.toolkit.assess import (
     PACK,
     check_assessment,
     format_transcript,
@@ -8,7 +8,7 @@ from sales_call_qa.assess import (
     verify_evidence,
     with_market_rows,
 )
-from sales_call_qa.schemas import Assessment, ItemVerdict, Verdict
+from sales_call_qa.toolkit.schemas import Assessment, ItemVerdict, Verdict
 
 
 def model_answer(call) -> Assessment:

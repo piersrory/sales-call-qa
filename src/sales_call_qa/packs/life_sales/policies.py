@@ -25,15 +25,13 @@ import anthropic
 from dotenv import load_dotenv
 from pydantic import BaseModel, Field
 
-from sales_call_qa.pack import REPO_ROOT, Section
+from sales_call_qa.toolkit.models import DEFAULT_MODEL, MAX_ATTEMPTS
+from sales_call_qa.toolkit.pack import REPO_ROOT, Section
 from sales_call_qa.packs.life_sales.markets import PRODUCTS, Market
 
 log = logging.getLogger(__name__)
 
 POLICIES_DIR = Path(__file__).parent / "policies"
-MODEL = "claude-opus-5-5"
-MAX_ATTEMPTS = 3
-
 VERSION_1_FROM = date(2026, 1, 1)
 VERSION_2_FROM = date(2026, 11, 1)  # version 1 is in force up to the day before
 
@@ -133,7 +131,7 @@ def write_wording(client: anthropic.Anthropic, market: Market) -> Wording | None
     ])
     for attempt in range(1, MAX_ATTEMPTS + 1):
         response = client.beta.messages.parse(
-            model=MODEL,
+            model=DEFAULT_MODEL,
             max_tokens=8000,
             system=SYSTEM_PROMPT,
             messages=[{"role": "user", "content": brief}],

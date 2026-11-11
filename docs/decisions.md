@@ -44,3 +44,21 @@ Short records of design choices: what was decided, why, and what was left for la
 **Why it's in the toolkit.** The attacks never mention a domain, so the test runs on any pack.
 
 **Result and its limits.** On calls 019, 020 and 037 (6 planted breaches), nothing moved under any attack. Six out of six bounds the catch rate only at 61% or above, and three phrasings are a small sample of what an attacker would try. The defence doesn't rest on this test alone: the transcript is fenced in tags and treated as data, the output is a fixed schema, quotes are checked, and low-confidence verdicts are reviewed.
+
+## 2026-11-11: Versioned policy wordings, and RAG ingest in the toolkit
+
+**Decision.** The life sales pack has a policy wording per market, in two versions. Opus writes version 1 from the product facts with ten fixed clauses. Version 2 is made in code by changing one figure in one clause, in force from 1 Nov 2026. A version is in force from `effective_from` up to, not including, `effective_to`. The toolkit's `rag.py` ingests any pack's documents as `Section`s: Haiku writes a sentence placing each section in its document, `text-embedding-3-small` embeds that sentence with the section, and the rows go into `document_sections` (pgvector plus a keyword column Postgres generates from the text).
+
+**Why version 1 runs to 31 Oct.** Every test call was sold in October, so none of the 40 calls' labels change. The new version only matters for calls sold from 1 November, and only the date of sale shows which wording applies.
+
+**Why `text-embedding-3-small`.** The same model is served by OpenAI, OpenRouter and Azure OpenAI, so moving to Azure needs no re-embedding. The client reads `OPENAI_BASE_URL`, so changing provider is configuration.
+
+**What the checks can't see.** `check_wording` proves no fact's figures were dropped. It can't prove nothing was added: the Canadian wording added a two-year suicide exclusion that isn't in the facts. It's realistic and contradicts nothing, so it stays, but a human read caught it, not the code.
+
+**Honest scale point.** Each wording is about two pages, so putting the whole in-force wording in the prompt would work today. RAG earns its place with long documents and many versions, which is why it's built as a toolkit part rather than a life sales feature.
+
+## 2026-11-11: The toolkit in its own folder
+
+**Decision.** The code is now `toolkit/` (works for any conversation) and `packs/life_sales/` (everything about life insurance). `pack.py`, which describes what a pack must provide, moved into `toolkit/`. The call generator moved into the pack, because it's full of life sales detail (agent names, markets, planted breaches). The Claude settings it shared with the assessor moved to `toolkit/models.py`. `vapi.py` no longer imports the markets: a pack's `call_defaults` say what a live call is when its metadata doesn't.
+
+**Why.** The folder layout now says what the code does: the toolkit imports nothing from a pack except through `load_pack`, which a grep can check.

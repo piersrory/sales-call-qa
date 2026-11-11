@@ -16,8 +16,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import NamedTuple
 
-from sales_call_qa.assess import ASSESSMENTS_DIR, PACK
-from sales_call_qa.schemas import AssessmentRecord, Verdict
+from sales_call_qa.toolkit.assess import ASSESSMENTS_DIR, PACK
+from sales_call_qa.toolkit.schemas import AssessmentRecord, Verdict
 
 # Dollars per million tokens (input, output), from Anthropic's pricing page, October 2026.
 # Check current prices before quoting costs.

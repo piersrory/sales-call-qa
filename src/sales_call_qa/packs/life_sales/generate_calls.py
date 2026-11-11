@@ -28,15 +28,14 @@ from dotenv import load_dotenv
 
 from sales_call_qa.packs.life_sales.markets import PRODUCTS, TIMEZONES, Market, Product
 from sales_call_qa.packs.life_sales.rubric import RUBRIC
-from sales_call_qa.pack import REPO_ROOT
-from sales_call_qa.schemas import Call, Dialogue, Speaker, Verdict
+from sales_call_qa.toolkit.models import DEFAULT_MODEL, MAX_ATTEMPTS, fallback_options
+from sales_call_qa.toolkit.pack import REPO_ROOT
+from sales_call_qa.toolkit.schemas import Call, Dialogue, Speaker, Verdict
 
 log = logging.getLogger(__name__)
 
-DEFAULT_MODEL = "claude-opus-5-5"
 LAST_CALL_DAY = date(2026, 10, 30)  # calls are spread over the 4 weeks up to this day
 MIN_TURNS = 16
-MAX_ATTEMPTS = 3
 TIMESTAMP = re.compile(r"^\d{2}:[0-5]\d$")
 
 AGENTS = {
@@ -214,14 +213,6 @@ def check_dialogue(dialogue: Dialogue) -> list[str]:
         if seconds != sorted(seconds):
             problems.append("timestamps go backwards")
     return problems
-
-
-def fallback_options(model: str) -> dict:
-    """If Claude declines a request, re-run it server-side on the model Anthropic
-    recommends for that case. Haiku has no server-side fallback, so it gets none."""
-    if model.startswith("claude-haiku"):
-        return {}
-    return {"betas": ["server-side-fallback-2026-07-01"], "fallbacks": "default"}
 
 
 async def write_call(client: anthropic.AsyncAnthropic, plan: CallPlan, model: str) -> Call | None:

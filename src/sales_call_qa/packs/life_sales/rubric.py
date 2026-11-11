@@ -6,7 +6,7 @@ Illustrative only, not legal advice. Each criterion says what a compliant agent 
 
 from dataclasses import dataclass
 
-from sales_call_qa import pack
+from sales_call_qa.toolkit import pack
 from sales_call_qa.packs.life_sales.markets import Market
 
 

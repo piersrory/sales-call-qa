@@ -2,8 +2,8 @@
 
 from datetime import datetime
 
-from sales_call_qa.packs.life_sales.markets import PRODUCTS, Market
-from sales_call_qa.schemas import Call, Speaker, Turn
+from sales_call_qa.toolkit.pack import load_pack
+from sales_call_qa.toolkit.schemas import Call, Speaker, Turn
 
 # Who said it. Other roles (the system prompt, tool calls) aren't part of the conversation.
 SPEAKERS = {"bot": Speaker.AGENT, "user": Speaker.CUSTOMER}
@@ -16,17 +16,17 @@ def mmss(seconds: float) -> str:
 
 def call_from_vapi(payload: dict) -> Call:
     message = payload["message"]
-    # Live calls come from the AU voice agent. Replayed test calls say which market,
-    # agent and customer they're from in the call's metadata.
-    meta = message["call"].get("metadata") or {}
-    market = Market(meta.get("market", "AU"))
+    # Replayed test calls say which market, product, agent and customer they're from in
+    # the call's metadata. A live call from the voice agent doesn't, so the pack's
+    # defaults fill the gaps (for life_sales: the AU product and its agent).
+    meta = {**load_pack().call_defaults, **(message["call"].get("metadata") or {})}
     return Call(
         call_id=meta.get("call_id", message["call"]["id"]),
-        market=market,
+        market=meta["market"],
         agent_id=meta.get("agent_id", "vapi"),
-        agent_name=meta.get("agent_name", "Sam"),
+        agent_name=meta.get("agent_name", "Agent"),
         customer_name=meta.get("customer_name", ""),  # unknown on a live call
-        product=PRODUCTS[market].name,
+        product=meta["product"],
         started_at=datetime.fromisoformat(message["startedAt"]),
         turns=[
             Turn(

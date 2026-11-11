@@ -1,7 +1,7 @@
-from sales_call_qa.generate_calls import MIN_TURNS, check_dialogue, make_plans
+from sales_call_qa.packs.life_sales.generate_calls import MIN_TURNS, check_dialogue, make_plans
 from sales_call_qa.packs.life_sales.markets import Market
 from sales_call_qa.packs.life_sales.rubric import RUBRIC
-from sales_call_qa.schemas import Dialogue, Speaker, Turn, Verdict
+from sales_call_qa.toolkit.schemas import Dialogue, Speaker, Turn, Verdict
 
 PLANS = make_plans(40, seed=7)
 GOOD_TIMESTAMPS = [f"{s // 60:02d}:{s % 60:02d}" for s in range(0, MIN_TURNS * 15, 15)]

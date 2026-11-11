@@ -8,13 +8,13 @@ under packs/, and the toolkit reads it through a DomainPack.
 import importlib
 import os
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 
-from sales_call_qa.schemas import Call
+from sales_call_qa.toolkit.schemas import Call
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parents[3]
 
 
 @dataclass(frozen=True)
@@ -58,6 +58,8 @@ class DomainPack:
     data_dir: Path  # holds calls/, labels.csv and assessments/
     # Reference documents for the RAG kit. The default, list, returns an empty list: no documents
     documents: Callable[[], list[Section]] = list
+    # What a live call is assumed to be when its metadata doesn't say, e.g. {"market": "AU"}
+    call_defaults: dict[str, str] = field(default_factory=dict)
 
 
 def load_pack(name: str | None = None) -> DomainPack:

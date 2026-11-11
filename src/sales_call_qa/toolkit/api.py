@@ -1,6 +1,6 @@
 """The webhook VAPI calls when a call ends.
 
-uv run uvicorn sales_call_qa.api:app --reload --port 8001
+uv run uvicorn sales_call_qa.toolkit.api:app --reload --port 8001
 """
 
 import hmac
@@ -10,8 +10,8 @@ import os
 from dotenv import load_dotenv
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
 
-from sales_call_qa.pack import REPO_ROOT
-from sales_call_qa.pipeline import process_call
+from sales_call_qa.toolkit.pack import REPO_ROOT
+from sales_call_qa.toolkit.pipeline import process_call
 
 load_dotenv(REPO_ROOT / ".env")
 logging.basicConfig(level=logging.WARNING, format="%(message)s")

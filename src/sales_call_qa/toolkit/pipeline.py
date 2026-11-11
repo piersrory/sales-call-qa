@@ -10,10 +10,10 @@ import logging
 import anthropic
 import httpx
 
-from sales_call_qa.assess import assess, format_transcript, redacted_turns
-from sales_call_qa.schemas import Call, AssessmentRecord
-from sales_call_qa.vapi import call_from_vapi
-from sales_call_qa.alerts import alert
+from sales_call_qa.toolkit.assess import assess, format_transcript, redacted_turns
+from sales_call_qa.toolkit.schemas import Call, AssessmentRecord
+from sales_call_qa.toolkit.vapi import call_from_vapi
+from sales_call_qa.toolkit.alerts import alert
 
 log = logging.getLogger(__name__)
 

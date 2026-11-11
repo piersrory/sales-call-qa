@@ -2,8 +2,8 @@ import hashlib
 
 import pytest
 
-from sales_call_qa.assess import PACK, build_prompt, load_call, system_prompt
-from sales_call_qa.pack import load_pack
+from sales_call_qa.toolkit.assess import PACK, build_prompt, load_call, system_prompt
+from sales_call_qa.toolkit.pack import load_pack
 
 # Fingerprint of the full prompt for the pack's first call, by pack and prompt version. The
 # saved results in data/assessments/<model>/<version> are only meaningful if the prompt
