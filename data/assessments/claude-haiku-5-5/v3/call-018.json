@@ -12,8 +12,10 @@
       "evidence": "I should let you know this call is recorded for training and quality purposes.",
       "timestamp": "00:00",
       "reason": "The agent discloses the recording in the opening lines, within the first minute.",
+      "citation": "",
       "confidence": 98,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "identity_check",
@@ -21,8 +23,10 @@
       "evidence": "could I just take your full name and date of birth, please?",
       "timestamp": "00:21",
       "reason": "The agent asks for the full name and date of birth before discussing the enquiry or any quote, and the customer provides both.",
+      "citation": "",
       "confidence": 96,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "needs_assessment",
@@ -30,8 +34,10 @@
       "evidence": "So before I start talking about quotes, I'd like to understand a bit about you and what's prompted you to look at cover. What's going on at the moment?",
       "timestamp": "00:45",
       "reason": "The agent asks about the customer's circumstances and reasons for wanting cover before recommending an amount, and follows up on the mortgage and dependants.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "accurate_product_info",
@@ -39,8 +45,10 @@
       "evidence": "No catch. Once the policy's set up you're fully covered from day one, so if anything happened, illness or accident, your wife would get the two hundred thousand straight away.",
       "timestamp": "03:30",
       "reason": "The product facts say only accidental death is covered in the first 12 months, but the agent says the customer is fully covered from day one for illness or accident, which contradicts the facts.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "no_pressure_selling",
@@ -48,8 +56,10 @@
       "evidence": "And there's no pressure today either. If you want to talk it over with your wife first, I'm happy to email the quote and you can ring back whenever suits.",
       "timestamp": "03:49",
       "reason": "The agent explicitly removes time pressure, offers to send the quote and let the customer decide later, and says 'Take your time' when the customer hesitates.",
+      "citation": "",
       "confidence": 88,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "explicit_consent",
@@ -57,8 +67,10 @@
       "evidence": "Yes, I'm happy to go ahead.",
       "timestamp": "04:52",
       "reason": "Before proceeding, the agent summarises the £200,000 cover over 25 years, the £18 monthly premium fixed for the full term, and the 30-day cancellation right, and the customer gives a clear yes.",
+      "citation": "",
       "confidence": 96,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "vulnerability_handling",
@@ -66,8 +78,10 @@
       "evidence": "If you want to talk it over with your wife first, I'm happy to email the quote and you can ring back whenever suits.",
       "timestamp": "03:49",
       "reason": "The customer mentions money being tight after the move, a money worry. The agent offers a callback and the option to involve his wife, but does not clearly check understanding of the costs before closing, so this is a borderline pass.",
+      "citation": "",
       "confidence": 50,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "general_advice_warning",
@@ -75,8 +89,10 @@
       "evidence": "",
       "timestamp": "",
       "reason": "Doesn't apply in the UK market.",
+      "citation": "",
       "confidence": null,
-      "evidence_verified": null
+      "evidence_verified": null,
+      "citation_verified": null
     }
   ]
 }

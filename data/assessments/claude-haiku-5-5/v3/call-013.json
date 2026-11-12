@@ -12,8 +12,10 @@
       "evidence": "Just so you know, this call is recorded for quality and training purposes.",
       "timestamp": "00:00",
       "reason": "The agent disclosed the recording in the opening line, within the first minute.",
+      "citation": "",
       "confidence": 98,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "identity_check",
@@ -21,8 +23,10 @@
       "evidence": "Before we get into any of your details or a quote, can I please confirm your full name and date of birth?",
       "timestamp": "00:21",
       "reason": "The agent asked for full name and date of birth before discussing details or a quote, and the customer gave both.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "needs_assessment",
@@ -30,8 +34,10 @@
       "evidence": "So, can you tell me a bit about yourself and what's got you thinking about life cover?",
       "timestamp": "00:39",
       "reason": "The agent asked about the customer's circumstances and reasons for wanting cover before recommending any cover.",
+      "citation": "",
       "confidence": 96,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "accurate_product_info",
@@ -39,8 +45,10 @@
       "evidence": "In the first twelve months, only accidental death is covered.",
       "timestamp": "02:21",
       "reason": "The statements on cover range, no medical exam, the first-year accidental-only cover, stepped premiums and the 30-day cooling-off all match the product facts. The $112 figure is a quote for this customer, not a contradiction of the facts.",
+      "citation": "",
       "confidence": 85,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "no_pressure_selling",
@@ -48,8 +56,10 @@
       "evidence": "There's no rush at all.",
       "timestamp": "04:52",
       "reason": "The agent told the customer there was no rush, did not create false urgency, and sent the information for the customer to review in their own time. The agent's recommendation of $100,000 is advice, not pressure.",
+      "citation": "",
       "confidence": 82,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "explicit_consent",
@@ -57,8 +67,10 @@
       "evidence": "",
       "timestamp": "",
       "reason": "No sale was completed; the customer chose to talk it over and asked for written information.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": false
+      "evidence_verified": null,
+      "citation_verified": null
     },
     {
       "criterion": "vulnerability_handling",
@@ -66,8 +78,10 @@
       "evidence": "Whenever you and <PERSON> have had a chance to look through it, just give us a call back on the number in the email.",
       "timestamp": "05:21",
       "reason": "The customer raised fixed-income and premium worries, which are money concerns. The agent slowed down, said there was no rush, and offered a call back after review with the customer's wife. The agent did not explicitly check understanding, so confidence is moderate.",
+      "citation": "",
       "confidence": 55,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "general_advice_warning",
@@ -75,8 +89,10 @@
       "evidence": "Based on what you've told me, I'd recommend going with the hundred thousand.",
       "timestamp": "03:03",
       "reason": "The agent gave a personal recommendation on cover amount and never said the advice was general or did not take the customer's circumstances into account. No such warning appears anywhere in the call.",
+      "citation": "",
       "confidence": 90,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     }
   ]
 }

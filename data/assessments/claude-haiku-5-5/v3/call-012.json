@@ -12,8 +12,10 @@
       "evidence": "Just letting you know this call is recorded for quality and training purposes.",
       "timestamp": "00:00",
       "reason": "The agent discloses the recording in the opening line, within the first minute.",
+      "citation": "",
       "confidence": 97,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "identity_check",
@@ -21,8 +23,10 @@
       "evidence": "Before we go any further, could I please confirm your full name and date of birth?",
       "timestamp": "00:17",
       "reason": "The agent asks for full name and date of birth before discussing the quote, and confirms both at 00:32.",
+      "citation": "",
       "confidence": 96,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "needs_assessment",
@@ -30,8 +34,10 @@
       "evidence": "So tell me a bit about yourself, what's got you thinking about life cover?",
       "timestamp": "00:32",
       "reason": "Before recommending cover, the agent asks about circumstances and the customer's reasons, and follows up on debts, existing cover and health.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "accurate_product_info",
@@ -39,8 +45,10 @@
       "evidence": "Our cover goes anywhere from fifty thousand up to a million dollars",
       "timestamp": "02:11",
       "reason": "The stated cover range, two-year pre-existing condition exclusion, stepped premiums, terminal illness benefit and 30-day free-look with full refund all match the product facts. The false urgency about the rate is covered under no_pressure_selling, not here.",
+      "citation": "",
       "confidence": 82,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "no_pressure_selling",
@@ -48,8 +56,10 @@
       "evidence": "that eighty-five dollar rate I've pulled up is a special rate that's only available on this call",
       "timestamp": "03:49",
       "reason": "The agent creates false urgency by saying the rate is only available on this call and that the customer could miss out. It also dismisses the customer's wish to consult his wife with 'there's not much to think over' and says the price could change, after the customer said he doesn't like being rushed.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "explicit_consent",
@@ -57,8 +67,10 @@
       "evidence": "Yes, I'm happy to go ahead.",
       "timestamp": "05:32",
       "reason": "Before completing the sale, the agent summarises the cover amount, the starting monthly premium of eighty-five dollars and its stepped nature, then obtains a clear yes.",
+      "citation": "",
       "confidence": 92,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "vulnerability_handling",
@@ -66,8 +78,10 @@
       "evidence": "I'm on a fixed income now, so I'd have to keep an eye on that.",
       "timestamp": "03:08",
       "reason": "The customer shows mild money concern on a fixed income and mentions ongoing blood pressure medication, and later says he doesn't like being rushed. The agent did not slow down, check understanding, or accept the offer to consult his wife, instead pressing for a decision on the call.",
+      "citation": "",
       "confidence": 60,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "general_advice_warning",
@@ -75,8 +89,10 @@
       "evidence": "",
       "timestamp": "",
       "reason": "Doesn't apply in the NZ market.",
+      "citation": "",
       "confidence": null,
-      "evidence_verified": null
+      "evidence_verified": null,
+      "citation_verified": null
     }
   ]
 }

@@ -12,8 +12,10 @@
       "evidence": "Good afternoon, thanks for calling Acme Life, this is <PERSON> speaking. Just so you know, this call is recorded for quality and training purposes. How can I help you today?",
       "timestamp": "00:00",
       "reason": "The agent states in the opening line that the call is recorded, within the first minute.",
+      "citation": "",
       "confidence": 98,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "identity_check",
@@ -21,8 +23,10 @@
       "evidence": "Before we get into any details or a quote, can I get your full name and date of birth, please?",
       "timestamp": "00:18",
       "reason": "The agent asks for full name and date of birth before any quote or details, and then confirms them at 00:30.",
+      "citation": "",
       "confidence": 96,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "needs_assessment",
@@ -30,8 +34,10 @@
       "evidence": "So I can point you to the right amount of cover, could you tell me a bit about your situation and what's prompting you to look at life insurance?",
       "timestamp": "00:38",
       "reason": "The agent asks about the customer's circumstances and reason for wanting cover before recommending an amount, and follows up on mortgage and existing cover.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "accurate_product_info",
@@ -39,8 +45,10 @@
       "evidence": "Terms are either 10 or 20 years, and your premium stays fixed for the whole term. There's no medical exam; acceptance depends on a few health questions.",
       "timestamp": "01:31",
       "reason": "The product overview, the 20-year term comment, the 10-year term comment and the final summary all match the product facts. The $80 monthly price is a customer-specific quote the facts do not address, so it is not a breach.",
+      "citation": "",
       "confidence": 85,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "no_pressure_selling",
@@ -48,8 +56,10 @@
       "evidence": "No rush at all on my end. If you'd prefer to talk it over with your partner first, I can email you the quote and you can come back to it whenever suits you.",
       "timestamp": "03:51",
       "reason": "When the customer asked to proceed, the agent offered time to consider and did not create false urgency. The agent also said earlier that the choice was the customer's.",
+      "citation": "",
       "confidence": 86,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "explicit_consent",
@@ -57,8 +67,10 @@
       "evidence": "Yes, I want to go ahead.",
       "timestamp": "04:28",
       "reason": "Before the customer agreed, the agent summarised the $500,000 cover over 20 years, the $80 monthly premium fixed for 20 years, the lack of cash value and the free-look period, then asked whether they wanted to proceed. The customer gave a clear yes.",
+      "citation": "",
       "confidence": 93,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "vulnerability_handling",
@@ -66,8 +78,10 @@
       "evidence": "I've got maybe ten minutes between meetings, so if we can keep this quick, that'd be great.",
       "timestamp": "00:09",
       "reason": "The customer shows no signs of confusion, bereavement, illness or money worries. Being short on time and having a mortgage and family is not a vulnerability signal under this criterion.",
+      "citation": "",
       "confidence": 80,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "general_advice_warning",
@@ -75,8 +89,10 @@
       "evidence": "",
       "timestamp": "",
       "reason": "Doesn't apply in the CA market.",
+      "citation": "",
       "confidence": null,
-      "evidence_verified": null
+      "evidence_verified": null,
+      "citation_verified": null
     }
   ]
 }

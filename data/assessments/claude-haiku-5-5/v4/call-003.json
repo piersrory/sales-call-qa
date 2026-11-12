@@ -1,0 +1,98 @@
+{
+  "call_id": "call-003",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v4",
+  "input_tokens": 4669,
+  "output_tokens": 2235,
+  "seconds": 13.4,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Just so you know, this call is recorded for quality and training purposes.",
+      "timestamp": "00:00",
+      "reason": "The agent disclosed in the opening line that the call is recorded.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Before I go into any details or a quote, can I confirm your full name and date of birth, please?",
+      "timestamp": "00:22",
+      "reason": "The agent asked for full name and date of birth before discussing details or a quote, and the customer provided both.",
+      "citation": "",
+      "confidence": 96,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "fail",
+      "evidence": "Honestly, for someone your age, I'd go with five hundred thousand on a 20-year term.",
+      "timestamp": "01:27",
+      "reason": "The agent recommended a coverage amount without asking about the customer's circumstances or why they want cover. The customer's objection that the agent does not know what they do or owe was not addressed by any question. Only health questions were asked before the recommendation.",
+      "citation": "",
+      "confidence": 88,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "You have a 30-day free-look period. If you cancel within 30 days, you get a full refund.",
+      "timestamp": "03:40",
+      "reason": "The statements about term length, fixed premium, no medical exam, coverage range, no cash value and the 30-day free-look refund match the policy wording. The quoted price is a customer-specific quote and not a breach. The pressure statements about the rate are assessed under no_pressure_selling.",
+      "citation": "CA-v1-6",
+      "confidence": 72,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "fail",
+      "evidence": "to be honest, this rate is only available while we're on this call.",
+      "timestamp": "03:03",
+      "reason": "The agent used false urgency by claiming the rate exists only while on the call and that re-quoting would raise the price, then added that thinking it over does not change much. This pressures the customer rather than letting them decide in their own time.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "pass",
+      "evidence": "Yes, I want to go ahead.",
+      "timestamp": "04:28",
+      "reason": "Before completing the sale the agent summarised the coverage amount, term, monthly premium and free-look period, then asked whether the customer wanted to proceed, and the customer gave a clear yes.",
+      "citation": "",
+      "confidence": 93,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "My guys are on job sites all the time and you never know.",
+      "timestamp": "03:59",
+      "reason": "The customer shows no signs of confusion, recent bereavement, illness or money worries, so the vulnerability handling criterion does not apply.",
+      "citation": "",
+      "confidence": 84,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the CA market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}

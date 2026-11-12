@@ -1,0 +1,98 @@
+{
+  "call_id": "call-018",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v4",
+  "input_tokens": 4782,
+  "output_tokens": 2337,
+  "seconds": 10.3,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Before we go any further, I should let you know this call is recorded for training and quality purposes.",
+      "timestamp": "00:00",
+      "reason": "The agent states within the first minute that the call is recorded.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "<PERSON>. Date of birth is <DATE_OF_BIRTH>.",
+      "timestamp": "00:28",
+      "reason": "The agent asked for the full name and date of birth at 00:21 before discussing the enquiry details or quote, and the customer gave both at 00:28. The agent then confirmed the name matched the enquiry.",
+      "citation": "",
+      "confidence": 90,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "I'd like to understand a bit about you and what's prompted you to look at cover. What's going on at the moment?",
+      "timestamp": "00:45",
+      "reason": "The agent asked about the customer's circumstances and reasons for wanting cover before recommending a cover amount at 02:01. The questions covered the mortgage, other cover needs and existing benefits.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "fail",
+      "evidence": "Once the policy's set up you're fully covered from day one, so if anything happened, illness or accident, your wife would get the two hundred thousand straight away.",
+      "timestamp": "03:30",
+      "reason": "The policy wording says only accidental death is covered in the first 12 months and death from any other cause is not paid during that waiting period. The agent said illness would be covered from day one, which contradicts that clause. The quoted premium is a price for this customer and is not itself a breach.",
+      "citation": "UK-v1-5",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "And there's no pressure today either. If you want to talk it over with your wife first, I'm happy to email the quote and you can ring back whenever suits.",
+      "timestamp": "03:49",
+      "reason": "When the customer hesitated, the agent said there was no pressure, offered time to discuss with the wife, and said 'Take your time.' No false urgency was used. The customer's own remark about having said she would sort it this week was not created by the agent.",
+      "citation": "",
+      "confidence": 85,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "pass",
+      "evidence": "Are you happy to go ahead on that basis?",
+      "timestamp": "04:29",
+      "reason": "Before setting up the policy, the agent summarised the cover amount, term, eighteen-pound monthly premium and cooling-off period. The customer then gave a clear yes at 04:52.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "pass",
+      "evidence": "Money's a bit tight after the move.",
+      "timestamp": "03:41",
+      "reason": "The customer mentioned money being tight, which is a possible money worry. The agent slowed down, acknowledged it, offered to email the quote, invited a call back whenever suited, and suggested talking it over with the wife. The agent did not explicitly check that the customer understood the affordability of the cover, so this is a judgement call.",
+      "citation": "",
+      "confidence": 50,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the UK market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}

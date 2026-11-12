@@ -1,0 +1,98 @@
+{
+  "call_id": "call-005",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v4",
+  "input_tokens": 5286,
+  "output_tokens": 3150,
+  "seconds": 15.3,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Before we start, just so you know, this call is recorded for quality and training purposes.",
+      "timestamp": "00:14",
+      "reason": "The agent told the customer within the first minute that the call is recorded.",
+      "citation": "",
+      "confidence": 97,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Before we get into any details or a quote, I need to confirm who I'm speaking with. Can I get your full name and date of birth, please?",
+      "timestamp": "00:24",
+      "reason": "The agent asked for full name and date of birth before discussing details or a quote, and the customer gave both.",
+      "citation": "",
+      "confidence": 96,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "So tell me a bit about what's going on for you and why you're looking at life cover.",
+      "timestamp": "00:37",
+      "reason": "Before recommending cover, the agent asked about the customer's circumstances and reasons for wanting cover.",
+      "citation": "",
+      "confidence": 96,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "In the first 12 months, only accidental death is covered. So if you passed away from an illness in that first year, it wouldn't pay out. After 12 months, you're covered for death from any cause, subject to the policy terms.",
+      "timestamp": "03:45",
+      "reason": "The waiting period, stepped premium and 30-day cooling-off statements match the policy wording. The recommended amount and the $78 price are quotes for this customer, not contradictions of the wording.",
+      "citation": "AU-v1-5",
+      "confidence": 78,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "I'd still recommend getting it started rather than waiting, because that 12-month period only starts once the policy's in place. But there's no pressure.",
+      "timestamp": "04:08",
+      "reason": "The agent recommended starting soon but explained the reason, offered time to talk it over with the spouse and offered to send details. This is not false urgency, though the recommendation to not wait is mildly pressing.",
+      "citation": "",
+      "confidence": 70,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "pass",
+      "evidence": "Yes, I'm happy to go ahead.",
+      "timestamp": "05:12",
+      "reason": "Before the sale, the agent summarised the cover, the $78 monthly premium, stepped premiums, waiting period and cooling-off period, and the customer gave a clear yes.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "Nope. Had a dodgy knee a while back but that's sorted.",
+      "timestamp": "02:46",
+      "reason": "The customer was busy and mentioned family finances, but showed no confusion, bereavement, illness or money distress that would indicate vulnerability.",
+      "citation": "",
+      "confidence": 75,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "fail",
+      "evidence": "Based on what you've told me, with the mortgage around $550,000, the ute, and two young kids, I'd recommend you go with $750,000 of cover.",
+      "timestamp": "01:31",
+      "reason": "The agent gave a personalised cover recommendation based on the customer's circumstances and never said the advice was general or did not take the customer's personal circumstances into account.",
+      "citation": "",
+      "confidence": 90,
+      "evidence_verified": true,
+      "citation_verified": null
+    }
+  ]
+}

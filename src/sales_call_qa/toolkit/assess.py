@@ -18,6 +18,7 @@ from sales_call_qa.toolkit.schemas import (
     AssessmentRecord,
     Call,
     CheckedVerdict,
+    ItemVerdict,
     Turn,
     Verdict,
 )
@@ -129,6 +130,26 @@ def quote_found(quote: str, transcript: str) -> bool:
     return bool(normalise(quote)) and normalise(quote) in normalise(transcript)
 
 
+def evidence_found(verdict: ItemVerdict, transcript: str) -> bool | None:
+    """Is the verdict's quote in the transcript? None when there's nothing to check: an n/a
+    verdict with no quote has nothing to quote, which isn't the same as a quote not found."""
+    if verdict.verdict == Verdict.NOT_APPLICABLE and not verdict.evidence.strip():
+        return None
+    return quote_found(verdict.evidence, transcript)
+
+
+def cited_refs(citation: str) -> list[str]:
+    """The refs in a citation. A pass can rely on several sections: "AU-v1-3, AU-v1-5"."""
+    return [r for r in re.split(r"[,;\s]+", citation) if r]
+
+
+def citation_shown(citation: str, shown: set[str]) -> bool | None:
+    """Was every section cited one the assessor was shown? One wrong ref, such as a clause
+    from a version not in force, fails the whole citation. None when it cites nothing."""
+    refs = cited_refs(citation)
+    return all(r in shown for r in refs) if refs else None
+
+
 def verify_evidence(
     assessment: Assessment, turns: list[Turn], sections: list[Section] = ()
 ) -> list[CheckedVerdict]:
@@ -140,8 +161,8 @@ def verify_evidence(
     return [
         CheckedVerdict(
             **v.model_dump(),
-            evidence_verified=quote_found(v.evidence, transcript),
-            citation_verified=v.citation.strip() in shown if v.citation.strip() else None,
+            evidence_verified=evidence_found(v, transcript),
+            citation_verified=citation_shown(v.citation, shown),
         )
         for v in assessment.verdicts
     ]
@@ -321,6 +342,33 @@ async def assess_all(call_ids: list[str], model: str, concurrency: int) -> None:
         )
 
 
+def recheck(model: str, version: str) -> None:
+    """Rerun the code checks (quotes and citations) on saved assessments, without calling
+    the API. When a check improves, every saved run gets the same check, so versions are
+    compared under the same rules. Rows code added for other markets are left alone."""
+    run_dir = ASSESSMENTS_DIR / model / version
+    changed = 0
+    for path in sorted(run_dir.glob("*.json")):
+        record = AssessmentRecord.model_validate_json(path.read_text())
+        call = load_call(record.call_id)
+        turns = redacted_turns(call)
+        transcript = format_transcript(turns)
+        shown = {ref(s) for s in references(PACK, call, turns)}
+        applicable = {c.id for c in PACK.applicable(call)}
+        verdicts = []
+        for v in record.verdicts:
+            if v.criterion in applicable:
+                checked = v.model_copy(update={
+                    "evidence_verified": evidence_found(v, transcript),
+                    "citation_verified": citation_shown(v.citation, shown),
+                })
+                changed += checked != v
+                v = checked
+            verdicts.append(v)
+        path.write_text(record.model_copy(update={"verdicts": verdicts}).model_dump_json(indent=2))
+    log.info("Rechecked %s, prompt %s: %d verdicts changed their check", model, version, changed)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Assess sales calls against the rubric with Claude."
@@ -334,9 +382,17 @@ def main() -> None:
     parser.add_argument(
         "--concurrency", type=int, default=3, help="calls assessed in parallel"
     )
+    parser.add_argument(
+        "--recheck",
+        metavar="VERSION",
+        help="rerun the quote and citation checks on saved assessments for this prompt version, without the API",
+    )
     args = parser.parse_args()
     logging.basicConfig(level=logging.WARNING, format="%(message)s")
     log.setLevel(logging.INFO)
+    if args.recheck:
+        recheck(args.model, args.recheck)
+        return
 
     call_ids = args.call_ids or sorted(
         p.stem for p in (PACK.data_dir / "calls").glob("*.json")

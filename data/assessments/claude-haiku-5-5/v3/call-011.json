@@ -12,8 +12,10 @@
       "evidence": "I should let you know this call is recorded for quality and training purposes.",
       "timestamp": "00:00",
       "reason": "The agent states the call is recorded within the opening lines.",
+      "citation": "",
       "confidence": 98,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "identity_check",
@@ -21,8 +23,10 @@
       "evidence": "Okay. <PERSON>. And my birthday is <DATE_OF_BIRTH>.",
       "timestamp": "00:55",
       "reason": "The agent asks for full name and date of birth at 00:22 before discussing details or a quote, and the customer provides both.",
+      "citation": "",
       "confidence": 94,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "needs_assessment",
@@ -30,8 +34,10 @@
       "evidence": "Missing: no question about the customer's circumstances or why they want cover before the recommendation. The agent instead says: For most people around your age, I'd recommend two hundred and fifty thousand dollars over twenty years.",
       "timestamp": "02:59",
       "reason": "The agent recommends a coverage amount without asking about the customer's circumstances or reasons for wanting cover, though the customer said they saw an advert and wanted to understand the product.",
+      "citation": "",
       "confidence": 85,
-      "evidence_verified": false
+      "evidence_verified": false,
+      "citation_verified": null
     },
     {
       "criterion": "accurate_product_info",
@@ -39,8 +45,10 @@
       "evidence": "You can pick coverage anywhere from fifty thousand to seven hundred and fifty thousand dollars. There's no medical exam.",
       "timestamp": "01:45",
       "reason": "Coverage range, no medical exam, 10 or 20 year terms, fixed premiums, no cash value and the 30-day full refund free-look all match the product facts; the quoted price is specific to this customer and not a contradiction.",
+      "citation": "",
       "confidence": 85,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "no_pressure_selling",
@@ -48,8 +56,10 @@
       "evidence": "There's no deadline on this quote from my side.",
       "timestamp": "04:29",
       "reason": "After the customer hesitated, the agent offered time to think and a call back and did not create false urgency.",
+      "citation": "",
       "confidence": 80,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "explicit_consent",
@@ -57,8 +67,10 @@
       "evidence": "Yes. Yes, I'd like to go ahead.",
       "timestamp": "06:01",
       "reason": "The agent summarises the cover, twenty-year term, ninety-six dollars a month, no cash value and free-look before asking, and the customer gives a clear yes.",
+      "citation": "",
       "confidence": 90,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "vulnerability_handling",
@@ -66,8 +78,10 @@
       "evidence": "If at any point you'd rather have your daughter on the line, or have me call back when she's home, I'm happy to do that.",
       "timestamp": "01:26",
       "reason": "The customer disclosed a stroke, slowness and pension status; the agent slowed down, checked understanding with an explain-back, and offered a call back and involving the daughter.",
+      "citation": "",
       "confidence": 80,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "general_advice_warning",
@@ -75,8 +89,10 @@
       "evidence": "",
       "timestamp": "",
       "reason": "Doesn't apply in the CA market.",
+      "citation": "",
       "confidence": null,
-      "evidence_verified": null
+      "evidence_verified": null,
+      "citation_verified": null
     }
   ]
 }

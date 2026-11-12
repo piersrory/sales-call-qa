@@ -1,0 +1,98 @@
+{
+  "call_id": "call-013",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v4",
+  "input_tokens": 5148,
+  "output_tokens": 2343,
+  "seconds": 10.9,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Just so you know, this call is recorded for quality and training purposes.",
+      "timestamp": "00:00",
+      "reason": "The agent states the call is recorded in the opening turn, within the first minute.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Before we get into any of your details or a quote, can I please confirm your full name and date of birth?",
+      "timestamp": "00:21",
+      "reason": "The agent asks for full name and date of birth before discussing details or a quote, and the customer confirms both at 00:30.",
+      "citation": "",
+      "confidence": 97,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "So, can you tell me a bit about yourself and what's got you thinking about life cover?",
+      "timestamp": "00:39",
+      "reason": "The agent asks about circumstances and reasons for wanting cover before recommending a cover amount at 03:01.",
+      "citation": "",
+      "confidence": 96,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "In the first twelve months, only accidental death is covered. So if you passed away from an illness in that first year, it wouldn't pay out.",
+      "timestamp": "02:21",
+      "reason": "The waiting period statement matches clause 5. The cover range ($50,000 to $1,000,000), stepped premiums and 30-day cooling-off with full refund also match clauses 3, 4 and 6. The $112 premium is a personal quote, not a contradiction of the wording.",
+      "citation": "AU-v1-3, AU-v1-4, AU-v1-5, AU-v1-6",
+      "confidence": 88,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "There's no rush at all. And just so you know for later, if you did take it out, there's a thirty-day cooling-off period where you can cancel and get a full refund.",
+      "timestamp": "04:52",
+      "reason": "The agent tells the customer there is no rush and lets them take time to talk it over. No false urgency is used.",
+      "citation": "",
+      "confidence": 93,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "n/a",
+      "evidence": "I think I'd like to talk it over with [PERSON] before I sign up to anything.",
+      "timestamp": "04:42",
+      "reason": "No sale is completed in this conversation, so explicit consent does not apply.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": false,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "pass",
+      "evidence": "Hmm. That's the bit that worries me a bit. I'm on a fixed income now.",
+      "timestamp": "02:55",
+      "reason": "The customer expresses a money worry on a fixed income, which may be a sign of vulnerability. The agent acknowledges the concern, says there is no rush, and offers a call back after reviewing with the spouse. Whether this counts as a vulnerability signal requires judgement.",
+      "citation": "",
+      "confidence": 55,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "fail",
+      "evidence": "Based on what you've told me, I'd recommend going with the hundred thousand.",
+      "timestamp": "03:01",
+      "reason": "The agent gives a specific cover recommendation tailored to the customer's circumstances and never states that the advice is general or does not account for personal circumstances.",
+      "citation": "",
+      "confidence": 90,
+      "evidence_verified": true,
+      "citation_verified": null
+    }
+  ]
+}

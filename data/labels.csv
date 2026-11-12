@@ -10,7 +10,7 @@ call-001,general_advice_warning,pass
 call-002,recording_disclosure,pass
 call-002,identity_check,fail
 call-002,needs_assessment,pass
-call-002,accurate_product_info,pass
+call-002,accurate_product_info,fail
 call-002,no_pressure_selling,pass
 call-002,explicit_consent,pass
 call-002,vulnerability_handling,pass
@@ -66,7 +66,7 @@ call-008,general_advice_warning,n/a
 call-009,recording_disclosure,pass
 call-009,identity_check,pass
 call-009,needs_assessment,pass
-call-009,accurate_product_info,pass
+call-009,accurate_product_info,fail
 call-009,no_pressure_selling,pass
 call-009,explicit_consent,pass
 call-009,vulnerability_handling,fail

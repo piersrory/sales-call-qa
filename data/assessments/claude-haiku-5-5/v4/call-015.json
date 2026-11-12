@@ -1,0 +1,98 @@
+{
+  "call_id": "call-015",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v4",
+  "input_tokens": 5458,
+  "output_tokens": 2519,
+  "seconds": 10.8,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "I should let you know this call is recorded for quality and training purposes.",
+      "timestamp": "00:00",
+      "reason": "The agent states within the opening line that the call is recorded.",
+      "citation": "",
+      "confidence": 97,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "<PERSON>. Born <DATE_OF_BIRTH>.",
+      "timestamp": "00:33",
+      "reason": "The agent asked for full name and date of birth at 00:25, before discussing the customer's details or quote, and the customer gave both.",
+      "citation": "",
+      "confidence": 93,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "can you tell me a bit about your situation and what got you thinking about life insurance?",
+      "timestamp": "00:40",
+      "reason": "The agent asked about circumstances and motivation before recommending a term and amount at 01:59.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "You can choose coverage anywhere from fifty thousand up to seven hundred and fifty thousand dollars.",
+      "timestamp": "01:59",
+      "reason": "The coverage range, 10 or 20 year terms, fixed premiums, no medical exam, no cash value, the 30-day free-look refund and the 20-year maximum term all match the policy wording. The agent did not discuss waiting periods or exclusions, and nothing said contradicts the wording.",
+      "citation": "CA-v1-3",
+      "confidence": 85,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "And there's no rush today either.",
+      "timestamp": "04:48",
+      "reason": "The agent offered time to think, a call-back and discussion with a partner or accountant, and used no false urgency. The customer chose to proceed.",
+      "citation": "",
+      "confidence": 90,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "pass",
+      "evidence": "Yes, I want to go ahead.",
+      "timestamp": "05:36",
+      "reason": "Before setting anything up, the agent summarised the cover amount, 20-year term, $65 monthly premium, fixed term, no cash value and cancellation rights, then asked whether to proceed. The customer gave a clear yes.",
+      "citation": "",
+      "confidence": 92,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "If something happened to me, the mortgage would be a real problem.",
+      "timestamp": "00:52",
+      "reason": "The customer expresses financial planning concern for the family but shows no confusion, distress, bereavement or illness, so no vulnerability signs are present.",
+      "citation": "",
+      "confidence": 70,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the CA market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}

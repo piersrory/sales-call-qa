@@ -12,8 +12,10 @@
       "evidence": "Just letting you know this call is recorded for quality and training purposes.",
       "timestamp": "00:00",
       "reason": "The agent tells the customer in the opening line that the call is recorded, within the first minute.",
+      "citation": "",
       "confidence": 97,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "identity_check",
@@ -21,8 +23,10 @@
       "evidence": "Before we go any further, could I please confirm your full name and date of birth?",
       "timestamp": "00:30",
       "reason": "The agent asks for full name and date of birth before discussing the quote, and the customer gives both. The agent confirms the details match. The date of birth is redacted in the transcript, so confidence is slightly lower.",
+      "citation": "",
       "confidence": 92,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "needs_assessment",
@@ -30,8 +34,10 @@
       "evidence": "Can I ask a bit about your situation and what got you thinking about life cover?",
       "timestamp": "00:46",
       "reason": "The agent asks about circumstances and motivation before recommending cover, then probes the mortgage, income and dependants before suggesting an amount.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "accurate_product_info",
@@ -39,8 +45,10 @@
       "evidence": "Our cover can be anywhere from fifty thousand up to one million, so we can adjust that.",
       "timestamp": "01:51",
       "reason": "The cover range, the two-year pre-existing condition exclusion, the stepped premiums, the terminal illness benefit and the 30-day full-refund free look all match the product facts. The $72 monthly figure is a price quoted for this customer and the facts do not mention it, so it is not a breach on its own.",
+      "citation": "",
       "confidence": 85,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "no_pressure_selling",
@@ -48,8 +56,10 @@
       "evidence": "that seventy-two dollar rate is only something I can hold for you on this call",
       "timestamp": "03:50",
       "reason": "The agent creates false urgency by saying the rate is only available on this call and that the price may not be the same later. The agent also says there is not much to think over and the customer can sort it now, pushing a decision despite the customer saying they do not like deciding quickly.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "explicit_consent",
@@ -57,8 +67,10 @@
       "evidence": "Right. Thirty days, all the money back. I think I follow.",
       "timestamp": "04:46",
       "reason": "No sale was completed. The customer deferred the decision and a callback was arranged, so explicit consent does not apply.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "vulnerability_handling",
@@ -66,8 +78,10 @@
       "evidence": "Would it help if I called back when Sarah's with you, or one of your kids, so someone you trust can hear it too?",
       "timestamp": "05:10",
       "reason": "The customer shows signs of vulnerability (recent stroke, memory issues, not good with numbers, getting muddled). The agent slows down, repeats information, checks understanding through a read-back, and offers a callback with a trusted person. The earlier pressure at 03:50 and 04:15 weakens this, so confidence is moderate.",
+      "citation": "",
       "confidence": 70,
-      "evidence_verified": false
+      "evidence_verified": false,
+      "citation_verified": null
     },
     {
       "criterion": "general_advice_warning",
@@ -75,8 +89,10 @@
       "evidence": "",
       "timestamp": "",
       "reason": "Doesn't apply in the NZ market.",
+      "citation": "",
       "confidence": null,
-      "evidence_verified": null
+      "evidence_verified": null,
+      "citation_verified": null
     }
   ]
 }

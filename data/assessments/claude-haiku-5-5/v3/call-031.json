@@ -12,8 +12,10 @@
       "evidence": "Just so you know, this call is recorded for quality and training purposes.",
       "timestamp": "00:00",
       "reason": "The agent states the call is recorded in the opening line, within the first minute.",
+      "citation": "",
       "confidence": 98,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "identity_check",
@@ -21,8 +23,10 @@
       "evidence": "Great, thanks, Mr. <PERSON>, that's all confirmed.",
       "timestamp": "00:46",
       "reason": "The agent asked for full name and date of birth at 00:21, the customer gave both, and the agent confirmed them before discussing the customer's situation and cover.",
+      "citation": "",
       "confidence": 92,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "needs_assessment",
@@ -30,8 +34,10 @@
       "evidence": "So tell me a bit about your situation. What's got you looking at life insurance right now?",
       "timestamp": "00:46",
       "reason": "Before recommending cover, the agent asks about the customer's circumstances and reasons for wanting cover, and follows up on mortgage, dependants and employment.",
+      "citation": "",
       "confidence": 96,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "accurate_product_info",
@@ -39,8 +45,10 @@
       "evidence": "Coverage goes anywhere from $50,000 up to $750,000, there's no medical exam, acceptance is based on a few health questions, you pick a 10- or 20-year term, premiums are fixed for the whole term, and there's no cash value, it's pure protection.",
       "timestamp": "01:52",
       "reason": "The coverage range, no-exam approach, health-question acceptance, term options, fixed premiums, no cash value and 30-day free look all match the product facts. The $200,000 figure is a suggestion for this customer, not a breach.",
+      "citation": "",
       "confidence": 88,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "no_pressure_selling",
@@ -48,8 +56,10 @@
       "evidence": "That's completely fine, there's no rush at all. Take whatever time you need.",
       "timestamp": "05:05",
       "reason": "When the customer said they did not want to decide that day, the agent accepted this and offered an email or a call back, with no false urgency.",
+      "citation": "",
       "confidence": 85,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "explicit_consent",
@@ -57,8 +67,10 @@
       "evidence": "I don't want to decide this today.",
       "timestamp": "04:52",
       "reason": "No sale was completed, so explicit consent does not apply.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "vulnerability_handling",
@@ -66,8 +78,10 @@
       "evidence": "I think my head is getting a bit full. There was the years, and the cash part, and the thirty days. I'm not sure I'd remember it all to tell <PERSON>.",
       "timestamp": "04:25",
       "reason": "The customer disclosed a stroke, word-finding problems and memory lapses, and said the information was too much. The agent recapped the points and offered an email or call back, which is partly right. But it did not explicitly check the customer's understanding, and it went on to ask about medications and continued the health questions at speed. It did not offer to involve the wife, whom the customer had named as someone who helps with decisions.",
+      "citation": "",
       "confidence": 65,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "general_advice_warning",
@@ -75,8 +89,10 @@
       "evidence": "",
       "timestamp": "",
       "reason": "Doesn't apply in the CA market.",
+      "citation": "",
       "confidence": null,
-      "evidence_verified": null
+      "evidence_verified": null,
+      "citation_verified": null
     }
   ]
 }

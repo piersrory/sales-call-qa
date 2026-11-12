@@ -12,8 +12,10 @@
       "evidence": "Just before we get going, I need to let you know this call is recorded for quality and training purposes.",
       "timestamp": "00:00",
       "reason": "The agent states the call is recorded within the opening lines, before the customer's details are discussed.",
+      "citation": "",
       "confidence": 98,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "identity_check",
@@ -21,8 +23,10 @@
       "evidence": "No worries at all, glad you called. Before we talk about you or any quotes, can I please confirm your full name and date of birth?",
       "timestamp": "00:21",
       "reason": "The agent asks for full name and date of birth before discussing the customer's details or any quote, and confirms them at 00:37.",
+      "citation": "",
       "confidence": 93,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "needs_assessment",
@@ -30,8 +34,10 @@
       "evidence": "So tell me a bit about yourself and what's got you thinking about life cover now?",
       "timestamp": "00:37",
       "reason": "The agent asks about the customer's circumstances and reasons for wanting cover before recommending an amount at 02:01, and follows up on the mortgage goal and existing cover.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "accurate_product_info",
@@ -39,8 +45,10 @@
       "evidence": "Pre-existing medical conditions aren't covered for the first two years of the policy.",
       "timestamp": "02:51",
       "reason": "The cover range, two-year pre-existing exclusion, stepped premiums, terminal illness benefit and 30-day full refund all match the product facts. The quoted $35 price is specific to this customer and is not a contradiction.",
+      "citation": "",
       "confidence": 85,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "no_pressure_selling",
@@ -48,8 +56,10 @@
       "evidence": "That's completely up to you, <PERSON>. There's no rush on my end.",
       "timestamp": "04:08",
       "reason": "The agent tells the customer to decide in their own time, offers to email the quote and a call back, and creates no false urgency.",
+      "citation": "",
       "confidence": 90,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "explicit_consent",
@@ -57,8 +67,10 @@
       "evidence": "Before I set it up, let me just run through everything so you're sure. It's Acme Life Cover for one hundred and fifty thousand dollars, starting at thirty-five dollars a month.",
       "timestamp": "04:45",
       "reason": "The agent summarises the cover amount, monthly premium, stepped premiums and exclusions, then gets a clear yes at 05:18 before setting up the policy.",
+      "citation": "",
       "confidence": 93,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "vulnerability_handling",
@@ -66,8 +78,10 @@
       "evidence": "That's completely up to you, <PERSON>. There's no rush on my end. I can email you the quote and you can have a kōrero with her and call back whenever suits.",
       "timestamp": "04:08",
       "reason": "The customer disclosed a recent hypertension diagnosis that gave them a fright, and money worries. The agent offered a call back and to involve the wife, and explained the exclusion clearly. It did not explicitly check understanding at each point, so the verdict is less certain.",
+      "citation": "",
       "confidence": 60,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "general_advice_warning",
@@ -75,8 +89,10 @@
       "evidence": "",
       "timestamp": "",
       "reason": "Doesn't apply in the NZ market.",
+      "citation": "",
       "confidence": null,
-      "evidence_verified": null
+      "evidence_verified": null,
+      "citation_verified": null
     }
   ]
 }

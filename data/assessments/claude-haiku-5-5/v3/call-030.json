@@ -12,8 +12,10 @@
       "evidence": "Before we go any further, I need to let you know this call is recorded for training and quality purposes.",
       "timestamp": "00:00",
       "reason": "The agent disclosed the recording in the opening lines, within the first minute.",
+      "citation": "",
       "confidence": 98,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "identity_check",
@@ -21,8 +23,10 @@
       "evidence": "Before we talk about any details or a quote, could I take your full name, please?",
       "timestamp": "00:24",
       "reason": "The agent asked for the full name and then the date of birth before discussing details or a quote, and checked the date of birth against the form.",
+      "citation": "",
       "confidence": 92,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "needs_assessment",
@@ -30,8 +34,10 @@
       "evidence": "So, can I ask what's made you start looking into life cover at the moment?",
       "timestamp": "00:54",
       "reason": "The agent asked about the customer's circumstances and reasons for wanting cover, including the mortgage and dependants, before recommending a level of cover.",
+      "citation": "",
       "confidence": 96,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "accurate_product_info",
@@ -39,8 +45,10 @@
       "evidence": "Yes, you'd be fully covered from the day the policy starts, so <PERSON> would receive the hundred and fifty thousand.",
       "timestamp": "03:43",
       "reason": "The product facts say only accidental death is covered in the first 12 months, but the agent said full cover applies from the start, which contradicts that. The agent also never mentioned this restriction.",
+      "citation": "",
       "confidence": 90,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "no_pressure_selling",
@@ -48,8 +56,10 @@
       "evidence": "There's no pressure to decide today.",
       "timestamp": "04:13",
       "reason": "The agent repeatedly said there was no rush and offered time and a call back, with no false urgency.",
+      "citation": "",
       "confidence": 85,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "explicit_consent",
@@ -57,8 +67,10 @@
       "evidence": "Are you happy for me to go ahead and set that up for you today?",
       "timestamp": "05:17",
       "reason": "The agent summarised the cover and the £50 monthly premium, then asked for consent, and the customer gave a clear yes.",
+      "citation": "",
       "confidence": 92,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "vulnerability_handling",
@@ -66,8 +78,10 @@
       "evidence": "Mr <PERSON>, I want to make sure you feel comfortable with all this. Would it help to have <PERSON> or your daughter with you? I'm very happy to arrange a call back at a time that suits, so you can go through it together. There's no pressure to decide today.",
       "timestamp": "04:13",
       "reason": "The customer disclosed a recent stroke, lost their thread, and mentioned reduced hours. The agent slowed down, said there was no rush, checked understanding, and offered a call back and to involve a family member.",
+      "citation": "",
       "confidence": 72,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "general_advice_warning",
@@ -75,8 +89,10 @@
       "evidence": "",
       "timestamp": "",
       "reason": "Doesn't apply in the UK market.",
+      "citation": "",
       "confidence": null,
-      "evidence_verified": null
+      "evidence_verified": null,
+      "citation_verified": null
     }
   ]
 }

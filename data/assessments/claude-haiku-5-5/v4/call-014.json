@@ -1,0 +1,98 @@
+{
+  "call_id": "call-014",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v4",
+  "input_tokens": 5118,
+  "output_tokens": 2331,
+  "seconds": 9.9,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "I should let you know this call is recorded for quality and training purposes.",
+      "timestamp": "00:00",
+      "reason": "The agent states in the opening line that the call is recorded, within the first minute.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "fail",
+      "evidence": "Hello, is that <PERSON>? It's <PERSON> calling from Acme Life Cover.",
+      "timestamp": "00:00",
+      "reason": "The agent only asks whether the customer is the person on the form. The transcript shows no confirmation of the customer's full name or date of birth, and the agent discusses the form details and an indicative quote from 00:24 onwards without checking either.",
+      "citation": "",
+      "confidence": 90,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "What made you start looking at life cover?",
+      "timestamp": "00:49",
+      "reason": "Before recommending the £250,000 cover, the agent asks about the customer's circumstances and reasons, and follows up on the mortgage, family and existing cover.",
+      "citation": "",
+      "confidence": 88,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "No, the premium is fixed for the whole length of the policy.",
+      "timestamp": "03:15",
+      "reason": "The agent's statements match the wording: no medical exam (UK-v1-2), cover from £25,000 to £500,000 (UK-v1-3), fixed premiums (UK-v1-4), accidental-death-only cover in the first 12 months (UK-v1-5), and a 30-day cooling-off with full refund (UK-v1-6). No statement contradicts the wording.",
+      "citation": "UK-v1-5",
+      "confidence": 80,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "No. The quote's there if you want it. If you'd rather talk it over with <PERSON> or look elsewhere, that's completely fine.",
+      "timestamp": "03:45",
+      "reason": "When the customer asks whether they will be chased if they don't decide now, the agent says no, leaves the quote open, and invites them to take their time or look elsewhere.",
+      "citation": "",
+      "confidence": 85,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "pass",
+      "evidence": "Yes, I'm happy to go ahead.",
+      "timestamp": "05:16",
+      "reason": "Before setting up the sale, the agent summarises the cover amount, term, fixed £43 monthly premium, accidental-death-only first year and cooling-off period, then asks if the customer is happy to proceed, and the customer gives a clear yes.",
+      "citation": "",
+      "confidence": 92,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "If I go, the money just stops.",
+      "timestamp": "00:58",
+      "reason": "The customer expresses concern for their family's finances after a possible death, but shows no confusion, bereavement, illness or acute money difficulty. The customer engages clearly throughout, so no vulnerability handling is required.",
+      "citation": "",
+      "confidence": 65,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the UK market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}

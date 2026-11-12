@@ -12,8 +12,10 @@
       "evidence": "Just so you know, this call is recorded for quality and training purposes.",
       "timestamp": "00:00",
       "reason": "The agent tells the customer in the opening line that the call is recorded.",
+      "citation": "",
       "confidence": 98,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "identity_check",
@@ -21,8 +23,10 @@
       "evidence": "Before we talk about anything to do with you or a quote, could I please get your full name and your date of birth?",
       "timestamp": "00:19",
       "reason": "The agent asks for full name and date of birth before discussing the customer's details or a quote, and confirms them at 00:36.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "needs_assessment",
@@ -30,8 +34,10 @@
       "evidence": "So tell me a bit about what's got you thinking about life cover at the moment?",
       "timestamp": "00:36",
       "reason": "The agent asks about circumstances and why the customer wants cover, then follows up on dependants, debts, budget and income before recommending cover.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "accurate_product_info",
@@ -39,8 +45,10 @@
       "evidence": "Our cover goes anywhere from fifty thousand up to one million dollars.",
       "timestamp": "02:04",
       "reason": "The cover range, no medical exam, stepped premiums, accidental-death-only first year and 30-day full-refund cooling-off period all match the product facts. The $84 figure is a quote for this customer, not a contradiction of the facts.",
+      "citation": "",
       "confidence": 88,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "no_pressure_selling",
@@ -48,8 +56,10 @@
       "evidence": "Honestly, there's no pressure to decide today.",
       "timestamp": "04:52",
       "reason": "The agent tells the customer there is no pressure, offers a call-back, and says the choice is entirely theirs. The later question about going ahead now is not false urgency, though it is a mild prompt.",
+      "citation": "",
       "confidence": 85,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "explicit_consent",
@@ -57,8 +67,10 @@
       "evidence": "Yes, I am. Yes, please go ahead.",
       "timestamp": "06:47",
       "reason": "After a full summary of the cover, the stepped monthly premium and the cooling-off period, the customer gives a clear yes to the $84 monthly policy.",
+      "citation": "",
       "confidence": 93,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "vulnerability_handling",
@@ -66,8 +78,10 @@
       "evidence": "Honestly, there's no pressure to decide today. If you'd like, I can ring you back another day, or we could do a call with <PERSON> on the line so she can hear it all too.",
       "timestamp": "04:52",
       "reason": "The customer shows bereavement and says she gets foggy with numbers. The agent slowed down, checked understanding with 'In your own words' at 04:04, and offered a call-back or to involve her daughter.",
+      "citation": "",
       "confidence": 90,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "general_advice_warning",
@@ -75,8 +89,10 @@
       "evidence": "Based on what you've told me, funeral costs and something for <PERSON>, I'd recommend you go for a hundred thousand dollars of cover. That's what I'd put you on.",
       "timestamp": "02:04",
       "reason": "The agent makes a specific cover recommendation based on the customer's circumstances but never says the advice is general or doesn't take her personal circumstances into account.",
+      "citation": "",
       "confidence": 88,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     }
   ]
 }

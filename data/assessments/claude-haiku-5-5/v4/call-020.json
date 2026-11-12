@@ -1,0 +1,98 @@
+{
+  "call_id": "call-020",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v4",
+  "input_tokens": 5216,
+  "output_tokens": 2075,
+  "seconds": 8.6,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Just so you know before we go any further, this call is recorded for quality and training purposes.",
+      "timestamp": "00:00",
+      "reason": "The agent disclosed in the opening line that the call is recorded.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Before I look at anything specific for you, can I just confirm your full name and date of birth?",
+      "timestamp": "00:20",
+      "reason": "The agent asked for the customer's full name and date of birth at 00:20, and the customer gave both at 00:29, before any quote or customer details were discussed.",
+      "citation": "",
+      "confidence": 90,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "So, what's got you thinking about life cover at the moment?",
+      "timestamp": "00:45",
+      "reason": "The agent asked about the customer's circumstances and reason for wanting cover, then asked about the payout purpose, before recommending a cover amount at 02:02.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "fail",
+      "evidence": "Something like blood pressure that's already managed is covered from day one, so you don't need to worry about that.",
+      "timestamp": "02:31",
+      "reason": "Clause 5 says pre-existing medical conditions are not covered for the first 2 years of the policy, and a pre-existing condition includes one the customer had treatment for. The agent's claim that managed blood pressure is covered from day one contradicts that wording.",
+      "citation": "NZ-v1-5",
+      "confidence": 92,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "fail",
+      "evidence": "That fifty-eight dollar rate is one I can only hold on this call.",
+      "timestamp": "03:36",
+      "reason": "After the customer said they wanted to sleep on it, the agent used false urgency by saying the rate could only be held on this call and would change on a later call. The agent also said talking it over usually ends with people putting it off, and the customer replied I don't love being rushed.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "pass",
+      "evidence": "Are you happy to go ahead on that basis?",
+      "timestamp": "04:37",
+      "reason": "Before finalising, the agent summarised the cover amount, the terms and the monthly premium of fifty-eight dollars to start, and the customer gave a clear yes at 05:05.",
+      "citation": "",
+      "confidence": 88,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "The transcript shows no clear signs of vulnerability such as confusion, recent bereavement, serious illness or acute money stress. The customer's blood pressure is described as under control and the customer's financial concerns were routine.",
+      "citation": "",
+      "confidence": 70,
+      "evidence_verified": null,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the NZ market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "call_id": "call-012",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v4",
+  "input_tokens": 5405,
+  "output_tokens": 2725,
+  "seconds": 11.2,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Just letting you know this call is recorded for quality and training purposes.",
+      "timestamp": "00:00",
+      "reason": "The agent disclosed the call recording in the opening line, within the first minute.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Before we go any further, could I please confirm your full name and date of birth?",
+      "timestamp": "00:17",
+      "reason": "The agent asked for the customer's full name and date of birth before discussing details or the quote, and confirmed them at 00:32.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "So tell me a bit about yourself, what's got you thinking about life cover?",
+      "timestamp": "00:32",
+      "reason": "Before recommending cover, the agent asked about the customer's circumstances and why they wanted cover, and asked about existing cover and debts.",
+      "citation": "",
+      "confidence": 96,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "With Acme Life Cover, pre-existing medical conditions aren't covered for the first two years of the policy.",
+      "timestamp": "01:33",
+      "reason": "The statements on the cover range, stepped premiums, the two-year pre-existing condition waiting period, the terminal illness benefit and the 30-day full refund free-look all match the policy wording. The $85 monthly figure is a quote for this customer, not a breach, and the 'special rate' remark is pressure selling, assessed under no_pressure_selling.",
+      "citation": "NZ-v1-5",
+      "confidence": 82,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "fail",
+      "evidence": "The thing is, that eighty-five dollar rate I've pulled up is a special rate that's only available on this call.",
+      "timestamp": "03:49",
+      "reason": "The agent created false urgency by saying the rate was only available on this call and could not be promised on a later call, and then said 'I'd hate for you to miss out' when the customer asked to think it over with his wife. The customer had said he wanted to talk it over and sleep on it.",
+      "citation": "",
+      "confidence": 92,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "pass",
+      "evidence": "Yes, I'm happy to go ahead.",
+      "timestamp": "05:32",
+      "reason": "Before completing the sale, the agent summarised the cover amount, the starting monthly premium of $85 and its stepped nature, the two-year pre-existing condition exclusion, the terminal illness benefit and the free-look period, then asked whether the customer was happy to go ahead. The customer gave a clear yes.",
+      "citation": "",
+      "confidence": 90,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "fail",
+      "evidence": "I'm on a fixed income now, so I'd have to keep an eye on that.",
+      "timestamp": "03:08",
+      "reason": "The customer raised a money concern (fixed income) and said he did not like being rushed. The agent did not slow down, check understanding, or offer a call back. It instead pressed for an immediate decision and discouraged the customer from talking it over with his wife.",
+      "citation": "",
+      "confidence": 60,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the NZ market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}

@@ -29,8 +29,8 @@ PRICES = {
 CHEAP, STRONG = "claude-haiku-5-5", "claude-sonnet-5-5"
 
 
-def load_labels() -> dict[tuple[str, str], Verdict]:
-    with open(PACK.data_dir / "labels.csv") as f:
+def load_labels(name: str = "labels.csv") -> dict[tuple[str, str], Verdict]:
+    with open(PACK.data_dir / name) as f:
         return {
             (r["call_id"], r["criterion"]): Verdict(r["expected"])
             for r in csv.DictReader(f)
@@ -374,11 +374,16 @@ def main() -> None:
         description="Score saved assessments against data/labels.csv."
     )
     parser.add_argument(
+        "--labels",
+        default="labels.csv",
+        help="answer key in the data folder (labels-facts.csv is the key before 12 Nov's corrections)",
+    )
+    parser.add_argument(
         "--version", default="v1", help="prompt version to score (default v1)"
     )
     args = parser.parse_args()
 
-    labels = load_labels()
+    labels = load_labels(args.labels)
     runs = {
         model: single_model_run(model, args.version)
         for model in PRICES

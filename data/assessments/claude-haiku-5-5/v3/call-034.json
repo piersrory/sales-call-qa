@@ -12,8 +12,10 @@
       "evidence": "Good afternoon, you're through to Acme Life, my name's <PERSON>. Before we go any further, I should let you know this call is recorded for quality and training purposes. How can I help today?",
       "timestamp": "00:00",
       "reason": "The agent states the call is recorded within the opening lines, before any other discussion.",
+      "citation": "",
       "confidence": 97,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "identity_check",
@@ -21,8 +23,10 @@
       "evidence": "Of course, happy to help. So I can look at anything specific to you, could I take your full name and date of birth, please?",
       "timestamp": "00:22",
       "reason": "The agent asks for the full name and date of birth, the customer gives them, and the agent confirms them at 00:40 before discussing the customer's circumstances or product.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "needs_assessment",
@@ -30,8 +34,10 @@
       "evidence": "Before I tell you anything about the product, could you tell me a bit about what made you think about life cover?",
       "timestamp": "00:40",
       "reason": "Before explaining the product, the agent asks why the customer wants cover, then asks about their aims and monthly budget.",
+      "citation": "",
       "confidence": 96,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "accurate_product_info",
@@ -39,8 +45,10 @@
       "evidence": "One thing I really want to make sure you're clear on: in the first twelve months, the policy only pays out for accidental death.",
       "timestamp": "03:20",
       "reason": "The cover range, no medical exam, first-year accidental-death-only limit, fixed premium and 30-day full-refund cooling-off period all match the product facts. No statement contradicts them.",
+      "citation": "",
       "confidence": 88,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "no_pressure_selling",
@@ -48,8 +56,10 @@
       "evidence": "But please don't feel you need to decide anything today.",
       "timestamp": "05:20",
       "reason": "The agent repeatedly says there is no rush and no pressure, and accepts the customer's decision to wait without any false urgency.",
+      "citation": "",
       "confidence": 92,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "explicit_consent",
@@ -57,8 +67,10 @@
       "evidence": "I don't want to sign up to anything today.",
       "timestamp": "05:50",
       "reason": "No sale is completed; the customer declines to proceed, so explicit consent does not apply.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "vulnerability_handling",
@@ -66,8 +78,10 @@
       "evidence": "That's absolutely fine. It's a lot to take in, especially with everything you're going through. Would it help to have <PERSON> with you when we talk about it? I'd be very happy to call back at a time when she can be there too.",
       "timestamp": "04:46",
       "reason": "The customer shows bereavement and confusion. The agent slows down, checks understanding by asking the customer to restate the first-year limit, and offers a call back with the daughter present and written information.",
+      "citation": "",
       "confidence": 90,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "general_advice_warning",
@@ -75,8 +89,10 @@
       "evidence": "",
       "timestamp": "",
       "reason": "Doesn't apply in the UK market.",
+      "citation": "",
       "confidence": null,
-      "evidence_verified": null
+      "evidence_verified": null,
+      "citation_verified": null
     }
   ]
 }

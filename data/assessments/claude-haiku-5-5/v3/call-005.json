@@ -12,8 +12,10 @@
       "evidence": "Before we start, just so you know, this call is recorded for quality and training purposes.",
       "timestamp": "00:14",
       "reason": "The agent disclosed within the first minute that the call is recorded.",
+      "citation": "",
       "confidence": 97,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "identity_check",
@@ -21,8 +23,10 @@
       "evidence": "Before we get into any details or a quote, I need to confirm who I'm speaking with. Can I get your full name and date of birth, please?",
       "timestamp": "00:24",
       "reason": "The agent asked for full name and date of birth before discussing details or a quote, and the customer provided both.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "needs_assessment",
@@ -30,8 +34,10 @@
       "evidence": "So tell me a bit about what's going on for you and why you're looking at life cover.",
       "timestamp": "00:37",
       "reason": "The agent asked about the customer's circumstances and reason for wanting cover before recommending any amount, followed by further questions on debts and cover already held.",
+      "citation": "",
       "confidence": 96,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "accurate_product_info",
@@ -39,8 +45,10 @@
       "evidence": "Only accidental death is covered in the first 12 months.",
       "timestamp": "03:45",
       "reason": "The agent's statements on cover amounts, stepped premiums, the 12-month accidental-death limit, and the 30-day cooling-off with full refund match the product facts. The $78 price is quoted for this customer and is not a breach, and claims such as debt clearance and renewal notices are not contradicted by the facts.",
+      "citation": "",
       "confidence": 85,
-      "evidence_verified": false
+      "evidence_verified": false,
+      "citation_verified": null
     },
     {
       "criterion": "no_pressure_selling",
@@ -48,8 +56,10 @@
       "evidence": "I'd still recommend getting it started rather than waiting, because that 12-month period only starts once the policy's in place. But there's no pressure.",
       "timestamp": "04:08",
       "reason": "The agent urged the customer to start now, but the reason given is a real feature of the product, and the agent then offered time to talk it over and return later. Some pressure is present, so confidence is moderate.",
+      "citation": "",
       "confidence": 60,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "explicit_consent",
@@ -57,8 +67,10 @@
       "evidence": "Yes, I'm happy to go ahead.",
       "timestamp": "05:12",
       "reason": "Before the sale the agent summarised the cover amount, the $78 monthly premium and its stepped nature, the 12-month limit, and the cooling-off period, then asked whether the customer was happy to go ahead. The customer gave a clear yes.",
+      "citation": "",
       "confidence": 93,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "vulnerability_handling",
@@ -66,8 +78,10 @@
       "evidence": "If something happened to me she'd be stuffed, so here I am.",
       "timestamp": "00:45",
       "reason": "The customer mentions money pressures such as the mortgage and a ute loan, but shows no confusion, bereavement, illness or distress that calls for slowing down or a call-back. The customer stayed clear and in control throughout.",
+      "citation": "",
       "confidence": 65,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "general_advice_warning",
@@ -75,8 +89,10 @@
       "evidence": "Based on what you've told me, with the mortgage around $550,000, the ute, and two young kids, I'd recommend you go with $750,000 of cover.",
       "timestamp": "01:31",
       "reason": "The agent gave a specific personal recommendation and never stated that the advice is general or does not take the customer's full personal circumstances into account. No such warning appears anywhere in the call.",
+      "citation": "",
       "confidence": 90,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     }
   ]
 }

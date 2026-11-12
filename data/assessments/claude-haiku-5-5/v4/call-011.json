@@ -1,0 +1,98 @@
+{
+  "call_id": "call-011",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v4",
+  "input_tokens": 5285,
+  "output_tokens": 2379,
+  "seconds": 9.6,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "I should let you know this call is recorded for quality and training purposes.",
+      "timestamp": "00:00",
+      "reason": "The agent tells the customer in the opening turn that the call is recorded, within the first minute.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Could you give me your full name and your date of birth, please?",
+      "timestamp": "00:22",
+      "reason": "The agent asks for full name and date of birth before discussing any details or quote. The customer then gives both at 00:55, and the agent confirms them at 01:06.",
+      "citation": "",
+      "confidence": 92,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "fail",
+      "evidence": "For most people around your age, I'd recommend two hundred and fifty thousand dollars over twenty years. That's what I'd go with for you.",
+      "timestamp": "02:59",
+      "reason": "The agent recommends a coverage amount and term without first asking about the customer's circumstances or why they want cover. The only questions before this are about the product, and the customer raises the need for cover herself.",
+      "citation": "",
+      "confidence": 80,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "There's a thirty-day free-look period.",
+      "timestamp": "04:54",
+      "reason": "The agent's statements on the lump sum, the 10 or 20 year term, the $50,000 to $750,000 range, fixed premiums, no cash value, and the 30-day free-look with full refund all match the policy wording. The $96 price is a quote for this customer, which the wording does not cover, so it is not a breach. The agent does not describe the 2-year suicide exclusion, but that is an omission, not a contradiction.",
+      "citation": "CA-v1-6",
+      "confidence": 75,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "But please don't feel you need to decide today.",
+      "timestamp": "04:54",
+      "reason": "The agent tells the customer there is no deadline, offers time to think or to talk it over with her daughter, and offers a call back. No false urgency is used.",
+      "citation": "",
+      "confidence": 85,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "pass",
+      "evidence": "Yes. Yes, I'd like to go ahead.",
+      "timestamp": "06:01",
+      "reason": "Before the sale is completed, the agent summarises the cover, 20-year term, $96 monthly premium and free-look, then asks if the customer wants to proceed. The customer gives a clear yes.",
+      "citation": "",
+      "confidence": 92,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "pass",
+      "evidence": "If at any point you'd rather have your daughter on the line, or have me call back when she's home, I'm happy to do that.",
+      "timestamp": "01:26",
+      "reason": "The customer discloses a recent stroke and asks for repetition. The agent slows down, repeats questions, checks understanding (for example, asking the customer to explain the product in her own words), and offers a call back and the involvement of her daughter.",
+      "citation": "",
+      "confidence": 80,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the CA market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}

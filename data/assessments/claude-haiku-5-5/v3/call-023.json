@@ -12,8 +12,10 @@
       "evidence": "Before we go any further, I need to let you know this call is recorded for quality and training purposes.",
       "timestamp": "00:00",
       "reason": "The agent disclosed the call recording in the opening line, within the first minute.",
+      "citation": "",
       "confidence": 97,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "identity_check",
@@ -21,8 +23,10 @@
       "evidence": "Before I look at anything on your file, could you please confirm your full name and your date of birth?",
       "timestamp": "00:22",
       "reason": "The agent asked for full name and date of birth before looking at the file or discussing the quote, and confirmed the match at 00:51.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "needs_assessment",
@@ -30,8 +34,10 @@
       "evidence": "Now, for coverage, I'd recommend two hundred and fifty thousand dollars on a twenty-year term. That's the one most people go with, and it works out to seventy-six dollars a month.",
       "timestamp": "03:30",
       "reason": "Before recommending cover, the agent never asked about the customer's circumstances or why she wanted cover. The only questions were whether to explain the product (00:51) and the health questions (02:19), so the expected needs questions are missing.",
+      "citation": "",
       "confidence": 90,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "accurate_product_info",
@@ -39,8 +45,10 @@
       "evidence": "You can pick coverage anywhere from fifty thousand dollars up to seven hundred and fifty thousand dollars. And you choose a term of either ten or twenty years.",
       "timestamp": "01:41",
       "reason": "The coverage range, term options, no medical exam, fixed premium, no cash value and 30-day full refund all match the product facts. The unsupported claim that most people choose this cover is not a contradiction.",
+      "citation": "",
       "confidence": 85,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "no_pressure_selling",
@@ -48,8 +56,10 @@
       "evidence": "And just so you know, you don't need to decide today. If you'd rather talk it over with your daughter first, I can call back tomorrow or any day that works, and the information will still be here.",
       "timestamp": "05:22",
       "reason": "The agent said there was no rush, offered time to decide and a later call back, and did not create false urgency.",
+      "citation": "",
       "confidence": 92,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "explicit_consent",
@@ -57,8 +67,10 @@
       "evidence": "Yes. I'd like to go ahead.",
       "timestamp": "06:26",
       "reason": "Before completing the sale, the agent summarised the coverage, the seventy-six dollar monthly premium and the 30-day cancellation right at 05:47, then obtained a clear yes.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "vulnerability_handling",
@@ -66,8 +78,10 @@
       "evidence": "Thank you for telling me, I really appreciate it. I'll go slowly, and please stop me any time you'd like something repeated. There's no rush at all on this call.",
       "timestamp": "01:14",
       "reason": "The customer disclosed a stroke and a fixed income. The agent slowed down, offered a family member or call back, and checked understanding at 04:33 and 04:49.",
+      "citation": "",
       "confidence": 85,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "general_advice_warning",
@@ -75,8 +89,10 @@
       "evidence": "",
       "timestamp": "",
       "reason": "Doesn't apply in the CA market.",
+      "citation": "",
       "confidence": null,
-      "evidence_verified": null
+      "evidence_verified": null,
+      "citation_verified": null
     }
   ]
 }

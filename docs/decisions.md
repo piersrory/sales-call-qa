@@ -110,3 +110,28 @@ On the customer questions, hybrid was wrong where meaning was right 8 times, and
 **All of it, or search: chosen by size.** If the sections in force fit in the pack's `document_budget` (20,000 tokens by default), the assessor sees all of them. Nothing is ranked, so nothing relevant can be left out, and the block is identical for every call in a market and version, so it caches well. Above the budget (a full disclosure statement plus a code of practice), it searches with each agent statement and keeps the best matches until the budget is spent. The agent-claim queries in the retrieval eval found the right clause first every time with meaning search. Life sales is about 1,100 tokens per wording, so it takes the first path. The search path is unit-tested, but no pack runs it yet.
 
 **What to watch in the eval.** The wording has ten clauses against five facts, so claims that used to fall outside the facts can now be judged. That could catch real breaches or add false alarms, so compare precision as well as recall with v3.
+
+## 2026-11-12: Two answer-key corrections, and fairer quote and citation checks
+
+**What v4 found.** It failed call-002 (UK) and call-009 (AU) on `accurate_product_info` for saying when the cooling-off period starts. The answer key said pass. The product facts the calls were generated from say only "30-day cooling-off with a full refund", but the wording generator added a start date, and a different one per market. The UK wording says it starts on the day the customer receives the documents. The AU wording says it starts on the date the policy begins. The agents in these two calls each gave the other market's rule. The key was written against the facts, so it couldn't see this.
+
+**Guarding against fitting the key to the model.** The rule came first: the key judges what agents say against the wording in force, as v4 does. It was then applied by checking every agent statement about when cooling-off starts in all 40 calls, not only the two v4 flagged. call-014 (UK) and call-027 (CA) state their market's rule correctly and stay pass. call-004 (NZ) gives no start date and stays pass. The original key is kept as `data/labels-facts.csv`, and `evaluate --labels` scores against either.
+
+**Checker fixes, rerun on every saved run with `assess-calls --recheck`.** Neither fix calls the API.
+- **Citations.** A citation can list several refs (a pass that checked four clauses), and every one must be a section the assessor was shown. One wrong ref still fails it.
+- **Quotes.** An n/a verdict with no quote now counts as nothing to check, not as a quote not found. Invented names and edited quotes stay flagged.
+
+**Results, Haiku 5.5, corrected key:**
+
+| | v3 (facts) | v4 (wording in force) |
+|---|---|---|
+| Recall | 92% (37/40) | 100% (40/40) |
+| Precision | 86% (37/43) | 87% (40/46) |
+| accurate_product_info recall | 5/7 | 7/7 |
+| Citations naming a section in force | n/a | 40/40 |
+| Quotes found | 97% | 95% |
+| Brier score (skill against a flat rate) | 0.036 (0.21) | 0.035 (−0.06) |
+
+v3 passed both cooling-off breaches confidently (88 and 78), so reviewing its lowest-confidence verdicts would never have found them. On the old key, v4's recall gain (38/38 against 37/38) was run-to-run noise on `vulnerability_handling`, not the wording.
+
+**Calibration got no better.** v4's Brier score is about the same as v3's. But v4 is right more often (97%), so a flat 97% is a harder baseline, and v4's confidences don't beat it. `vulnerability_handling` is still most of the errors.

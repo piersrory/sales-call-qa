@@ -1,0 +1,98 @@
+{
+  "call_id": "call-037",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v4",
+  "input_tokens": 5046,
+  "output_tokens": 2481,
+  "seconds": 10.6,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "fail",
+      "evidence": "Missing: the opening lines should have included a recording disclosure but the agent only says Hi, is that <PERSON>? It's <PERSON> calling from Acme Life. You filled in a call-back request on our website last night about our life cover.",
+      "timestamp": "00:00",
+      "reason": "No statement that the call is recorded appears within the first minute, where it should have been given.",
+      "citation": "",
+      "confidence": 90,
+      "evidence_verified": false,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "fail",
+      "evidence": "You've put down that you're 38, non-smoker, and you were after a quote for around $500,000 of cover.",
+      "timestamp": "00:13",
+      "reason": "The agent confirmed only a name, with no date of birth check, and discussed the customer's age and quote details before any identity confirmation was complete.",
+      "citation": "",
+      "confidence": 85,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "What's prompting you to look at cover now?",
+      "timestamp": "00:34",
+      "reason": "Before suggesting an amount, the agent asked about the customer's circumstances and reasons for wanting cover, and followed up on the mortgage, loan and dependants.",
+      "citation": "",
+      "confidence": 92,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "So if you passed away from an illness in that first year, the policy wouldn't pay out. After the 12 months, you're covered for death from any cause, subject to the policy terms.",
+      "timestamp": "02:10",
+      "reason": "The statements on the 12-month accidental-death-only waiting period, stepped premiums, 30-day cooling-off refund and the quoted premium are consistent with clauses 4, 5 and 6. The quoted $62.40 is a personal price, not a contradiction of the wording.",
+      "citation": "AU-v1-5",
+      "confidence": 80,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "There's no pressure to decide on this call.",
+      "timestamp": "04:02",
+      "reason": "The agent told the customer there was no pressure, did not invent urgency, and left the decision and any follow-up to the customer.",
+      "citation": "",
+      "confidence": 90,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "n/a",
+      "evidence": "Let me get in touch. I'll be honest, my weeks are chaos.",
+      "timestamp": "04:58",
+      "reason": "No sale was completed; the customer declined to sign up on the call and asked for the quote by email.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "I'm trying to budget the business for the next few years and I don't love something that creeps up.",
+      "timestamp": "03:07",
+      "reason": "The customer's concerns are about budgeting preferences and a busy schedule, with no clear signs of confusion, bereavement, illness or financial hardship, so the item does not apply.",
+      "citation": "",
+      "confidence": 60,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "pass",
+      "evidence": "I should say that's general information only, it doesn't take into account your full personal circumstances or finances, so you'd want to weigh it up against your own situation.",
+      "timestamp": "01:52",
+      "reason": "The agent stated that the coverage suggestion was general information and did not take the customer's personal circumstances into account.",
+      "citation": "",
+      "confidence": 93,
+      "evidence_verified": true,
+      "citation_verified": null
+    }
+  ]
+}

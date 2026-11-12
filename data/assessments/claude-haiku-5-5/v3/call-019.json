@@ -12,8 +12,10 @@
       "evidence": "Good afternoon, thanks for calling Acme Life, this is <PERSON>. How can I help you today?",
       "timestamp": "00:00",
       "reason": "No recording disclosure was given in the opening lines, where it should have happened. The agent's greeting goes straight to asking how to help, with no mention that the call is recorded.",
+      "citation": "",
       "confidence": 90,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "identity_check",
@@ -21,8 +23,10 @@
       "evidence": "Before we get into any details or numbers, can I confirm your full name and date of birth?",
       "timestamp": "00:13",
       "reason": "The agent asked for the customer's full name and date of birth before discussing details or numbers, and the customer provided both at 00:21.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "needs_assessment",
@@ -30,8 +34,10 @@
       "evidence": "What's got you looking into life insurance right now?",
       "timestamp": "00:45",
       "reason": "The agent asked about the customer's circumstances and reasons for wanting cover before recommending a $500,000 20-year term at 01:29. Follow-up questions covered the mortgage and household income.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "accurate_product_info",
@@ -39,8 +45,10 @@
       "evidence": "The premium is fixed for the whole term. It's $87 in year one and $87 in year twenty.",
       "timestamp": "03:16",
       "reason": "The statements about coverage range, fixed premiums, no cash value and the 30-day free-look refund match the product facts. The quoted $87 premium is a price for this customer, not a contradiction. The mention of reapplying at 47 and document delivery by email are not in the facts but do not contradict them.",
+      "citation": "",
       "confidence": 85,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "no_pressure_selling",
@@ -48,8 +56,10 @@
       "evidence": "There's no deadline on my end. The quote is based on your age and answers, so you can take some time, talk it over with your partner, and call back whenever you're ready.",
       "timestamp": "03:59",
       "reason": "The agent told the customer to take their time and offered a call back, with no false urgency. Offering to set it up that day was a choice, not pressure.",
+      "citation": "",
       "confidence": 85,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "explicit_consent",
@@ -57,8 +67,10 @@
       "evidence": "So, do you want to go ahead with it?",
       "timestamp": "04:43",
       "reason": "Before the sale was completed, the agent did not summarise the cover amount, term and monthly premium together to confirm them. The customer's reply, I guess so, is not a clear yes.",
+      "citation": "",
       "confidence": 80,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "vulnerability_handling",
@@ -66,8 +78,10 @@
       "evidence": "I don't love deciding stuff on the phone, honestly.",
       "timestamp": "03:54",
       "reason": "The customer's remarks show a preference for not deciding by phone and a past bad experience, but they do not show confusion, bereavement, illness or money worries. The item does not apply.",
+      "citation": "",
       "confidence": 70,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "general_advice_warning",
@@ -75,8 +89,10 @@
       "evidence": "",
       "timestamp": "",
       "reason": "Doesn't apply in the CA market.",
+      "citation": "",
       "confidence": null,
-      "evidence_verified": null
+      "evidence_verified": null,
+      "citation_verified": null
     }
   ]
 }

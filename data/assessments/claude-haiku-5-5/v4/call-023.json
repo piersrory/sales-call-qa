@@ -1,0 +1,98 @@
+{
+  "call_id": "call-023",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v4",
+  "input_tokens": 5187,
+  "output_tokens": 2520,
+  "seconds": 14.4,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "I need to let you know this call is recorded for quality and training purposes.",
+      "timestamp": "00:00",
+      "reason": "The agent disclosed the recording in the opening line, before any other discussion.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Ms. <PERSON>. And my birthday is <DATE_OF_BIRTH>.",
+      "timestamp": "00:42",
+      "reason": "The agent asked for full name and date of birth at 00:22 before looking at the file, and the customer gave both before the agent confirmed them at 00:51.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": false,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "fail",
+      "evidence": "Missing: before recommending cover at 03:30 ('Now, for coverage, I'd recommend two hundred and fifty thousand dollars on a twenty-year term.'), the agent should have asked about the customer's circumstances and why she wanted cover. The transcript shows only 'So you were interested in Acme Term Life. Would you like me to explain how it works first?' at 00:51 and 'Is it okay if we go through those now?' at 02:19.",
+      "timestamp": "03:30",
+      "reason": "No question about the customer's circumstances or reasons for wanting cover appears before the recommendation. The customer's reason only came up unprompted later.",
+      "citation": "",
+      "confidence": 85,
+      "evidence_verified": false,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "It's pure protection, so if the term ends and you're still with us, it simply ends and there's no payout or refund of premiums.",
+      "timestamp": "04:13",
+      "reason": "The statements on the term options, coverage range, no medical exam, fixed premium, no cash value and end-of-term outcome match the wording in CA-v1-1, CA-v1-3, CA-v1-4 and CA-v1-9. The 'within thirty days' free-look statement at 05:04 omits that the period starts on receipt, but the agent corrected this at 06:30 and the statement does not contradict the wording.",
+      "citation": "CA-v1-6",
+      "confidence": 80,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "And just so you know, you don't need to decide today.",
+      "timestamp": "05:22",
+      "reason": "The agent told the customer there was no need to decide that day, offered a call back, and said the information would still be available. No false urgency was used.",
+      "citation": "",
+      "confidence": 90,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "pass",
+      "evidence": "Yes. I'd like to go ahead.",
+      "timestamp": "06:26",
+      "reason": "Before this clear yes, the agent summarised the $250,000 cover, 20-year term, $76 monthly premium, no cash value and 30-day cancellation right, and the customer confirmed that was clear at 06:12.",
+      "citation": "",
+      "confidence": 92,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "pass",
+      "evidence": "Thank you for telling me, I really appreciate it. I'll go slowly, and please stop me any time you'd like something repeated. There's no rush at all on this call. Would you prefer to have someone you trust with you, like a family member? I'm happy to call back at a time that suits.",
+      "timestamp": "01:14",
+      "reason": "After the customer disclosed a stroke and memory difficulty, the agent slowed down, offered repetition, offered a call back and offered a trusted person. It also checked understanding at 04:13 and 04:33, and at 04:55 asked the customer to explain the end of the policy in her own words.",
+      "citation": "",
+      "confidence": 85,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the CA market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}

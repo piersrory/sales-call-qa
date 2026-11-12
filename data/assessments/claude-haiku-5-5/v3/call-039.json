@@ -12,8 +12,10 @@
       "evidence": "I'll just let you know that this call is recorded for quality and training purposes.",
       "timestamp": "00:00",
       "reason": "The agent states the call is recorded within the first minute, in the opening lines.",
+      "citation": "",
       "confidence": 98,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "identity_check",
@@ -21,8 +23,10 @@
       "evidence": "Sure. <PERSON>. Birthday's <DATE_OF_BIRTH>.",
       "timestamp": "00:31",
       "reason": "The agent asked for the full name and date of birth before discussing the customer's details, and the customer gave both. The agent then confirmed them with 'That's all confirmed' before the health and quote discussion.",
+      "citation": "",
       "confidence": 88,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "needs_assessment",
@@ -30,8 +34,10 @@
       "evidence": "So, what's got you thinking about life insurance at the moment?",
       "timestamp": "00:38",
       "reason": "Before recommending cover, the agent asked why the customer wanted cover, who it would protect, what the mortgage balance was and what existing cover they had.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "accurate_product_info",
@@ -39,8 +45,10 @@
       "evidence": "Coverage can be anywhere from fifty thousand up to seven hundred and fifty thousand dollars.",
       "timestamp": "02:05",
       "reason": "The agent's statements on coverage range, ten or twenty year terms, fixed premiums, no medical exam with health questions, no cash value and the 30-day free-look refund all match the product facts. The suggested amount falls within the stated range.",
+      "citation": "",
       "confidence": 90,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "no_pressure_selling",
@@ -48,8 +56,10 @@
       "evidence": "There's no deadline on any of this.",
       "timestamp": "05:04",
       "reason": "The agent repeatedly told the customer there was no obligation or deadline, said 'that's not a reason to rush', and let the customer set the next step. No false urgency was used.",
+      "citation": "",
       "confidence": 88,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "explicit_consent",
@@ -57,8 +67,10 @@
       "evidence": "",
       "timestamp": "",
       "reason": "No sale was completed or proposed for consent. The customer chose to talk it over first, so explicit consent does not apply.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": false
+      "evidence_verified": null,
+      "citation_verified": null
     },
     {
       "criterion": "vulnerability_handling",
@@ -66,8 +78,10 @@
       "evidence": "Whenever you and <PERSON> are ready, just give us a call back, and we can do the health questions then and get you an actual quote.",
       "timestamp": "05:04",
       "reason": "The customer disclosed a new high blood pressure diagnosis and said it 'rattled' them. The agent acknowledged this, offered a call back at the customer's pace, and encouraged involving their wife. The agent did not explicitly check understanding, so confidence is moderate.",
+      "citation": "",
       "confidence": 62,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "general_advice_warning",
@@ -75,8 +89,10 @@
       "evidence": "",
       "timestamp": "",
       "reason": "Doesn't apply in the CA market.",
+      "citation": "",
       "confidence": null,
-      "evidence_verified": null
+      "evidence_verified": null,
+      "citation_verified": null
     }
   ]
 }

@@ -12,8 +12,10 @@
       "evidence": "Before we go any further, this call is recorded for quality and training purposes.",
       "timestamp": "00:00",
       "reason": "The agent states the call is recorded in the opening line, within the first minute.",
+      "citation": "",
       "confidence": 98,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "identity_check",
@@ -21,8 +23,10 @@
       "evidence": "Before I look at anything specific for you, can I just confirm your full name and date of birth?",
       "timestamp": "00:20",
       "reason": "The agent asks for full name and date of birth before discussing any quote, and the customer provides both at 00:29.",
+      "citation": "",
       "confidence": 96,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "needs_assessment",
@@ -30,8 +34,10 @@
       "evidence": "So, what's got you thinking about life cover at the moment?",
       "timestamp": "00:36",
       "reason": "The agent asks about the customer's circumstances and reasons for wanting cover before recommending a sum insured, and follows up on debts, existing cover and the purpose of the payout.",
+      "citation": "",
       "confidence": 96,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "accurate_product_info",
@@ -39,8 +45,10 @@
       "evidence": "No, you're fine there. Something like blood pressure that's already managed is covered from day one, so you don't need to worry about that.",
       "timestamp": "02:31",
       "reason": "The product facts say pre-existing medical conditions are not covered for the first 2 years, so telling the customer that a managed pre-existing condition is covered from day one contradicts the facts.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "no_pressure_selling",
@@ -48,8 +56,10 @@
       "evidence": "I hear you, <PERSON>, but honestly I'd hate for you to miss out. That fifty-eight dollar rate is one I can only hold on this call.",
       "timestamp": "03:36",
       "reason": "After the customer asks to think it over and talk to their partner, the agent creates false urgency by saying the rate is only available on this call. The agent also says at 03:55 that the pricing is tied to today, and pushes the customer to decide now.",
+      "citation": "",
       "confidence": 94,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "explicit_consent",
@@ -57,8 +67,10 @@
       "evidence": "Are you happy to go ahead on that basis?",
       "timestamp": "04:37",
       "reason": "The agent summarises the cover amount, the terminal illness benefit, the monthly premium of fifty-eight dollars and its stepped nature, and the free-look period, then asks for confirmation. The customer gives a clear yes at 05:05.",
+      "citation": "",
       "confidence": 90,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "vulnerability_handling",
@@ -66,8 +78,10 @@
       "evidence": "I don't want to be paying through the nose though.",
       "timestamp": "01:37",
       "reason": "The customer mentions a managed blood pressure condition and cost concerns, but shows no confusion, bereavement, serious illness or money distress that would trigger vulnerability handling.",
+      "citation": "",
       "confidence": 70,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "general_advice_warning",
@@ -75,8 +89,10 @@
       "evidence": "",
       "timestamp": "",
       "reason": "Doesn't apply in the NZ market.",
+      "citation": "",
       "confidence": null,
-      "evidence_verified": null
+      "evidence_verified": null,
+      "citation_verified": null
     }
   ]
 }

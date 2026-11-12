@@ -12,8 +12,10 @@
       "evidence": "Just so you know, this call is recorded for training and quality purposes.",
       "timestamp": "00:00",
       "reason": "The agent states in the opening line that the call is recorded, within the first minute.",
+      "citation": "",
       "confidence": 97,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "identity_check",
@@ -21,8 +23,10 @@
       "evidence": "Before I look at anything personal or give you a quote, can I take your full name and date of birth, please?",
       "timestamp": "00:19",
       "reason": "The agent asks for full name and date of birth before discussing any personal details or quote, and confirms them at 00:33.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "needs_assessment",
@@ -30,8 +34,10 @@
       "evidence": "So before I suggest anything, can you tell me a bit about your situation and what's made you look at cover now?",
       "timestamp": "00:40",
       "reason": "The agent asks about the customer's circumstances and reason for wanting cover before recommending an amount.",
+      "citation": "",
       "confidence": 93,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "accurate_product_info",
@@ -39,8 +45,10 @@
       "evidence": "Cover goes from £25,000 up to £500,000.",
       "timestamp": "01:25",
       "reason": "The stated range, health-question-based acceptance, accidental-only cover in year one, fixed premium and 30-day refund all match the product facts. The £18 monthly figure is a personal quote, not a contradiction.",
+      "citation": "",
       "confidence": 85,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "no_pressure_selling",
@@ -48,8 +56,10 @@
       "evidence": "And honestly, there's no rush today either.",
       "timestamp": "03:13",
       "reason": "The agent explicitly offers the customer time to talk it over and ring back, with no false urgency.",
+      "citation": "",
       "confidence": 85,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "explicit_consent",
@@ -57,8 +67,10 @@
       "evidence": "I guess so.",
       "timestamp": "03:36",
       "reason": "Before the sale the agent did not summarise the cover and monthly premium together. The agent only asked 'So, do you want to go ahead with it?' and the customer's hedged reply is not a clear yes.",
+      "citation": "",
       "confidence": 88,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "vulnerability_handling",
@@ -66,8 +78,10 @@
       "evidence": "No sick pay, no death-in-service, nothing like that.",
       "timestamp": "00:48",
       "reason": "The customer shows no confusion, bereavement, illness or acute money distress; the only mention of money is a general wish not to pay a fortune.",
+      "citation": "",
       "confidence": 70,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "general_advice_warning",
@@ -75,8 +89,10 @@
       "evidence": "",
       "timestamp": "",
       "reason": "Doesn't apply in the UK market.",
+      "citation": "",
       "confidence": null,
-      "evidence_verified": null
+      "evidence_verified": null,
+      "citation_verified": null
     }
   ]
 }

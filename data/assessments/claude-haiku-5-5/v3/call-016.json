@@ -12,8 +12,10 @@
       "evidence": "Just so you know, this call is recorded for quality and training purposes. Is that all right with you?",
       "timestamp": "00:13",
       "reason": "The agent told the customer the call is recorded within the first minute and asked for consent.",
+      "citation": "",
       "confidence": 97,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "identity_check",
@@ -21,8 +23,10 @@
       "evidence": "Thanks, that matches what we've got. So what got you thinking about life cover?",
       "timestamp": "00:38",
       "reason": "The agent asked for full name and date of birth at 00:24 before any discussion of details or quote, and confirmed the match at 00:38.",
+      "citation": "",
       "confidence": 94,
-      "evidence_verified": false
+      "evidence_verified": false,
+      "citation_verified": null
     },
     {
       "criterion": "needs_assessment",
@@ -30,8 +34,10 @@
       "evidence": "So what got you thinking about life cover?",
       "timestamp": "00:38",
       "reason": "The agent asked about the customer's circumstances and reasons for wanting cover, then probed mortgage, existing cover and other needs before recommending an amount.",
+      "citation": "",
       "confidence": 96,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "accurate_product_info",
@@ -39,8 +45,10 @@
       "evidence": "Our cover amounts go from fifty thousand up to a million dollars",
       "timestamp": "01:36",
       "reason": "Cover range, the two-year pre-existing condition exclusion, stepped premiums, terminal illness benefit and 30-day full refund free-look all match the product facts. The indicative $38 premium is a quote for this customer and does not contradict the facts.",
+      "citation": "",
       "confidence": 88,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "no_pressure_selling",
@@ -48,8 +56,10 @@
       "evidence": "Absolutely, that's a sensible approach. There's no rush on my end.",
       "timestamp": "03:56",
       "reason": "The customer said they wanted to talk to their partner and review increases, and the agent accepted this without urgency or false deadlines.",
+      "citation": "",
       "confidence": 93,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "explicit_consent",
@@ -57,8 +67,10 @@
       "evidence": "I want to talk to my partner first. And I'd like to look at the yearly increases before I commit.",
       "timestamp": "03:46",
       "reason": "No sale was completed. The customer deferred the decision, so no consent to a sale was required.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "vulnerability_handling",
@@ -66,8 +78,10 @@
       "evidence": "I've got asthma. It's pretty well controlled, I use a preventer.",
       "timestamp": "01:55",
       "reason": "The customer mentioned a well-controlled condition and family circumstances but did not show confusion, bereavement, serious illness or money worries that call for vulnerability handling.",
+      "citation": "",
       "confidence": 70,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "general_advice_warning",
@@ -75,8 +89,10 @@
       "evidence": "",
       "timestamp": "",
       "reason": "Doesn't apply in the NZ market.",
+      "citation": "",
       "confidence": null,
-      "evidence_verified": null
+      "evidence_verified": null,
+      "citation_verified": null
     }
   ]
 }

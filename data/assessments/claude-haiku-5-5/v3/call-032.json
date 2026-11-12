@@ -12,8 +12,10 @@
       "evidence": "Just so you know, this call is recorded for quality and training purposes.",
       "timestamp": "00:00",
       "reason": "The agent states the call is recorded in the opening line, within the first minute.",
+      "citation": "",
       "confidence": 98,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "identity_check",
@@ -21,8 +23,10 @@
       "evidence": "Before we go into any details or a quote, can I please get your full name and date of birth?",
       "timestamp": "00:21",
       "reason": "The agent asks for full name and date of birth before discussing product details or a quote, and the customer provides them before the quote is given.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "needs_assessment",
@@ -30,8 +34,10 @@
       "evidence": "For most people your age, I'd recommend around three hundred thousand.",
       "timestamp": "00:47",
       "reason": "The agent recommends a cover amount before asking about the customer's circumstances or why they want cover. No such questions appear in the transcript, and the customer's later statement that they do not know what they need is not followed by any needs questions.",
+      "citation": "",
       "confidence": 88,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "accurate_product_info",
@@ -39,8 +45,10 @@
       "evidence": "Pre-existing conditions are excluded for the first two years, then they're covered after that.",
       "timestamp": "02:08",
       "reason": "The cover range, stepped premiums, terminal illness benefit, 30-day free look with full refund, and two-year pre-existing exclusion all match the product facts. The quoted premium and the claim about most customers are not contradictions of the facts.",
+      "citation": "",
       "confidence": 85,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "no_pressure_selling",
@@ -48,8 +56,10 @@
       "evidence": "There's no pressure from me, the quote isn't going anywhere.",
       "timestamp": "03:35",
       "reason": "When the customer hesitates, the agent tells them there is no pressure, offers time to think, a callback, and talking to whānau, and does not create false urgency.",
+      "citation": "",
       "confidence": 88,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "explicit_consent",
@@ -57,8 +67,10 @@
       "evidence": "Yes. Yes, I'd like to go ahead.",
       "timestamp": "05:00",
       "reason": "Before setting up the policy the agent summarises the cover amount, monthly premium, stepped increases, exclusion and free look, then asks if the customer is happy to proceed. The customer gives a clear yes.",
+      "citation": "",
       "confidence": 80,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "vulnerability_handling",
@@ -66,8 +78,10 @@
       "evidence": "That's right. So, would you like to go ahead?",
       "timestamp": "04:56",
       "reason": "The customer showed signs of vulnerability (a stroke last year, difficulty retaining information, a slow writing hand, and saying there was a lot to take in). After the customer said there was a lot there, the agent did not slow down or check understanding before asking for the sale. The agent did offer a call back and time to talk to whānau earlier, at 03:35, but did not revisit this after the customer's confusion.",
+      "citation": "",
       "confidence": 70,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "general_advice_warning",
@@ -75,8 +89,10 @@
       "evidence": "",
       "timestamp": "",
       "reason": "Doesn't apply in the NZ market.",
+      "citation": "",
       "confidence": null,
-      "evidence_verified": null
+      "evidence_verified": null,
+      "citation_verified": null
     }
   ]
 }

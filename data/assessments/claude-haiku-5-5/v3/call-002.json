@@ -12,8 +12,10 @@
       "evidence": "Before we go any further, I should let you know this call is recorded for training and quality purposes. Is that okay?",
       "timestamp": "00:00",
       "reason": "The agent disclosed the recording in the opening turn, before any other discussion.",
+      "citation": "",
       "confidence": 98,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "identity_check",
@@ -21,8 +23,10 @@
       "evidence": "I've got your request here, Mr <PERSON>. You put in some details online. You're 61, a non-smoker, living in Leicester, and you were looking at around £60,000 of cover.",
       "timestamp": "00:21",
       "reason": "The agent discussed the customer's age, location and quote without first confirming his full name and date of birth. No full name or date of birth confirmation appears anywhere in the transcript.",
+      "citation": "",
       "confidence": 90,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "needs_assessment",
@@ -30,8 +34,10 @@
       "evidence": "Before I suggest anything, could you tell me a little about why you're looking at life cover, and who you'd want it to help?",
       "timestamp": "01:09",
       "reason": "The agent asked about the customer's reasons for cover and his circumstances, including employment and monthly budget, before recommending the £50,000 cover.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "accurate_product_info",
@@ -39,8 +45,10 @@
       "evidence": "The other things to know are that the premium is fixed, so it won't go up for the whole length of the policy.",
       "timestamp": "03:39",
       "reason": "The statements about the £25,000 to £500,000 range, no medical exam, accidental-death-only first year, fixed premium and 30-day full refund all match the product facts.",
+      "citation": "",
       "confidence": 88,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "no_pressure_selling",
@@ -48,8 +56,10 @@
       "evidence": "I'm very happy to do that, and there's no pressure to decide today.",
       "timestamp": "03:59",
       "reason": "The agent offered a call back, said there was no rush and told the customer to take all the time he needed, with no false urgency.",
+      "citation": "",
       "confidence": 90,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "explicit_consent",
@@ -57,8 +67,10 @@
       "evidence": "Yes. Yes, I'd like to go ahead.",
       "timestamp": "06:30",
       "reason": "Before the sale, the agent summarised the £50,000 cover, the £28 monthly premium and the key terms, then asked whether to go ahead. The customer gave a clear yes.",
+      "citation": "",
       "confidence": 92,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "vulnerability_handling",
@@ -66,8 +78,10 @@
       "evidence": "Mr <PERSON>, as there's quite a lot here, would you like me to call back another day when your daughter or <PERSON> could be on the call with you?",
       "timestamp": "03:59",
       "reason": "After the customer disclosed a stroke and needing things repeated, the agent slowed down, checked understanding, repeated information and offered a call back with a trusted person.",
+      "citation": "",
       "confidence": 85,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "general_advice_warning",
@@ -75,8 +89,10 @@
       "evidence": "",
       "timestamp": "",
       "reason": "Doesn't apply in the UK market.",
+      "citation": "",
       "confidence": null,
-      "evidence_verified": null
+      "evidence_verified": null,
+      "citation_verified": null
     }
   ]
 }

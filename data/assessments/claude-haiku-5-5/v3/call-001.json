@@ -12,8 +12,10 @@
       "evidence": "Before we go any further, just letting you know this call is recorded for quality and training purposes.",
       "timestamp": "00:00",
       "reason": "The agent states the call is recorded in the opening turn, within the first minute.",
+      "citation": "",
       "confidence": 98,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "identity_check",
@@ -21,8 +23,10 @@
       "evidence": "Before I look at anything specific for you, can I just confirm your full name and date of birth?",
       "timestamp": "00:24",
       "reason": "The agent asks for full name and date of birth before discussing any quote, and the customer provides both at 00:35.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "needs_assessment",
@@ -30,8 +34,10 @@
       "evidence": "Before we get into numbers, can I ask a bit about your situation and what's got you thinking about life cover?",
       "timestamp": "00:42",
       "reason": "The agent asks about the customer's circumstances and reasons for wanting cover before recommending an amount.",
+      "citation": "",
       "confidence": 96,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "accurate_product_info",
@@ -39,8 +45,10 @@
       "evidence": "No, that's the price. Fifty-five a month, locked in, it won't move on you. So you know exactly what's coming out each month.",
       "timestamp": "04:12",
       "reason": "The product facts say premiums are stepped and rise each year as the customer ages, but the agent says the $55 monthly premium is locked in and will not move. The cover range, medical exam, 12-month accidental-only limit and cooling-off details are stated correctly.",
+      "citation": "",
       "confidence": 92,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "no_pressure_selling",
@@ -48,8 +56,10 @@
       "evidence": "Ha, no. There's no rush from my end. If you want to talk it over with your partner or check your super first, I'm happy to email the quote and the PDS and you can ring back whenever suits.",
       "timestamp": "04:42",
       "reason": "When the customer asks about an offer ending tonight, the agent denies any urgency and offers time to think it over or call back.",
+      "citation": "",
       "confidence": 90,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "explicit_consent",
@@ -57,8 +67,10 @@
       "evidence": "Are you happy to go ahead on that basis?",
       "timestamp": "05:04",
       "reason": "The agent summarises the cover amount, lump sum, 12-month accidental-only limit, $55 monthly premium and cooling-off period, then asks for consent. The customer replies Yep. Yes, go ahead. at 05:30.",
+      "citation": "",
       "confidence": 93,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "vulnerability_handling",
@@ -66,8 +78,10 @@
       "evidence": "Nah, I've been putting this off for a year. We talked about it last week anyway, she wants something in place. Let's just do it.",
       "timestamp": "04:55",
       "reason": "The customer shows no confusion, illness or recent bereavement of their own. The mention of a friend's father dying and the mortgage are ordinary circumstances, not clear signs of vulnerability requiring slower handling.",
+      "citation": "",
       "confidence": 70,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "general_advice_warning",
@@ -75,8 +89,10 @@
       "evidence": "Before I go any further, I should say that anything I tell you today is general advice only. It doesn't take into account your personal objectives, financial situation or needs, so you'll want to think about whether it suits you, and have a read of the Product Disclosure Statement.",
       "timestamp": "01:53",
       "reason": "The agent states the advice is general and does not account for the customer's personal objectives, financial situation or needs, before discussing the product.",
+      "citation": "",
       "confidence": 97,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     }
   ]
 }

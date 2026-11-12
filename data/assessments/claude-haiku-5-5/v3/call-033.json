@@ -12,8 +12,10 @@
       "evidence": "Just so you know, this call is recorded for quality and training purposes.",
       "timestamp": "00:00",
       "reason": "The agent discloses the recording in the opening line, within the first minute.",
+      "citation": "",
       "confidence": 97,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "identity_check",
@@ -21,8 +23,10 @@
       "evidence": "Before we go into any details or pricing, can I please confirm your full name and date of birth?",
       "timestamp": "00:20",
       "reason": "The agent asks for full name and date of birth before discussing details or pricing, and the customer provides both.",
+      "citation": "",
       "confidence": 94,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "needs_assessment",
@@ -30,8 +34,10 @@
       "evidence": "So can I ask what's got you thinking about life cover at the moment?",
       "timestamp": "00:35",
       "reason": "The agent asks why the customer wants cover, then probes the mortgage, dependants and existing super cover before recommending an amount.",
+      "citation": "",
       "confidence": 96,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "accurate_product_info",
@@ -39,8 +45,10 @@
       "evidence": "Yes, once the policy's in place you're covered from day one, whether it's an illness or an accident.",
       "timestamp": "03:29",
       "reason": "The product facts say only accidental death is covered in the first 12 months. The agent's claim that illness is covered from day one contradicts this. The later summary that the policy pays out if the customer passes away also omits the 12-month limitation.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "no_pressure_selling",
@@ -48,8 +56,10 @@
       "evidence": "Totally understandable, there's no rush at all. The quote isn't going anywhere, so if you'd rather chat with him and call back, that's completely fine.",
       "timestamp": "03:48",
       "reason": "The agent explicitly removes urgency and lets the customer decide in their own time. The agent does strongly steer the amount, but that is not false urgency.",
+      "citation": "",
       "confidence": 75,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "explicit_consent",
@@ -57,8 +67,10 @@
       "evidence": "Yes, I'm happy to go ahead.",
       "timestamp": "04:46",
       "reason": "Before completing the sale the agent summarises the cover, the $35 monthly premium and the stepped increases, then the customer gives a clear yes.",
+      "citation": "",
       "confidence": 88,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "vulnerability_handling",
@@ -66,8 +78,10 @@
       "evidence": "If you'd rather chat with him and call back, that's completely fine.",
       "timestamp": "03:48",
       "reason": "The customer shows mild signs of vulnerability: uncertainty about a big decision and a single-income struggle concern. The agent slows down and offers a call back to involve their partner. The signs are mild and the agent did not check understanding, so this is a judgement call.",
+      "citation": "",
       "confidence": 50,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "general_advice_warning",
@@ -75,8 +89,10 @@
       "evidence": "That's what I'd do in your shoes.",
       "timestamp": "01:39",
       "reason": "Missing: the agent gives a personal recommendation of $500,000 and never says the advice is general or doesn't take the customer's personal circumstances into account.",
+      "citation": "",
       "confidence": 90,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     }
   ]
 }

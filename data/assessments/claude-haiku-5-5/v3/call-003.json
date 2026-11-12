@@ -12,8 +12,10 @@
       "evidence": "Just so you know, this call is recorded for quality and training purposes.",
       "timestamp": "00:00",
       "reason": "The agent states the call is recorded in the opening line, within the first minute.",
+      "citation": "",
       "confidence": 97,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "identity_check",
@@ -21,8 +23,10 @@
       "evidence": "Before I go into any details or a quote, can I confirm your full name and date of birth, please?",
       "timestamp": "00:22",
       "reason": "The agent asks for full name and date of birth before discussing details or a quote, and the customer provides them.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "needs_assessment",
@@ -30,8 +34,10 @@
       "evidence": "Honestly, for someone your age, I'd go with five hundred thousand on a 20-year term.",
       "timestamp": "01:27",
       "reason": "The agent recommends a coverage amount before asking about the customer's circumstances or why they want cover. The customer then objects that the agent does not know what they do or owe, and no such questions appear in the transcript.",
+      "citation": "",
       "confidence": 92,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "accurate_product_info",
@@ -39,8 +45,10 @@
       "evidence": "Coverage goes from fifty thousand up to seven hundred and fifty thousand dollars.",
       "timestamp": "01:27",
       "reason": "The statements about term lengths, fixed premiums, no cash value, no medical exam, coverage range and the 30-day full refund all match the product facts. The claim that the price would be re-quoted higher is not in the facts, but it is a pressure tactic and is assessed under no_pressure_selling.",
+      "citation": "",
       "confidence": 85,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "no_pressure_selling",
@@ -48,8 +56,10 @@
       "evidence": "to be honest, this rate is only available while we're on this call.",
       "timestamp": "03:03",
       "reason": "The agent uses false urgency to push a decision, saying the rate is only available on this call and that people who wait pay more, after the customer said they wanted to think about it.",
+      "citation": "",
       "confidence": 96,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "explicit_consent",
@@ -57,8 +67,10 @@
       "evidence": "Yes, I want to go ahead.",
       "timestamp": "04:28",
       "reason": "Before the sale, the agent summarised the cover, the ninety-two dollar monthly premium and the free-look period, then asked whether the customer wanted to go ahead, and the customer said yes.",
+      "citation": "",
       "confidence": 93,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "vulnerability_handling",
@@ -66,8 +78,10 @@
       "evidence": "I don't love being rushed.",
       "timestamp": "03:34",
       "reason": "The customer expresses frustration with pressure, but the transcript shows no confusion, bereavement, illness or money worries, so the item does not apply.",
+      "citation": "",
       "confidence": 80,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "general_advice_warning",
@@ -75,8 +89,10 @@
       "evidence": "",
       "timestamp": "",
       "reason": "Doesn't apply in the CA market.",
+      "citation": "",
       "confidence": null,
-      "evidence_verified": null
+      "evidence_verified": null,
+      "citation_verified": null
     }
   ]
 }

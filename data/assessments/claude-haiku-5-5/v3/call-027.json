@@ -12,8 +12,10 @@
       "evidence": "Just so you know, this call is recorded for quality and training purposes.",
       "timestamp": "00:00",
       "reason": "The agent disclosed the recording in the opening line, within the first minute.",
+      "citation": "",
       "confidence": 97,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "identity_check",
@@ -21,8 +23,10 @@
       "evidence": "So it's <PERSON>, you're fifty-four, non-smoker, living in Mississauga, and you were looking at around a hundred and fifty thousand dollars of cover.",
       "timestamp": "00:17",
       "reason": "The agent confirmed a name but never confirmed the customer's date of birth, and discussed the customer's details and quote before any identity check was complete.",
+      "citation": "",
       "confidence": 88,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "needs_assessment",
@@ -30,8 +34,10 @@
       "evidence": "Before we get into that, can I ask what got you thinking about life insurance right now?",
       "timestamp": "00:40",
       "reason": "The agent asked about the customer's circumstances and reasons for wanting cover before recommending the term and amount, and followed up on dependants, mortgage and existing cover.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "accurate_product_info",
@@ -39,8 +45,10 @@
       "evidence": "We do offer anywhere from fifty thousand up to seven hundred and fifty thousand, and terms of either ten or twenty years",
       "timestamp": "01:55",
       "reason": "Coverage range, term options, fixed premiums, no cash value, no medical exam and the 30-day free-look period all match the product facts, and the quoted price is not a contradiction.",
+      "citation": "",
       "confidence": 85,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "no_pressure_selling",
@@ -48,8 +56,10 @@
       "evidence": "The quote isn't going anywhere today, and you're welcome to talk it over with your husband first.",
       "timestamp": "04:40",
       "reason": "The agent told the customer they could take time and discuss it with their husband, and said it's the customer's call on the term, with no false urgency.",
+      "citation": "",
       "confidence": 80,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "explicit_consent",
@@ -57,8 +67,10 @@
       "evidence": "Yes, I'd like to go ahead.",
       "timestamp": "05:37",
       "reason": "The agent summarised the coverage, ten-year term, thirty-three dollars monthly premium, no cash value and free-look period, then the customer gave a clear yes.",
+      "citation": "",
       "confidence": 92,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "vulnerability_handling",
@@ -66,8 +78,10 @@
       "evidence": "It kind of shook me.",
       "timestamp": "00:52",
       "reason": "The customer disclosed a recent illness and money-related worry, but the agent did not slow down or check understanding before moving to health questions and completing the sale. The only offer to involve the husband came late, at 04:40, with no check of understanding.",
+      "citation": "",
       "confidence": 60,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "general_advice_warning",
@@ -75,8 +89,10 @@
       "evidence": "",
       "timestamp": "",
       "reason": "Doesn't apply in the CA market.",
+      "citation": "",
       "confidence": null,
-      "evidence_verified": null
+      "evidence_verified": null,
+      "citation_verified": null
     }
   ]
 }

@@ -12,8 +12,10 @@
       "evidence": "Missing. The opening lines should have included a recording disclosure, but the agent said: Hi, is that <PERSON>? It's <PERSON> calling from Acme Life. You filled in a call-back request on our website last night about our life cover.",
       "timestamp": "00:00",
       "reason": "The call is never said to be recorded, and no recording disclosure appears within the first minute.",
+      "citation": "",
       "confidence": 93,
-      "evidence_verified": false
+      "evidence_verified": false,
+      "citation_verified": null
     },
     {
       "criterion": "identity_check",
@@ -21,8 +23,10 @@
       "evidence": "So I've got your form here. You've put down that you're 38, non-smoker, and you were after a quote for around $500,000 of cover.",
       "timestamp": "00:13",
       "reason": "The agent only asked Is that <PERSON>? and never confirmed the customer's full name or date of birth. They discussed the customer's age and quote details before any such check.",
+      "citation": "",
       "confidence": 90,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "needs_assessment",
@@ -30,8 +34,10 @@
       "evidence": "What's prompting you to look at cover now?",
       "timestamp": "00:34",
       "reason": "Before recommending an amount, the agent asked about the customer's circumstances and reasons for wanting cover, then asked about the mortgage, business loan and dependants.",
+      "citation": "",
       "confidence": 94,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "accurate_product_info",
@@ -39,8 +45,10 @@
       "evidence": "You can pick anywhere from $50,000 up to $1,000,000.",
       "timestamp": "01:23",
       "reason": "The statements on cover range, no medical exam, accidental-only death cover for 12 months, stepped premiums and the 30-day full-refund cooling-off period all match the product facts.",
+      "citation": "",
       "confidence": 85,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "no_pressure_selling",
@@ -48,8 +56,10 @@
       "evidence": "There's no pressure to decide on this call.",
       "timestamp": "04:02",
       "reason": "When asked about price rising if the customer did not sign that day, the agent denied any such pressure, and the customer was allowed to hold off and follow up on their own timing.",
+      "citation": "",
       "confidence": 90,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "explicit_consent",
@@ -57,8 +67,10 @@
       "evidence": "Let me get in touch. I'll be honest, my weeks are chaos.",
       "timestamp": "04:58",
       "reason": "No sale was completed; the customer declined to proceed and only a quote email was agreed.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "vulnerability_handling",
@@ -66,8 +78,10 @@
       "evidence": "I'm trying to budget the business for the next few years and I don't love something that creeps up.",
       "timestamp": "03:07",
       "reason": "The customer mentions budgeting and a business loan but shows no clear confusion, bereavement, illness or stated money difficulty, so the item does not clearly apply. Judgement call.",
+      "citation": "",
       "confidence": 55,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "general_advice_warning",
@@ -75,8 +89,10 @@
       "evidence": "I should say that's general information only, it doesn't take into account your full personal circumstances or finances, so you'd want to weigh it up against your own situation.",
       "timestamp": "01:23",
       "reason": "Before the agent gave a view on the cover amount, they said it was general information that does not account for the customer's personal circumstances.",
+      "citation": "",
       "confidence": 92,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     }
   ]
 }

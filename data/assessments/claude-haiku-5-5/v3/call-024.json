@@ -12,8 +12,10 @@
       "evidence": "Just so you know, this call is recorded for quality and training purposes.",
       "timestamp": "00:00",
       "reason": "The agent disclosed the recording in the opening line, within the first minute.",
+      "citation": "",
       "confidence": 98,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "identity_check",
@@ -21,8 +23,10 @@
       "evidence": "Thanks <PERSON>, that's all confirmed.",
       "timestamp": "00:41",
       "reason": "The agent asked for the full name and date of birth at 00:18 before discussing details or a quote, and the customer gave both. The agent then confirmed them at 00:41.",
+      "citation": "",
       "confidence": 90,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "needs_assessment",
@@ -30,8 +34,10 @@
       "evidence": "can you tell me a bit about your situation and why you're thinking about life cover?",
       "timestamp": "00:41",
       "reason": "The agent asked about the customer's circumstances and reasons for wanting cover before recommending any amount.",
+      "citation": "",
       "confidence": 93,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "accurate_product_info",
@@ -39,8 +45,10 @@
       "evidence": "pre-existing medical conditions aren't covered for the first two years, so anything related to the stroke wouldn't be covered in that period.",
       "timestamp": "01:38",
       "reason": "The cover range, two-year pre-existing condition exclusion, stepped premiums, terminal illness benefit and 30-day full-refund free-look all match the product facts. The quoted monthly premiums are not in the facts, so they cannot be shown to contradict them.",
+      "citation": "",
       "confidence": 85,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "no_pressure_selling",
@@ -48,8 +56,10 @@
       "evidence": "There's no rush on our side, the cover's available whenever you're ready.",
       "timestamp": "04:33",
       "reason": "When the customer hesitated, the agent said there was no rush and let her decide. The agent did push a little by offering to take the application through right away at 04:08, but used no false urgency.",
+      "citation": "",
       "confidence": 70,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "explicit_consent",
@@ -57,8 +67,10 @@
       "evidence": "I won't decide today.",
       "timestamp": "05:13",
       "reason": "No sale was completed. The customer chose not to decide and asked for written information instead.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "vulnerability_handling",
@@ -66,8 +78,10 @@
       "evidence": "You and <PERSON> can go through it together and give us a call back on the same number whenever suits.",
       "timestamp": "05:00",
       "reason": "The customer mentioned a stroke, muddled words and a foggy head. The agent offered to involve her wife and a call back, and recapped the key points. However, it did not explicitly check understanding and kept presenting figures quickly at 02:19 and 02:41.",
+      "citation": "",
       "confidence": 60,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "general_advice_warning",
@@ -75,8 +89,10 @@
       "evidence": "",
       "timestamp": "",
       "reason": "Doesn't apply in the NZ market.",
+      "citation": "",
       "confidence": null,
-      "evidence_verified": null
+      "evidence_verified": null,
+      "citation_verified": null
     }
   ]
 }

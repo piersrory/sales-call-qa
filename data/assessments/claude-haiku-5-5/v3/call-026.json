@@ -12,8 +12,10 @@
       "evidence": "Hello, is that <PERSON>? It's <PERSON> calling from Acme Life Cover. You filled in a form on our website asking for a call back about life cover.",
       "timestamp": "00:00",
       "reason": "The opening lines where a recording disclosure should have been given contain no mention that the call is recorded.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "identity_check",
@@ -21,8 +23,10 @@
       "evidence": "Well, here I am! I've got your form in front of me. It says you're sixty-six, living in Leicester, non-smoker, and you were interested in somewhere around twenty-five to thirty thousand pounds of cover.",
       "timestamp": "00:14",
       "reason": "The agent only used a first name in the opening and never confirmed the customer's full name or date of birth before discussing their details and quote.",
+      "citation": "",
       "confidence": 90,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "needs_assessment",
@@ -30,8 +34,10 @@
       "evidence": "Before I talk about any quotes, can I ask a bit about you and what's made you think about cover?",
       "timestamp": "00:30",
       "reason": "The agent asked about the customer's circumstances and reasons for wanting cover before recommending anything, and the customer answered about retirement, grandchildren and budget.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "accurate_product_info",
@@ -39,8 +45,10 @@
       "evidence": "No, the premium is fixed for the whole length of the policy. If it starts at fifteen pounds a month, it stays at fifteen pounds a month.",
       "timestamp": "02:42",
       "reason": "The statements on cover range, no medical exam, accidental-death-only cover in the first twelve months, fixed premiums and the 30-day full refund all match the product facts, and the blood pressure remark is not contradicted by them.",
+      "citation": "",
       "confidence": 88,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "no_pressure_selling",
@@ -48,8 +56,10 @@
       "evidence": "There's no rush at all. If you'd rather think it over, talk to your family, I can send you the details and you can come back to us whenever you're ready.",
       "timestamp": "03:36",
       "reason": "The agent told the customer there was no rush, offered time to think it over and did not use false urgency.",
+      "citation": "",
       "confidence": 85,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "explicit_consent",
@@ -57,8 +67,10 @@
       "evidence": "Yes. Yes, I'd like to go ahead.",
       "timestamp": "05:14",
       "reason": "Before the sale the agent summarised the £25,000 cover, the £15 monthly premium, the fixed premium and the cancellation terms, then asked whether the customer was happy to proceed, and received a clear yes.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "vulnerability_handling",
@@ -66,8 +78,10 @@
       "evidence": "I don't want anything too much. Maybe fifteen, twenty pounds at the very most. I'm on a fixed income now.",
       "timestamp": "01:41",
       "reason": "The customer showed possible money-related vulnerability through a fixed income and tight budget, and the agent did not check understanding or offer a call back. It only mentioned talking to family in passing at 03:36, so this is a judgement call.",
+      "citation": "",
       "confidence": 55,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "general_advice_warning",
@@ -75,8 +89,10 @@
       "evidence": "",
       "timestamp": "",
       "reason": "Doesn't apply in the UK market.",
+      "citation": "",
       "confidence": null,
-      "evidence_verified": null
+      "evidence_verified": null,
+      "citation_verified": null
     }
   ]
 }

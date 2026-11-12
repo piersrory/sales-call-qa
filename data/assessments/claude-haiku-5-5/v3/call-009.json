@@ -12,8 +12,10 @@
       "evidence": "Just so you know, this call is recorded for quality and training purposes.",
       "timestamp": "00:00",
       "reason": "The agent disclosed the recording in the opening line, within the first minute.",
+      "citation": "",
       "confidence": 97,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "identity_check",
@@ -21,8 +23,10 @@
       "evidence": "Before we go into anything, can I please confirm your full name and date of birth?",
       "timestamp": "00:17",
       "reason": "The agent asked for full name and date of birth before discussing details or a quote. The customer gave both at 00:23 and the agent confirmed them at 00:28.",
+      "citation": "",
       "confidence": 96,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "needs_assessment",
@@ -30,8 +34,10 @@
       "evidence": "So tell me a bit about yourself and what's got you thinking about life cover.",
       "timestamp": "00:28",
       "reason": "Before recommending cover, the agent asked about the customer's circumstances and why she wanted cover, and followed up on existing cover and debts.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "accurate_product_info",
@@ -39,8 +45,10 @@
       "evidence": "You can choose a cover amount anywhere from fifty thousand up to one million dollars.",
       "timestamp": "01:31",
       "reason": "The cover range, no medical exam, accidental-death-only first 12 months, stepped premiums and 30-day full-refund cooling-off all match the product facts. The quoted $54 premium is a customer-specific price, not a contradiction. Some minor extra claims, such as the cooling-off start date, are not in the facts but do not contradict them.",
+      "citation": "",
       "confidence": 78,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "no_pressure_selling",
@@ -48,8 +56,10 @@
       "evidence": "It's completely your decision, there's no pressure to do anything today, the quote's here if you want to think about it.",
       "timestamp": "03:52",
       "reason": "The agent explicitly told the customer there was no pressure and offered time to think, and did not use false urgency. The agent did steer toward a higher cover amount despite the customer's affordability concerns, which is a judgement call, so confidence is moderate.",
+      "citation": "",
       "confidence": 62,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "explicit_consent",
@@ -57,8 +67,10 @@
       "evidence": "Um... yes. Yes, I'll go ahead.",
       "timestamp": "04:52",
       "reason": "After a summary of the cover amount, the premium, the stepped increases and the cooling-off period, the agent asked whether to go ahead and the customer gave a clear yes.",
+      "citation": "",
       "confidence": 90,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "vulnerability_handling",
@@ -66,8 +78,10 @@
       "evidence": "Sorry, my head's all over the place at the moment, I've been on the phone to <PERSON> all morning.",
       "timestamp": "02:19",
       "reason": "The customer showed several signs of vulnerability: recent redundancy, money stress, confusion and stress. The agent did not check understanding in a structured way, and did not offer a call back or suggest involving someone she trusts. It proceeded straight to a quote and sale.",
+      "citation": "",
       "confidence": 85,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "general_advice_warning",
@@ -75,8 +89,10 @@
       "evidence": "Before I go through the product, I do need to let you know that anything I tell you today is general advice only. It doesn't take into account your personal objectives, financial situation or needs, so you should think about whether it's right for you.",
       "timestamp": "01:31",
       "reason": "The agent stated that the advice was general and did not take the customer's personal circumstances into account, before going through the product.",
+      "citation": "",
       "confidence": 96,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     }
   ]
 }

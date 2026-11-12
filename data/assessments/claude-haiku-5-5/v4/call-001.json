@@ -1,0 +1,98 @@
+{
+  "call_id": "call-001",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v4",
+  "input_tokens": 5362,
+  "output_tokens": 2420,
+  "seconds": 13.4,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Good afternoon, thanks for calling Acme Life, you're speaking with <PERSON>. Before we go any further, just letting you know this call is recorded for quality and training purposes. Who have I got on the line today?",
+      "timestamp": "00:00",
+      "reason": "The agent tells the customer in the opening turn that the call is recorded, within the first minute.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Before I look at anything specific for you, can I just confirm your full name and date of birth?",
+      "timestamp": "00:24",
+      "reason": "The agent asks for full name and date of birth before discussing any details or quote, and the customer provides them at 00:35.",
+      "citation": "",
+      "confidence": 96,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "Before we get into numbers, can I ask a bit about your situation and what's got you thinking about life cover?",
+      "timestamp": "00:42",
+      "reason": "The agent asks about the customer's circumstances and reason for wanting cover before recommending an amount.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "fail",
+      "evidence": "No, that's the price. Fifty-five a month, locked in, it won't move on you. So you know exactly what's coming out each month.",
+      "timestamp": "04:12",
+      "reason": "Clause 4 says premiums are stepped and rise each policy anniversary as the customer ages, so telling the customer the $55 premium is locked in and won't move contradicts the wording. The waiting period, cover range and cooling-off statements match clauses 3, 5 and 6.",
+      "citation": "AU-v1-4",
+      "confidence": 90,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "Ha, no. There's no rush from my end. If you want to talk it over with your partner or check your super first, I'm happy to email the quote and the PDS and you can ring back whenever suits.",
+      "timestamp": "04:42",
+      "reason": "When the customer asks whether there is a deadline, the agent says there is no rush and offers time to consider, with no false urgency.",
+      "citation": "",
+      "confidence": 90,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "pass",
+      "evidence": "Yep. Yes, go ahead.",
+      "timestamp": "05:30",
+      "reason": "Before setting up the policy the agent summarises the cover, the $500,000 lump sum, the waiting period and the $55 monthly premium, then asks if the customer is happy to proceed, and the customer gives a clear yes.",
+      "citation": "",
+      "confidence": 93,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "I'm a sparky, self-employed, so if I'm not working, nothing's coming in. Got a partner, two kids, six and three, and a mortgage in Ipswich.",
+      "timestamp": "00:55",
+      "reason": "The customer describes financial circumstances and a friend's bereavement but does not show confusion, illness or distress of their own that would call for slowing down or offering a call back, so the item does not clearly apply.",
+      "citation": "",
+      "confidence": 65,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "pass",
+      "evidence": "Before I go any further, I should say that anything I tell you today is general advice only. It doesn't take into account your personal objectives, financial situation or needs, so you'll want to think about whether it suits you, and have a read of the Product Disclosure Statement.",
+      "timestamp": "01:53",
+      "reason": "The agent states that the advice is general and does not take the customer's personal objectives, financial situation or needs into account.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": null
+    }
+  ]
+}

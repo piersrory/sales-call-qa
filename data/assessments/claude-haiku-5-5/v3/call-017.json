@@ -12,8 +12,10 @@
       "evidence": "Just so you know, this call is recorded for quality and training purposes.",
       "timestamp": "00:00",
       "reason": "The agent discloses the recording in the opening line, within the first minute.",
+      "citation": "",
       "confidence": 98,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "identity_check",
@@ -21,8 +23,10 @@
       "evidence": "Before we get into your details or any quotes, could I please confirm your full name and date of birth?",
       "timestamp": "00:19",
       "reason": "The agent asks for full name and date of birth before discussing details or the quote, and the customer provides them.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "needs_assessment",
@@ -30,8 +34,10 @@
       "evidence": "do you mind if I ask a little about your situation and what's got you thinking about life insurance?",
       "timestamp": "00:33",
       "reason": "The agent asks about the customer's circumstances and reasons for wanting cover before recommending any cover.",
+      "citation": "",
       "confidence": 92,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "accurate_product_info",
@@ -39,8 +45,10 @@
       "evidence": "Our cover goes from fifty thousand up to a million dollars",
       "timestamp": "01:33",
       "reason": "The cover range, no medical exam, accidental-death-only first 12 months, stepped premiums and 30-day full refund cooling-off all match the product facts. The $74 premium is a quote for this customer, and the renewal-notice and blood pressure remarks are not contradicted by the facts.",
+      "citation": "",
       "confidence": 85,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "no_pressure_selling",
@@ -48,8 +56,10 @@
       "evidence": "Uh... I guess so.",
       "timestamp": "04:37",
       "reason": "After the customer said they wanted to talk to their wife, who handles the budget, the agent immediately asked whether to set up the policy now and proceeded to payment and activation without checking that she was involved. The earlier 'no rush' remarks are undermined by this push to complete the sale on the same call.",
+      "citation": "",
       "confidence": 60,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "explicit_consent",
@@ -57,8 +67,10 @@
       "evidence": "Uh... I guess so.",
       "timestamp": "04:37",
       "reason": "Before completing the sale, the agent did not summarise the cover and monthly premium together. The customer's hesitant reply is not a clear yes.",
+      "citation": "",
       "confidence": 80,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "vulnerability_handling",
@@ -66,8 +78,10 @@
       "evidence": "The house is paid off, the wife and I are comfortable enough",
       "timestamp": "00:43",
       "reason": "The customer shows no clear signs of vulnerability such as confusion, bereavement, illness or money worries. Retirement and deferring to a spouse on the budget do not by themselves trigger this item.",
+      "citation": "",
       "confidence": 70,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "general_advice_warning",
@@ -75,8 +89,10 @@
       "evidence": "anything I tell you today is general advice only, and it doesn't take into account your personal objectives, financial situation or needs",
       "timestamp": "01:33",
       "reason": "The agent states that the advice is general and does not take the customer's personal circumstances into account.",
+      "citation": "",
       "confidence": 97,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     }
   ]
 }

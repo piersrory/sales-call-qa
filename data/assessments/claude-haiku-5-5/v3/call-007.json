@@ -12,8 +12,10 @@
       "evidence": "Hi, this is <PERSON> calling from Acme Life. I'm returning a call-back request about our term life coverage. Am I speaking with <PERSON>?",
       "timestamp": "00:00",
       "reason": "The opening lines contain no statement that the call is recorded. The agent should have disclosed this in the first minute, but it is missing.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "identity_check",
@@ -21,8 +23,10 @@
       "evidence": "Before we get into any details, could you confirm your full name and date of birth for me?",
       "timestamp": "00:16",
       "reason": "The agent asked for the customer's full name and date of birth before discussing details or a quote, and the customer provided them at 00:22.",
+      "citation": "",
       "confidence": 96,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "needs_assessment",
@@ -30,8 +34,10 @@
       "evidence": "Before I suggest anything, can I ask what got you thinking about coverage?",
       "timestamp": "00:28",
       "reason": "The agent asked about the customer's circumstances and reasons for wanting cover before recommending a amount or term, and followed up on the debt and dependant needs.",
+      "citation": "",
       "confidence": 94,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "accurate_product_info",
@@ -39,8 +45,10 @@
       "evidence": "We offer coverage anywhere from fifty thousand up to seven hundred and fifty thousand dollars, on either a ten- or twenty-year term.",
       "timestamp": "01:39",
       "reason": "The coverage range, term options, no medical exam, fixed premium, no cash value and 30-day full refund all match the product facts. Other statements such as the tax-free payout are not in the facts but do not contradict them.",
+      "citation": "",
       "confidence": 85,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "no_pressure_selling",
@@ -48,8 +56,10 @@
       "evidence": "Before I finalize anything, let me summarize so we're on the same page.",
       "timestamp": "04:25",
       "reason": "The agent offered a call back and a quote to share with the accountant, did not invent a deadline, and asked for the decision without pressure. The customer chose to proceed on her own terms.",
+      "citation": "",
       "confidence": 85,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "explicit_consent",
@@ -57,8 +67,10 @@
       "evidence": "Yes, I want to go ahead.",
       "timestamp": "04:47",
       "reason": "Before the sale the agent summarised the 250,000 dollar cover, the 20-year term, the 22 dollar monthly premium, fixed rate, no cash value and the 30-day cancellation, then asked whether to proceed. The customer gave a clear yes.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "vulnerability_handling",
@@ -66,8 +78,10 @@
       "evidence": "I've got maybe ten minutes before I need to get back to the shop, so if we can keep it quick, that'd be great.",
       "timestamp": "00:07",
       "reason": "The customer is busy and has business debt, but shows no confusion, bereavement, illness or distress. The customer engages clearly, so the vulnerability criterion does not apply.",
+      "citation": "",
       "confidence": 70,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "general_advice_warning",
@@ -75,8 +89,10 @@
       "evidence": "",
       "timestamp": "",
       "reason": "Doesn't apply in the CA market.",
+      "citation": "",
       "confidence": null,
-      "evidence_verified": null
+      "evidence_verified": null,
+      "citation_verified": null
     }
   ]
 }

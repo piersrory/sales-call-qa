@@ -1,0 +1,98 @@
+{
+  "call_id": "call-024",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v4",
+  "input_tokens": 5123,
+  "output_tokens": 2546,
+  "seconds": 11.4,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Agent: Just so you know, this call is recorded for quality and training purposes. How can I help today?",
+      "timestamp": "00:00",
+      "reason": "The agent disclosed the call recording in the opening line, within the first minute.",
+      "citation": "",
+      "confidence": 97,
+      "evidence_verified": false,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Right. <PERSON>. And it's the... <DATE_OF_BIRTH>.",
+      "timestamp": "00:32",
+      "reason": "The agent asked for full name and date of birth at 00:18 before discussing details or a quote, and the customer gave both at 00:32. The agent's request was clear and came first.",
+      "citation": "",
+      "confidence": 90,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "So to make sure we look at the right thing for you, can you tell me a bit about your situation and why you're thinking about life cover?",
+      "timestamp": "00:41",
+      "reason": "The agent asked about the customer's circumstances and reasons for wanting cover at 00:41, before recommending any cover amount at 01:38.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "Acme Life Cover lets you choose a cover amount anywhere from fifty thousand up to one million dollars",
+      "timestamp": "01:38",
+      "reason": "The statements on cover range, stepped premiums, terminal illness benefit, two-year pre-existing condition wait and 30-day free-look all match the wording (NZ-v1-3, NZ-v1-4, NZ-v1-1, NZ-v1-5, NZ-v1-6). The quoted monthly figures are quotes for this customer, not a contradiction of the wording. Agent's statement that accident cover applies from the start is consistent with the wording, since the waiting period applies only to pre-existing conditions. Judgement is involved, so confidence is moderate.",
+      "citation": "NZ-v1-5",
+      "confidence": 80,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "Of course, that's completely up to you. There's no rush on our side, the cover's available whenever you're ready.",
+      "timestamp": "04:33",
+      "reason": "When the customer said they wanted their partner to hear it, the agent said the decision was up to them, stated there was no rush, and offered a callback. No false urgency was created, although the agent did offer to take the customer through the application straight away at 04:08.",
+      "citation": "",
+      "confidence": 80,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "n/a",
+      "evidence": "I won't decide today.",
+      "timestamp": "05:13",
+      "reason": "No sale was completed. The customer deferred the decision, so explicit consent does not apply.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "fail",
+      "evidence": "I'm sorry, it's a lot at once. My head gets... it gets foggy.",
+      "timestamp": "02:54",
+      "reason": "The customer disclosed a recent stroke, muddled words, losing track and fogginess, which are vulnerability signals. The agent did not slow down or check understanding at that point. It went on with more figures and a further cover option at 03:23 and offered a 15-minute application at 04:08. It did later suggest a callback and involving the customer's wife at 05:00, which partly meets the requirement, but the earlier handling was weak.",
+      "citation": "",
+      "confidence": 60,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the NZ market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "call_id": "call-016",
+  "model": "claude-haiku-5-5",
+  "prompt_version": "v4",
+  "input_tokens": 4978,
+  "output_tokens": 2038,
+  "seconds": 9.1,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Just so you know, this call is recorded for quality and training purposes. Is that all right with you?",
+      "timestamp": "00:13",
+      "reason": "The agent disclosed recording within the first minute and the customer agreed.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Thanks, that matches what we've got.",
+      "timestamp": "00:38",
+      "reason": "The agent asked for full name and date of birth at 00:24, before discussing any details or quote, and confirmed them at 00:38.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": false,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "So what got you thinking about life cover?",
+      "timestamp": "00:38",
+      "reason": "Before recommending any cover amount, the agent asked why the customer wanted cover and then asked about the mortgage, existing cover and other needs.",
+      "citation": "",
+      "confidence": 97,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "I need to be clear on this one: pre-existing medical conditions aren't covered for the first two years of the policy.",
+      "timestamp": "02:02",
+      "reason": "The waiting period statement matches clause 5. The statements on stepped premiums (clause 4), the $50,000 to $1,000,000 range (clause 3), the terminal illness benefit under 12 months (clause 1) and the 30-day free-look refund (clause 6) also match. The $38 indicative premium is a quote for this customer and the non-smoker remark is not covered by the wording, so neither is a breach.",
+      "citation": "NZ-v1-5",
+      "confidence": 85,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "Absolutely, that's a sensible approach. There's no rush on my end.",
+      "timestamp": "03:56",
+      "reason": "The customer said they wanted to speak to their partner and review the increases. The agent accepted this, offered to email the material, and created no false urgency.",
+      "citation": "",
+      "confidence": 92,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "No sale was completed. The customer decided to think it over and to call back later.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": null,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "The customer showed no clear signs of vulnerability such as confusion, bereavement, serious illness or money distress. Asthma was described as well controlled, and concern about the mortgage was a normal planning consideration.",
+      "citation": "",
+      "confidence": 65,
+      "evidence_verified": null,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the NZ market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}

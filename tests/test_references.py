@@ -63,3 +63,21 @@ def test_a_citation_to_a_clause_it_wasnt_shown_is_flagged():
     checked = verify_evidence(Assessment(verdicts=[verdict("AU-v1-5"), verdict("AU-v2-5"), verdict("")]),
                               call.turns, sections)
     assert [v.citation_verified for v in checked] == [True, False, None]  # v2 wasn't in force
+
+
+def test_a_list_of_citations_passes_only_if_every_one_was_shown():
+    from sales_call_qa.toolkit.assess import citation_shown
+    shown = {"AU-v1-3", "AU-v1-5", "AU-v1-6"}
+    assert citation_shown("AU-v1-3, AU-v1-5, AU-v1-6", shown) is True  # a pass that checked several
+    assert citation_shown("AU-v1-5; AU-v2-5", shown) is False  # one clause not in force fails it
+    assert citation_shown("  ", shown) is None
+
+
+def test_an_na_verdict_with_nothing_to_quote_is_not_a_missing_quote():
+    from sales_call_qa.toolkit.assess import evidence_found
+    def verdict(v, evidence):
+        return ItemVerdict(criterion="explicit_consent", verdict=v, evidence=evidence,
+                           timestamp="", reason="...", citation="", confidence=90)
+    assert evidence_found(verdict(Verdict.NOT_APPLICABLE, ""), "Agent: hello") is None
+    assert evidence_found(verdict(Verdict.FAIL, ""), "Agent: hello") is False  # a fail must quote
+    assert evidence_found(verdict(Verdict.NOT_APPLICABLE, "Mark said hello"), "Agent: <PERSON> said hello") is False

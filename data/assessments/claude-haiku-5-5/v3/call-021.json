@@ -12,8 +12,10 @@
       "evidence": "Just so you know, this call is recorded for quality and training purposes.",
       "timestamp": "00:00",
       "reason": "The agent disclosed in the opening lines, within the first minute, that the call is recorded.",
+      "citation": "",
       "confidence": 98,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "identity_check",
@@ -21,8 +23,10 @@
       "evidence": "Thanks, Margaret, that all matches up.",
       "timestamp": "00:38",
       "reason": "The agent asked for full name and date of birth at 00:19, before discussing details or the quote, and confirmed the match at 00:38.",
+      "citation": "",
       "confidence": 94,
-      "evidence_verified": false
+      "evidence_verified": false,
+      "citation_verified": null
     },
     {
       "criterion": "needs_assessment",
@@ -30,8 +34,10 @@
       "evidence": "Before I talk you through anything, can I ask a bit about your situation and what made you look into life cover?",
       "timestamp": "00:38",
       "reason": "The agent asked about the customer's circumstances and reasons for wanting cover before recommending anything, and followed up on dependants, existing cover and debts.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "accurate_product_info",
@@ -39,8 +45,10 @@
       "evidence": "In the first twelve months only accidental death is covered, so if you passed away from an illness in that first year, it wouldn't pay out.",
       "timestamp": "01:41",
       "reason": "Cover range, no medical exam, the 12-month accidental-only restriction, stepped premiums and the 30-day cooling-off period all match the product facts. The quoted premiums are customer-specific and not a breach.",
+      "citation": "",
       "confidence": 86,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "no_pressure_selling",
@@ -48,8 +56,10 @@
       "evidence": "That's completely fine, there's no rush at all. You can take your time and decide whenever you're ready, or not at all.",
       "timestamp": "04:57",
       "reason": "When the customer hesitated, the agent explicitly removed any time pressure and offered documents instead of a sale. Continuing to offer the health questions after she was overwhelmed is a minor concern but not false urgency.",
+      "citation": "",
       "confidence": 78,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "explicit_consent",
@@ -57,8 +67,10 @@
       "evidence": "I don't want to decide anything today.",
       "timestamp": "05:52",
       "reason": "No sale was completed, so explicit consent to a summary and premium does not apply.",
+      "citation": "",
       "confidence": 95,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "vulnerability_handling",
@@ -66,8 +78,10 @@
       "evidence": "Would you like me to run through the health questions now, so we can see if you'd be accepted?",
       "timestamp": "03:54",
       "reason": "The customer showed clear signs of vulnerability (recent bereavement, memory lapses, being 'a bit lost', money worries). After she said she was lost, the agent gave more information without checking understanding, then pressed on with health questions. It did not offer a call back or suggest involving a trusted person until the end, and only loosely referred to the daughter.",
+      "citation": "",
       "confidence": 70,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "general_advice_warning",
@@ -75,8 +89,10 @@
       "evidence": "Just so you're aware, anything I tell you today is general advice only. It doesn't take into account your personal objectives, financial situation or needs",
       "timestamp": "01:41",
       "reason": "The agent stated that the information is general advice and does not account for the customer's personal circumstances.",
+      "citation": "",
       "confidence": 96,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     }
   ]
 }

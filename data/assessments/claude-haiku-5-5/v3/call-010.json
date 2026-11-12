@@ -12,8 +12,10 @@
       "evidence": "Before we go any further, I should let you know this call is recorded for training and quality purposes.",
       "timestamp": "00:00",
       "reason": "The agent discloses the call recording in the opening line, within the first minute.",
+      "citation": "",
       "confidence": 98,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "identity_check",
@@ -21,8 +23,10 @@
       "evidence": "Before I look at anything personal or a quote, can I take your full name and date of birth, please?",
       "timestamp": "00:22",
       "reason": "The agent asks for full name and date of birth before discussing personal details or a quote, and the customer provides both at 00:31.",
+      "citation": "",
       "confidence": 93,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "needs_assessment",
@@ -30,8 +34,10 @@
       "evidence": "So, tell me a bit about your situation. You mentioned the mortgage. What's prompting you to look at cover now?",
       "timestamp": "00:38",
       "reason": "The agent asks about the customer's circumstances and reason for wanting cover before recommending a cover amount at 01:30.",
+      "citation": "",
       "confidence": 94,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "accurate_product_info",
@@ -39,8 +45,10 @@
       "evidence": "In the first 12 months, only accidental death is covered. So if you passed away from an illness in that first year, it wouldn't pay out.",
       "timestamp": "03:08",
       "reason": "The cover range, no medical exam, first-year accidental-death-only cover, fixed premium and 30-day full refund cooling-off all match the product facts. The £39 monthly premium is a quote for this customer, not a contradiction of the facts.",
+      "citation": "",
       "confidence": 88,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "no_pressure_selling",
@@ -48,8 +56,10 @@
       "evidence": "If you'd like to think it over, or talk it through with her, that's absolutely fine. The quote's there whenever you're ready.",
       "timestamp": "03:27",
       "reason": "The agent explicitly lets the customer take their time, offers to let them talk it over with their partner, and uses no false urgency.",
+      "citation": "",
       "confidence": 87,
-      "evidence_verified": false
+      "evidence_verified": false,
+      "citation_verified": null
     },
     {
       "criterion": "explicit_consent",
@@ -57,8 +67,10 @@
       "evidence": "Yes, I'm happy to go ahead.",
       "timestamp": "04:28",
       "reason": "The agent summarises the cover amount, term, £39 monthly premium, fixed premium, health-question acceptance, first-year restriction and cancellation right, then asks if the customer is happy to proceed, and the customer gives a clear yes.",
+      "citation": "",
       "confidence": 92,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "vulnerability_handling",
@@ -66,8 +78,10 @@
       "evidence": "Hmm. That's a bit more than I was expecting.",
       "timestamp": "02:48",
       "reason": "The customer shows no signs of vulnerability such as confusion, bereavement, illness or money worries, so this item does not apply.",
+      "citation": "",
       "confidence": 80,
-      "evidence_verified": true
+      "evidence_verified": true,
+      "citation_verified": null
     },
     {
       "criterion": "general_advice_warning",
@@ -75,8 +89,10 @@
       "evidence": "",
       "timestamp": "",
       "reason": "Doesn't apply in the UK market.",
+      "citation": "",
       "confidence": null,
-      "evidence_verified": null
+      "evidence_verified": null,
+      "citation_verified": null
     }
   ]
 }
