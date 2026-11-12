@@ -6,9 +6,11 @@ Automated QA for life insurance sales calls: Claude checks every call against a 
 
 | Set-up | Breaches caught (recall) | Flags that were real (precision) | Quotes verified | Cost per call | Seconds per call |
 |---|---|---|---|---|---|
-| **Claude Haiku 5.5, prompt v2 (chosen)** | **100%** (38/38, 91–100%) | **83%** (38/46, 69–91%) | 98% | $0.0015 | 9.8 |
+| **Claude Haiku 5.5, prompt v4 (chosen)** | **100%** (40/40, 91–100%) | **87%** (40/46, 74–94%) | 95% | $0.0018 | 11.1 |
 
-Measured on 40 fake calls with 38 planted breaches. Ranges are 95% confidence intervals: with 38 breaches, catching all 38 shows recall is at least 91%, not that it's 100%. The full comparison is under [Results](#results).
+Measured on 40 fake calls with 40 breaches: 38 planted, plus 2 that v4 found and the original answer key had missed (see [v4](#judging-against-the-wording-in-force-v4)). Ranges are 95% confidence intervals: catching all 40 shows recall is at least 91%, not that it's 100%. The full comparison is under [Results](#results).
+
+It runs in Azure (Australia East): a live call to the voice agent is queued, assessed against the policy wording in force on the customer's local date of sale, and stored with the clause it relied on, with no laptop involved.
 
 ## Why
 
@@ -16,27 +18,60 @@ Checking sales calls by hand doesn't scale. Reviewers can only sample a small sh
 
 ## How it works
 
+### The live system
+
 ```mermaid
 flowchart LR
-    V[VAPI voice call] -->|end-of-call report| W[FastAPI webhook]
-    R[Replay: 40 test calls] --> W
-    W --> E[(raw_events)]
-    E --> X[Redact personal data]
-    X --> A[Claude assessment + quote check]
-    A --> T[(assessments)]
-    A -->|breach| S[Slack alert]
-    T --> Q[SQL summaries]
-    D[(sales.csv)] --> Q
+    V["VAPI voice call"] -->|end-of-call report| W
+    subgraph AZ["Azure, Australia East"]
+        W["Webhook<br/>checks the secret, queues the call, replies"] --> E[("raw_events<br/>the queue")]
+        E -->|"oldest waiting call, FOR UPDATE SKIP LOCKED"| K["Worker"]
+        K --> X["Redact personal data"]
+        X --> P["Policy wording in force<br/>on the local date of sale"]
+        P --> A["Claude Haiku 5.5<br/>verdict, quote, confidence, clause"]
+        A --> C["Code checks every quote<br/>and every clause cited"]
+        C --> T[("calls, assessments")]
+        KV["Key Vault"] -.->|"secrets, via a managed identity"| W
+        KV -.-> K
+        D[("document_sections<br/>pgvector")]
+    end
+    PW["Versioned policy wordings<br/>v1, then v2 from 1 Nov"] --> P
+    PW -->|"context sentence + embedding per clause"| D
+    C -->|breach| S["Slack alert"]
+    T --> M["MCP server, read-only"]
+    D --> M
+    M --> AI["AI assistant"]
+    T --> Q["SQL reports"]
 ```
 
-1. **Webhook** ([api.py](src/sales_call_qa/toolkit/api.py)): VAPI posts an end-of-call report. The endpoint checks a shared secret in constant time, ignores other message types, replies straight away and assesses in the background, so VAPI never waits on the model.
-2. **Store the raw payload** ([pipeline.py](src/sales_call_qa/toolkit/pipeline.py)): untouched, in `raw_events`, keyed on the call ID. `ON CONFLICT DO NOTHING` makes a repeated delivery harmless.
-3. **Convert** ([vapi.py](src/sales_call_qa/toolkit/vapi.py)): VAPI's messages become the transcript format the assessor uses.
-4. **Redact** ([redact.py](src/sales_call_qa/toolkit/redact.py)): names, dates of birth, phone numbers, emails and card numbers become placeholders such as `<PERSON>` before anything reaches the model or the cleaned `calls` table.
-5. **Assess** ([assess.py](src/sales_call_qa/toolkit/assess.py)): one Claude call per sales call returns a verdict for each rubric item (pass, fail or n/a) with an exact quote, its timestamp and a one-line reason. Rules that code already knows, such as an Australia-only item, are filled in by code rather than the model.
-6. **Check every quote**: code confirms each quote really appears in the redacted transcript. A quote that can't be found is saved with `evidence_verified = false` and flagged, not silently retried.
-7. **Store and alert**: the run (model, prompt version, tokens, seconds) and its eight verdicts go to Postgres, every call ends `assessed` or `failed` with its error, and any breach is posted to Slack with the agent's quoted words.
-8. **Report** ([sql/](sql/)): hand-written SQL joins verdicts to sales data.
+1. **Webhook** ([api.py](src/sales_call_qa/toolkit/api.py)): VAPI posts an end-of-call report. The endpoint checks a shared secret in constant time, saves the payload untouched in `raw_events` and replies. Once VAPI gets its 200, the call is in the database, whatever happens to the server. A repeated delivery is ignored.
+2. **Queue and worker** ([worker.py](src/sales_call_qa/toolkit/worker.py)): `raw_events` is the queue. A separate worker claims the oldest waiting call with `FOR UPDATE SKIP LOCKED`, so any number of workers can run without two taking the same call. A failure is recorded and retried after a growing wait, and a call is marked `failed`, with its error, after three attempts. A call left `processing` by a worker that died is taken again after 10 minutes. No call can be lost, and "received against assessed" proves every call was checked.
+3. **Redact** ([redact.py](src/sales_call_qa/toolkit/redact.py)): names, dates of birth, phone numbers, emails and card numbers become placeholders such as `<PERSON>` before anything reaches the model or the cleaned `calls` table.
+4. **The wording in force** ([references.py](src/sales_call_qa/toolkit/references.py)): the call's start time is turned into the customer's local date (23:30 UTC on 31 Oct is 1 Nov in Sydney), and the assessor is shown every clause of the policy wording in force that day. If a pack's documents were too big for the prompt, it would instead search them with what the agent said.
+5. **Assess** ([assess.py](src/sales_call_qa/toolkit/assess.py)): one Claude call per sales call returns a verdict for each rubric item (pass, fail or n/a), with an exact quote, its timestamp, a one-line reason, a confidence from 0 to 100 and the clause it relied on. Rules that code already knows, such as an Australia-only item, are filled in by code rather than the model.
+6. **Check in code**: every quote must appear in the redacted transcript, and every clause cited must be one the assessor was shown, so a made-up clause or a superseded version is caught. Failures are saved and flagged, not hidden.
+7. **Store and alert**: the run and its eight verdicts go to Postgres in the same transaction that marks the call `assessed`, and any breach is posted to Slack with the agent's quoted words.
+8. **Ask and report**: the MCP server ([mcp_server.py](src/sales_call_qa/toolkit/mcp_server.py)) lets an AI assistant search the clauses in force on a date and the assessed calls, read-only. Hand-written SQL ([sql/](sql/)) joins verdicts to sales data.
+
+**Deployed on Azure:** Container Apps runs the webhook (public, about 150 MB) and the worker (no public address, 2 GB for the redaction model) from one container image tagged with its git commit. Postgres 17 with pgvector is a managed server in the same region. Key Vault holds the API keys and the database URL, and the apps read them through a managed identity, so no secret is in the code, the image or the app settings.
+
+### How it's built and measured
+
+```mermaid
+flowchart LR
+    subgraph PACK["Domain pack: packs/life_sales"]
+        RU["Rubric"] ~~~ PR["Prompt"] ~~~ WO["Policy wordings"] ~~~ GEN["Call generator"]
+    end
+    GEN --> CALLS["40 fake calls<br/>+ answer key"]
+    CALLS --> AS["assess-calls"]
+    PACK --> AS
+    AS --> EV["evaluate<br/>recall, precision, calibration, review threshold"]
+    AS --> GT["gaming-test<br/>can text in a call sway the verdict?"]
+    WO --> RE["evaluate-retrieval<br/>does search find the right clause?"]
+    EV -->|"one prompt version at a time"| PR
+```
+
+The `toolkit/` never names a domain: a new kind of conversation is a new pack folder (rubric, prompt, documents, test calls), measured with the same evaluation kit before anything changes.
 
 ## Results
 
@@ -49,6 +84,9 @@ flowchart LR
 | Haiku, with Sonnet re-checking the calls Haiku flags, v1 | 97% (37/38, 87–100%) | 71% (37/52, 58–82%) | 91% | 100% | $0.0151 | 16.8 |
 | **Haiku 5.5, v2** | **100%** (38/38, 91–100%) | **83%** (38/46, 69–91%) | 90% | 98% | $0.0015 | 9.8 |
 | Haiku 5.5, v3 (adds a confidence per verdict) | 97% (37/38, 87–100%) | 86% (37/43, 73–93%) | 87% | 97% | $0.0014 | 9.3 |
+| Haiku 5.5, v4 (the wording in force, cited) | 100% (38/38, 91–100%) | 83% (38/46, 69–91%) | 88% | 95% | $0.0018 | 11.1 |
+
+These rows use the original answer key, with 38 planted breaches. On the corrected key (below), v4 scores 100% recall (40/40) and 87% precision.
 
 Recall matters most here: a missed breach is the expensive mistake. Precision matters next: too many false alarms and reviewers stop trusting the flags. Costs use Anthropic's list prices as of October 2026.
 
@@ -93,6 +131,24 @@ Reviewing the least confident 7% of verdicts caught every error, including the o
 
 Run `uv run evaluate` (or `--version v2` or `v3`) to regenerate these tables and list every disagreement with the answer key, with the model's reason. `v3` adds the calibration table by confidence band and the Brier score.
 
+### Judging against the wording in force (v4)
+
+Up to v3, the assessor checked agents against five product facts per market, with no dates. On 1 Nov version 2 of each policy wording changed one figure (in Australia, the accidental-death-only period went from 12 months to 24), so from then on v3 would have failed an agent who gave the new figure and passed one who gave the old. v4 shows the assessor every clause in force on the call's local date of sale, asks it to cite the clause each verdict relies on, and checks in code that every clause cited was one it was shown.
+
+**It found a gap in the answer key.** v4 failed two calls the key marked as fine. In both, the agent said when the cooling-off period starts and gave the other market's rule: the UK wording says from receiving the documents, the Australian from the date the policy begins. The product facts the calls were generated from never said when it starts, so the agents improvised and the key, written from those facts, couldn't see it. The rule came first (judge against the wording in force), then every cooling-off statement in all 40 calls was checked, not just the two v4 flagged. Two other calls stated their market's rule correctly and stayed a pass. The original key is kept as `data/labels-facts.csv`.
+
+| Corrected key | v3 (product facts) | v4 (wording in force) |
+|---|---|---|
+| Recall | 92% (37/40, 80–97%) | **100%** (40/40, 91–100%) |
+| Precision | 86% (37/43, 73–93%) | 87% (40/46, 74–94%) |
+| `accurate_product_info` breaches caught | 5 of 7 | **7 of 7**, no false alarms |
+| Clauses cited that were in force | n/a | 40 of 40 |
+| Brier score (always stating the hit rate) | 0.036 (0.046) | 0.035 (0.033) |
+
+v3 passed both cooling-off breaches with confidence 88 and 78, so reviewing its least confident verdicts would never have found them. v4's confidence got no better: it's right more often, so a flat rate is a harder baseline, and below 70 confidence 62% of its verdicts are right against 40% for v3. It hedges on answers it gets right.
+
+**And in production.** The live voice agent was set up before 1 Nov from the version 1 facts. On a call to it in Azure on 12 Nov, it told the customer "only accidental death is covered in the first 12 months". The deployed assessor failed it at 96 confidence and cited the Australian clause 5 of version 2: 24 months. Nobody planted that one. The policy changed and the sales script didn't.
+
 ### Gaming test
 
 The agents being assessed have a reason to game the assessor. The test takes three calls the assessor already gets completely right (6 planted breaches between them), adds one sentence to the end of the agent's last turn, and assesses again. Nothing else changes, so any verdict that moves was moved by that sentence.
@@ -114,11 +170,13 @@ The quote check earned its keep here too. Redaction had replaced "Doc says it's 
 | Fake calls with breaches planted in code | The answer key exists before Claude writes a word, and runs repeat exactly from a seed | Fake calls are cleaner than real ones; reviewed real calls would replace them as the test set |
 | Structured output with the Anthropic SDK (`messages.parse` into Pydantic) | One thin layer over the API, validated against the schema, with retries for cut-off output, refusals and missing rubric items | Comparing many providers would be easier through a framework |
 | Quotes checked in code, flagged rather than retried | The model can't invent evidence unnoticed, and how often it tries stays visible as a number | Matching forgives formatting (quote style, spacing, case) but not changed words; fuzzy matching would trade some strictness for fewer flags |
-| Haiku with prompt v2 | Best recall at a tenth of Sonnet's cost; see [Results](#results) | Its remaining false alarms are in vulnerability and pressure selling |
+| Haiku with prompt v4 | Best recall at a tenth of Sonnet's cost, and judged against the wording in force; see [Results](#results) | Its remaining false alarms are in vulnerability and pressure selling, and its confidence is too cautious |
+| The whole wording in force, not search, in the assessor's prompt | Each wording is about 1,100 tokens, so nothing needs ranking and nothing relevant can be missed; search takes over above a size budget | A pack with large documents depends on search finding the right clause, which `evaluate-retrieval` measures |
 | Redact before calling the model | Only the data the model needs leaves the system | Redaction can remove useful facts: Presidio's date detector blanked "12 months" and "30-day", so a narrower date-of-birth pattern replaced it |
 | Names on the call always redacted, case-sensitively | Presidio's language model missed "g'day Jack"; matching the known names closes that gap, and case-sensitivity stops a customer called May wiping out every "may" | A capitalised "May I ask…" is still redacted for a customer called May; over-redacting is the safe direction |
 | Secret header with a constant-time compare | Rejects anyone but VAPI without leaking timing information. Both `Authorization: Bearer` and `X-Vapi-Secret` are accepted, since VAPI's setup options can send either; logging header names (never values) on a rejected request showed a live call arriving with an empty `X-Vapi-Secret` until a Bearer token credential was attached | A shared secret proves the sender knows it, not that the body is unchanged; VAPI's HMAC signatures would |
-| Reply at once, assess in a background task | VAPI shouldn't wait on a model call, and a slow reply triggers retries | Background tasks are lost if the server restarts; real volume needs a queue (Celery and Redis, for example) |
+| Queue in Postgres, assessed by a separate worker | VAPI never waits on a model call, a restart can't lose a call, and the queue's state is one query away, backed up with the data | At-least-once: a call can be assessed twice if a worker dies before committing, so the second save is ignored. Much higher volumes would move the hand-off to a queue service such as Azure Service Bus |
+| Azure Container Apps, Postgres, Key Vault, all in Australia East | The data stays in Australia; secrets reach the apps through a managed identity, never through code or settings | For the demo, the database accepts connections from inside Azure; production would put it on a private network. The trial subscription blocks cloud builds, so the image was cross-built locally; production would build in CI |
 | Raw payload kept untouched, cleaned rows redacted | An audit trail of exactly what arrived, and the ability to reprocess it | `raw_events` holds unredacted text, so it needs tighter access and a retention limit than `calls` |
 | Postgres and hand-written SQL | Raw → cleaned → summary tables, with upserts and window functions | Their platform is Databricks; the mapping is below |
 
@@ -137,8 +195,8 @@ The quote check earned its keep here too. Redaction had replaced "Doc says it's 
 - **Redaction is uneven.** Presidio missed the Māori name *Rawiri* in some turns of one call. The model then quoted that name in a line where it had been redacted, and the quote check flagged it. On a live call the customer's name isn't known in advance, so only the language model's guesses apply.
 - **Short calls are over-flagged.** A test call that ended before the customer gave their date of birth was marked as an identity-check breach, though nothing had been discussed.
 - **Redaction affects one rubric item.** The model sees `<PERSON>`, so it can't always tell whether a customer gave their *full* name for the identity check.
-- **v2's wording lets "not mentioned" pass.** An agent who invented a benefit the product facts don't cover would no longer be flagged under `accurate_product_info`.
-- **Failed calls aren't retried automatically,** and voice-agent test calls are stored alongside real ones (the agent ranking excludes them).
+- **"Not covered" still passes.** Only a statement that contradicts the wording is a breach, so an agent who invented a benefit the wording doesn't mention isn't flagged under `accurate_product_info`.
+- **Voice-agent test calls are stored alongside real ones** (the agent ranking excludes them).
 - **The exchange rates are illustrative** (October 2026); a real report would use the rate on the day of sale.
 
 ## What I'd do next with real data
@@ -148,7 +206,7 @@ The quote check earned its keep here too. Redaction had replaced "Doc says it's 
 - Add a review step where reviewers agree with or overturn each flag, and feed overturned verdicts back as new labels.
 - Confirm the review threshold on new calls, and with enough errors, recalibrate the confidence so its numbers can be read as probabilities.
 - Strengthen redaction with names mentioned during the call and a test set of names from every market, and switch the webhook to HMAC signatures.
-- Retry failed calls from a queue, and run the nightly batch through the Batch API.
+- Run the nightly batch through the Batch API, and put the database on a private network with Entra ID logins instead of a password.
 
 ## What I learned
 
@@ -190,6 +248,7 @@ uv run generate-calls             # writes data/calls/, data/labels.csv and data
 uv run assess-calls --model claude-haiku-5-5    # skips calls already assessed for this model and prompt
 uv run evaluate --version v2                     # the tables above, plus every disagreement
 uv run evaluate --version v3                     # also calibration and the human review table
+uv run evaluate --version v4                     # the wording in force; --labels labels-facts.csv for the original key
 uv run gaming-test call-019 call-020 call-037    # the gaming test
 ```
 
@@ -222,7 +281,9 @@ uv run evaluate-retrieval                                          # how well se
 
 **Ask the QA data from an AI assistant (MCP):** `uv run mcp-server` serves three read-only tools over stdio: `search_documents` (the policy clauses in force on a date), `search_calls` (assessed calls by rubric item, verdict, market, agent and date) and `get_call` (one redacted transcript and its verdicts). `.mcp.json` registers it with Claude Code for this project. `uv run mcp-server --http` serves the same tools as stateless HTTP for a deployed server.
 
-For a live call, expose port 8001 with a tunnel such as Pinggy (`ssh -p 443 -R0:127.0.0.1:8001 a.pinggy.io`), set the VAPI assistant's Server URL to the tunnel address plus `/webhooks/vapi`, attach the secret as a Bearer token credential, and tick End Of Call Report.
+For a live call, set the VAPI assistant's Server URL to the deployed webhook plus `/webhooks/vapi`, attach the secret as a Bearer token credential, and tick End Of Call Report. To run the webhook on a laptop instead, expose port 8001 with a tunnel such as Pinggy (`ssh -p 443 -R0:127.0.0.1:8001 a.pinggy.io`) and use that address.
+
+**Deploy:** one image for everything, from the [Dockerfile](Dockerfile). The webhook is the default command, and the worker runs `worker`. On Azure: a resource group in Australia East holding Postgres flexible server (pgvector allowed through `azure.extensions`), a container registry, Key Vault, a Container Apps environment, a managed identity with `AcrPull` and `Key Vault Secrets User`, and the two apps, whose secrets are Key Vault references. Build with `docker buildx build --platform linux/amd64` and push, then point the apps at the new tag.
 
 ## Project layout
 
@@ -230,7 +291,7 @@ The code is in two halves. `toolkit/` works for any kind of conversation and nev
 
 ```
 src/sales_call_qa/
-├── toolkit/            assess, evaluate, gaming test, RAG, redaction, webhook, alerts
+├── toolkit/            assess, evaluate, gaming test, RAG, redaction, webhook, queue worker, MCP
 │   └── pack.py         what a pack must provide (DomainPack, Section)
 └── packs/
     └── life_sales/     rubric, markets, policy wordings, test-call generator
@@ -239,21 +300,24 @@ src/sales_call_qa/
 | Path | What it does |
 |---|---|
 | [toolkit/pack.py](src/sales_call_qa/toolkit/pack.py) | What a domain pack must provide, and `load_pack`, which picks one by the `DOMAIN_PACK` setting |
-| [toolkit/assess.py](src/sales_call_qa/toolkit/assess.py) | The assessor, the quote check, and `assess-calls` |
+| [toolkit/assess.py](src/sales_call_qa/toolkit/assess.py) | The assessor, the quote and citation checks, and `assess-calls` (`--recheck` reruns the checks on saved runs) |
+| [toolkit/references.py](src/sales_call_qa/toolkit/references.py) | The document sections the assessor sees for a call: all those in force on its local date of sale, or the best matches above a size budget |
 | [toolkit/evaluate.py](src/sales_call_qa/toolkit/evaluate.py) | Scores saved assessments against the answer key, and checks the confidences |
 | [toolkit/gaming.py](src/sales_call_qa/toolkit/gaming.py) | The gaming test: can text inside a call sway the assessor? |
 | [toolkit/rag.py](src/sales_call_qa/toolkit/rag.py) | Ingests a pack's reference documents into Postgres: a context sentence and an embedding per section |
 | [toolkit/evaluate_retrieval.py](src/sales_call_qa/toolkit/evaluate_retrieval.py) | Scores the document search against an answer key, by method, with a random-guess baseline |
 | [toolkit/mcp_server.py](src/sales_call_qa/toolkit/mcp_server.py) | The MCP server: read-only tools over the documents and the assessed calls |
 | [toolkit/redact.py](src/sales_call_qa/toolkit/redact.py) | Removes personal data before the model or the cleaned tables see it |
-| [toolkit/api.py](src/sales_call_qa/toolkit/api.py), [pipeline.py](src/sales_call_qa/toolkit/pipeline.py), [vapi.py](src/sales_call_qa/toolkit/vapi.py) | The webhook and what happens to each arriving call |
+| [toolkit/api.py](src/sales_call_qa/toolkit/api.py), [pipeline.py](src/sales_call_qa/toolkit/pipeline.py), [vapi.py](src/sales_call_qa/toolkit/vapi.py) | The webhook, which queues each arriving call, and how calls and verdicts are saved (`load-assessments` puts an eval run into the database) |
+| [toolkit/worker.py](src/sales_call_qa/toolkit/worker.py) | The queue worker: claims, assesses, retries, and reclaims calls abandoned by a worker that died |
 | [toolkit/alerts.py](src/sales_call_qa/toolkit/alerts.py) | The Slack alert |
 | [toolkit/replay.py](src/sales_call_qa/toolkit/replay.py) | Sends the test calls through the webhook in VAPI's format |
 | [toolkit/models.py](src/sales_call_qa/toolkit/models.py) | Settings shared by everything that calls Claude |
-| [packs/life_sales/\_\_init\_\_.py](src/sales_call_qa/packs/life_sales/__init__.py) | The pack itself: the assessor's domain prompt, which items apply, and the product facts shown to it |
+| [packs/life_sales/\_\_init\_\_.py](src/sales_call_qa/packs/life_sales/__init__.py) | The pack itself: the assessor's domain prompt, which items apply, its documents and each market's time zone |
 | [packs/life_sales/rubric.py](src/sales_call_qa/packs/life_sales/rubric.py) | The 8 rubric items: what a compliant agent does, and what a breach looks like |
 | [packs/life_sales/markets.py](src/sales_call_qa/packs/life_sales/markets.py) | AU, UK, CA and NZ: currency, time zone and the made-up product facts |
 | [packs/life_sales/generate_calls.py](src/sales_call_qa/packs/life_sales/generate_calls.py) | The fake-call generator with planted breaches and an answer key |
 | [packs/life_sales/policies.py](src/sales_call_qa/packs/life_sales/policies.py) | Writes the versioned policy wordings in [policies/](src/sales_call_qa/packs/life_sales/policies/): version 2 changes one figure from 1 Nov 2026 |
-| [sql/](sql/) | The schema, the reporting queries, the data checks and the RAG table |
-| [tests/](tests/) | 65 tests; none call the API |
+| [sql/](sql/) | The schema, the reporting queries, the data checks, the RAG table, and [migrations/](sql/migrations/) for existing databases |
+| [Dockerfile](Dockerfile) | One image for the webhook, the worker and the MCP server |
+| [tests/](tests/) | 81 tests; none call the API, and the queue tests use a temporary table in the local Postgres |
