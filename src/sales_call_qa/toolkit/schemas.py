@@ -51,6 +51,9 @@ class ItemVerdict(BaseModel):
     evidence: str  # exact words from the transcript
     timestamp: str  # mm:ss of the evidence
     reason: str  # one sentence
+    citation: str = Field(
+        description="The ref of the reference section the verdict relies on, or empty if none"
+    )
     # After the reason, so the model weighs the evidence before saying how sure it is
     confidence: int = Field(
         description="How likely the verdict is to be correct, from 0 to 100"
@@ -70,6 +73,10 @@ class CheckedVerdict(ItemVerdict):
     )  # None when there's no evidence to check (market n/a rows)
     # None for market n/a rows (code, not the model, decided those) and runs before v3
     confidence: int | None = None
+    # Empty for runs before v4, which had no documents to cite
+    citation: str = ""
+    # Whether the citation names a section the assessor was shown: None when it cites none
+    citation_verified: bool | None = None
 
 
 class AssessmentRecord(BaseModel):

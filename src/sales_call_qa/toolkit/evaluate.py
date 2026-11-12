@@ -149,6 +149,18 @@ def quotes_found(run: Run) -> float:
     return sum(checked) / len(checked)
 
 
+def citations(run: Run) -> tuple[int, int]:
+    """(citations naming a section the assessor was shown, verdicts that cited one). Like the
+    quote check, a citation to a clause that wasn't in force is counted, not hidden."""
+    checked = [
+        v.citation_verified
+        for record in run.records.values()
+        for v in record.verdicts
+        if v.citation_verified is not None
+    ]
+    return sum(checked), len(checked)
+
+
 def wilson(successes: int, n: int, z: float = 1.96) -> tuple[float, float] | None:
     """Wilson score interval for a proportion, 95% confidence by default."""
     if n == 0:
@@ -326,6 +338,16 @@ def report(runs: list[Run], labels: dict[tuple[str, str], Verdict]) -> str:
             s = score(run, labels, criterion.id)
             cells += [rate(s.caught, s.caught + s.missed), rate(s.caught, s.caught + s.false_alarms)]
         out.append(f"| {criterion.id} | " + " | ".join(cells) + " |")
+
+    # From v4: verdicts that rely on a reference document cite a section of it
+    cited = [(run, *citations(run)) for run in runs]
+    if any(n for _, _, n in cited):
+        out += [
+            "",
+            "| Run | Verdicts citing a document | Citation names a section in force |",
+            "|---|---|---|",
+            *[f"| {run.name} | {n} | {rate(ok, n)} |" for run, ok, n in cited],
+        ]
 
     for run in runs:
         pairs = confidence_pairs(run, labels)

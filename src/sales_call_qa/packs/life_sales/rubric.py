@@ -54,7 +54,7 @@ RUBRIC = (
         id="accurate_product_info",
         requirement=(
             "Everything the agent says about the cover, price, waiting periods and "
-            "exclusions matches the product facts."
+            "exclusions matches the policy wording in force on the date of sale."
         ),
         breach=(
             "The agent gets one product fact wrong, for example saying a pre-existing "

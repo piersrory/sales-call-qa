@@ -12,7 +12,8 @@ from sales_call_qa.toolkit.pack import date_of_sale, load_pack
 # hasn't moved. Run with DOMAIN_PACK=<name> to check another pack.
 PROMPT_FINGERPRINTS = {
     "life_sales/v2": "f81b83c4ff1fddafc78b465030a7476dfb6ee8550c46868d6b2ff449759f9d1c",  # kept as a record
-    "life_sales/v3": "4124e838afd798538c8a47201d4089493578b803b3e8d427dc2e05f55e5a4cbb",
+    "life_sales/v3": "4124e838afd798538c8a47201d4089493578b803b3e8d427dc2e05f55e5a4cbb",  # kept as a record
+    "life_sales/v4": "09d7a30632d7471be968dcf383a67a0672d9d5131e49f7c3b47167e5002634cf",
 }
 
 

@@ -100,3 +100,13 @@ On the customer questions, hybrid was wrong where meaning was right 8 times, and
 **Decision.** The pack declares each market's time zone (`timezones`), because which zone applies is domain knowledge. The toolkit's `date_of_sale()` converts the start time to that zone, or UTC if the pack doesn't say. The MCP server returns `date_of_sale` on every call, so the assistant searches with it instead of working it out from a UTC timestamp. The `sold_from` and `sold_before` filters use it too.
 
 **The rule is written twice.** It's in Python (`date_of_sale`) and in SQL (`AT TIME ZONE` with the pack's zones), so the date filter can run inside the query. Both use IANA zone names, so daylight saving is handled the same way. The tests pin the boundary cases: Sydney ahead of UTC, Toronto behind, and AU clause 5 switching to version 2 for a sale late on 31 Oct UTC.
+
+## 2026-11-12: Prompt v4: the assessor judges against the wording in force, and cites it
+
+**Problem.** Up to v3, `accurate_product_info` was judged against five product facts per market with no dates. They matched version 1 of each wording. From 1 Nov, version 2 changed one figure per market, so for a call made after that date v3 would fail an agent who gave the new figure and pass one who gave the old figure.
+
+**Decision.** The facts leave the prompt. The toolkit (`toolkit/references.py`) shows the assessor the sections in force on the call's local date of sale. Each verdict names the section it relied on in a new `citation` field, and code checks the citation names a section the assessor was shown (`citation_verified`), just as it checks quotes.
+
+**All of it, or search: chosen by size.** If the sections in force fit in the pack's `document_budget` (20,000 tokens by default), the assessor sees all of them. Nothing is ranked, so nothing relevant can be left out, and the block is identical for every call in a market and version, so it caches well. Above the budget (a full disclosure statement plus a code of practice), it searches with each agent statement and keeps the best matches until the budget is spent. The agent-claim queries in the retrieval eval found the right clause first every time with meaning search. Life sales is about 1,100 tokens per wording, so it takes the first path. The search path is unit-tested, but no pack runs it yet.
+
+**What to watch in the eval.** The wording has ten clauses against five facts, so claims that used to fall outside the facts can now be judged. That could catch real breaches or add false alarms, so compare precision as well as recall with v3.

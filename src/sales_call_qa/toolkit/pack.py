@@ -62,6 +62,9 @@ class DomainPack:
     # How the RAG kit searches the documents: keywords, meaning or hybrid. Choose it with
     # evaluate-retrieval on queries like the real ones, not by default
     search_method: str = "hybrid"
+    # If the sections in force on a call's date of sale fit in this many tokens, the assessor
+    # sees all of them; if not, it sees the ones that best match what the agent said
+    document_budget: int = 20_000
     # What a live call is assumed to be when its metadata doesn't say, e.g. {"market": "AU"}
     call_defaults: dict[str, str] = field(default_factory=dict)
     # Each market's time zone, e.g. {"AU": "Australia/Sydney"}, so a call's date of sale is
