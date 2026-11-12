@@ -137,3 +137,17 @@ On the customer questions, hybrid was wrong where meaning was right 8 times, and
 v3 passed both cooling-off breaches confidently (88 and 78), so reviewing its lowest-confidence verdicts would never have found them. On the old key, v4's recall gain (38/38 against 37/38) was run-to-run noise on `vulnerability_handling`, not the wording.
 
 **Calibration got no better.** v4's Brier score is about the same as v3's. But v4 is right more often (97%), so a flat 97% is a harder baseline, and v4's confidences don't beat it. Below 70 confidence, 62% of v4's verdicts are right (15/24), against 40% for v3 (8/20): v4 hedges on answers it got right. All 243 of v4's verdicts at 80 or above are right. `vulnerability_handling` is still most of the errors.
+
+## 2026-11-12: A queue in Postgres, so no call is lost
+
+**Problem.** The webhook replied to VAPI and then assessed the call in a background task in the same process. Container Apps stops and starts containers freely (scaling to zero, restarts, deploys). If that happened during an assessment, the call stayed `received` for ever, and nothing noticed.
+
+**Decision.** `raw_events` is the queue. The webhook saves the payload and replies, nothing else, so once VAPI gets its 200 the call is in the database. A separate worker (`uv run worker`):
+- claims the oldest waiting call with `FOR UPDATE SKIP LOCKED`, so any number of workers can run without two taking the same call
+- saves the verdicts and marks the call `assessed` in one transaction
+- on a failure, records the error and retries after a growing wait, then marks the call `failed` after three attempts
+- reclaims a call left `processing` for more than 10 minutes by a worker that died
+
+**At least once, made safe.** A call can be assessed twice if a worker dies after assessing it but before committing. The second save is ignored (`ON CONFLICT DO NOTHING`), so the only cost is the repeated API call.
+
+**Why Postgres, not a queue service.** It's already the system of record, so the queue is backed up with the data, and the state of every call is one query away. "Received against assessed" is the proof that every call was checked. At much higher volumes, a dedicated queue such as Azure Service Bus would take over the hand-off, with the same rules.

@@ -201,11 +201,13 @@ docker exec -i qa-postgres psql -U postgres < sql/schema.sql
 docker exec -i qa-postgres psql -U postgres -c "COPY sales FROM STDIN WITH (FORMAT csv, HEADER true)" < data/sales.csv
 docker exec -i qa-postgres psql -U postgres -c "INSERT INTO fx_rates VALUES ('AUD', 1), ('GBP', 1.95), ('CAD', 1.10), ('NZD', 0.91)"
 
-uv run uvicorn sales_call_qa.toolkit.api:app --port 8001    # the webhook
-uv run python -m sales_call_qa.toolkit.replay               # in another terminal: the 40 test calls, through the webhook
+uv run uvicorn sales_call_qa.toolkit.api:app --port 8001    # the webhook: queues each call and replies
+uv run worker                                               # in another terminal: assesses queued calls
+uv run python -m sales_call_qa.toolkit.replay               # in a third: the 40 test calls, through the webhook
 docker exec -i qa-postgres psql -U postgres < sql/breach_rates.sql
 docker exec -i qa-postgres psql -U postgres < sql/checks.sql   # every check should return no rows
 docker exec -i qa-postgres psql -U postgres < sql/migrations/001_v4_verdicts.sql   # an older database: add the v4 columns
+docker exec -i qa-postgres psql -U postgres < sql/migrations/002_queue.sql          # an older database: the queue columns
 uv run load-assessments v4                                   # an eval run's saved verdicts into the database, no API calls
 ```
 

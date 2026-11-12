@@ -33,6 +33,7 @@ search-documents = "sales_call_qa.toolkit.rag:search_main"
 evaluate-retrieval = "sales_call_qa.toolkit.evaluate_retrieval:main"
 mcp-server = "sales_call_qa.toolkit.mcp_server:main"
 load-assessments = "sales_call_qa.toolkit.pipeline:load_main"
+worker = "sales_call_qa.toolkit.worker:main"
 
 [build-system]
 requires = ["uv_build>=0.11.26,<0.12.0"]

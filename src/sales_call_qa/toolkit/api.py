@@ -1,17 +1,19 @@
-"""The webhook VAPI calls when a call ends.
+"""The webhook VAPI calls when a call ends. It only queues the call and replies; the worker
+(uv run worker) assesses it, so a restart here can't lose a call.
 
 uv run uvicorn sales_call_qa.toolkit.api:app --reload --port 8001
 """
 
+import asyncio
 import hmac
 import logging
 import os
 
 from dotenv import load_dotenv
-from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Request
 
 from sales_call_qa.toolkit.pack import REPO_ROOT
-from sales_call_qa.toolkit.pipeline import process_call
+from sales_call_qa.toolkit.pipeline import enqueue
 
 load_dotenv(REPO_ROOT / ".env")
 logging.basicConfig(level=logging.WARNING, format="%(message)s")
@@ -25,7 +27,7 @@ app = FastAPI()
 
 
 @app.post("/webhooks/vapi")
-async def vapi_webhook(request: Request, background: BackgroundTasks):
+async def vapi_webhook(request: Request):
     # VAPI sends the secret as "Authorization: Bearer …" (older setups use X-Vapi-Secret)
     sent = request.headers.get("authorization", "").removeprefix("Bearer ")
     sent = sent or request.headers.get("x-vapi-secret", "")
@@ -34,5 +36,7 @@ async def vapi_webhook(request: Request, background: BackgroundTasks):
     payload = await request.json()
     if payload.get("message", {}).get("type") != "end-of-call-report":
         return {}  # VAPI sends other messages too; they need no action
-    background.add_task(process_call, payload)  # reply now, assess afterwards
+    # Saved before replying: once VAPI hears 200, the call is in the database, whatever
+    # happens to this process. A repeat delivery of the same call is ignored
+    await asyncio.to_thread(enqueue, payload)  # a database call, so off the event loop
     return {}

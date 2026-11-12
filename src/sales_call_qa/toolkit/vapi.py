@@ -14,6 +14,13 @@ def mmss(seconds: float) -> str:
     return f"{whole // 60:02d}:{whole % 60:02d}"
 
 
+def call_id_of(payload: dict) -> str:
+    """The call's ID, without parsing the rest, so the webhook can queue even a payload
+    the worker will fail to read (and record why)."""
+    call = payload["message"]["call"]
+    return (call.get("metadata") or {}).get("call_id", call["id"])
+
+
 def call_from_vapi(payload: dict) -> Call:
     message = payload["message"]
     # Replayed test calls say which market, product, agent and customer they're from in
@@ -21,7 +28,7 @@ def call_from_vapi(payload: dict) -> Call:
     # defaults fill the gaps (for life_sales: the AU product and its agent).
     meta = {**load_pack().call_defaults, **(message["call"].get("metadata") or {})}
     return Call(
-        call_id=meta.get("call_id", message["call"]["id"]),
+        call_id=call_id_of(payload),
         market=meta["market"],
         agent_id=meta.get("agent_id", "vapi"),
         agent_name=meta.get("agent_name", "Agent"),

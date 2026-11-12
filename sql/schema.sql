@@ -1,13 +1,17 @@
 -- Raw → cleaned → summary: raw_events keeps each VAPI payload untouched, calls is one
 -- cleaned row per call, and the SQL in this folder builds the summaries.
 
-CREATE TABLE raw_events (
+CREATE TABLE raw_events (                           -- also the queue of calls to assess
     call_id     text PRIMARY KEY,
     payload     jsonb NOT NULL,
     received_at timestamptz NOT NULL DEFAULT now(),
-    status      text NOT NULL DEFAULT 'received',   -- received, assessed or failed
-    error       text
+    status      text NOT NULL DEFAULT 'received',   -- received, processing, assessed or failed
+    error       text,                               -- the last failure, kept if a retry succeeds
+    attempts    int NOT NULL DEFAULT 0,             -- how many times a worker has claimed it
+    claimed_at  timestamptz                         -- when a worker last claimed it
 );
+
+CREATE INDEX raw_events_queue ON raw_events (received_at) WHERE status IN ('received', 'processing');
 
 CREATE TABLE calls (                                -- one row per call
     call_id    text PRIMARY KEY REFERENCES raw_events,

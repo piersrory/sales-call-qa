@@ -1,19 +1,15 @@
-"""What happens to each call that arrives: store it, assess it, record the outcome."""
+"""How calls and verdicts are saved: the webhook queues each arriving call (enqueue), and the
+worker (worker.py) stores, assesses and records it."""
 
+import logging
 import os
 
 import psycopg
 from psycopg.types.json import Jsonb
 
-import logging
-
-import anthropic
-import httpx
-
-from sales_call_qa.toolkit.assess import assess, format_transcript, redacted_turns
-from sales_call_qa.toolkit.schemas import Call, AssessmentRecord
-from sales_call_qa.toolkit.vapi import call_from_vapi
-from sales_call_qa.toolkit.alerts import alert
+from sales_call_qa.toolkit.assess import format_transcript, redacted_turns
+from sales_call_qa.toolkit.schemas import AssessmentRecord, Call
+from sales_call_qa.toolkit.vapi import call_id_of
 
 log = logging.getLogger(__name__)
 
@@ -91,54 +87,12 @@ def save_assessment(conn: psycopg.Connection, record: AssessmentRecord) -> None:
         )
 
 
-def store(payload: dict) -> Call | None:
-    """Save a newly arrived call. Returns None if it had already arrived."""
-    call = call_from_vapi(payload)
+def enqueue(payload: dict) -> bool:
+    """Put an arriving call on the queue: save the payload as it came, with status
+    'received', for a worker to assess (see worker.py). Returns False if this call was
+    already received, so a repeated delivery changes nothing."""
     with psycopg.connect(DATABASE_URL) as conn:  # commits when the block ends
-        if not save_raw(conn, call.call_id, payload):
-            return None
-        save_call(conn, call)
-    return call
-
-
-def set_status(
-    conn: psycopg.Connection, call_id: str, status: str, error: str | None = None
-) -> None:
-    conn.execute(
-        "UPDATE raw_events SET status = %s, error = %s WHERE call_id = %s",
-        (status, error, call_id),
-    )
-
-
-async def process_call(payload: dict) -> None:
-    """Everything that happens to an arriving call. Runs after the webhook has replied,
-    so every outcome is recorded in raw_events.status: nobody is watching to see an error."""
-    call = store(payload)
-    if call is None:
-        log.info("Already received, skipping")
-        return
-    try:
-        async with anthropic.AsyncAnthropic(max_retries=5) as client:
-            record = await assess(client, call, MODEL)
-        if record is None:
-            raise RuntimeError("Claude didn't return a usable assessment")
-        with psycopg.connect(DATABASE_URL) as conn:
-            save_assessment(conn, record)
-            set_status(conn, call.call_id, "assessed")
-        log.info("%s: assessed", call.call_id)
-    except (
-        Exception
-    ) as e:  # any failure must be recorded, or the call looks stuck forever
-        log.exception("%s: assessment failed", call.call_id)
-        with psycopg.connect(DATABASE_URL) as conn:
-            set_status(conn, call.call_id, "failed", str(e))
-        return
-    # Outside the try above: the assessment is already saved, so a Slack outage
-    # must not mark it failed
-    try:
-        await alert(record)
-    except httpx.HTTPError:
-        log.exception("%s: Slack alert failed", call.call_id)
+        return save_raw(conn, call_id_of(payload), payload)
 
 
 def load_saved(model: str, version: str) -> int:
