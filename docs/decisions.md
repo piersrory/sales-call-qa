@@ -130,8 +130,10 @@ On the customer questions, hybrid was wrong where meaning was right 8 times, and
 | accurate_product_info recall | 5/7 | 7/7 |
 | Citations naming a section in force | n/a | 40/40 |
 | Quotes found | 97% | 95% |
-| Brier score (skill against a flat rate) | 0.036 (0.21) | 0.035 (−0.06) |
+| Brier score | 0.036 | 0.035 |
+| Brier score of always stating the hit rate (95% v3, 97% v4) | 0.046 | 0.033 |
+| Skill score: 1 − model ÷ that | 0.21 | −0.06 |
 
 v3 passed both cooling-off breaches confidently (88 and 78), so reviewing its lowest-confidence verdicts would never have found them. On the old key, v4's recall gain (38/38 against 37/38) was run-to-run noise on `vulnerability_handling`, not the wording.
 
-**Calibration got no better.** v4's Brier score is about the same as v3's. But v4 is right more often (97%), so a flat 97% is a harder baseline, and v4's confidences don't beat it. `vulnerability_handling` is still most of the errors.
+**Calibration got no better.** v4's Brier score is about the same as v3's. But v4 is right more often (97%), so a flat 97% is a harder baseline, and v4's confidences don't beat it. Below 70 confidence, 62% of v4's verdicts are right (15/24), against 40% for v3 (8/20): v4 hedges on answers it got right. All 243 of v4's verdicts at 80 or above are right. `vulnerability_handling` is still most of the errors.
