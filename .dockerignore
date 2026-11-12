@@ -1,0 +1,12 @@
+# Only the code and the lock file go into the image: no secrets, no test data, no history
+.env
+.env.*
+.git
+.venv
+.claude
+.mcp.json
+.pytest_cache
+**/__pycache__
+data
+docs
+tests

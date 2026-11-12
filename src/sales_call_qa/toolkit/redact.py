@@ -1,4 +1,5 @@
 import re
+from functools import cache
 
 from presidio_analyzer import AnalyzerEngine, Pattern, PatternRecognizer
 from presidio_anonymizer import AnonymizerEngine
@@ -32,9 +33,16 @@ date_of_birth = PatternRecognizer(
     ],
 )
 
-analyzer = AnalyzerEngine()
-analyzer.registry.add_recognizer(date_of_birth)
-anonymizer = AnonymizerEngine()
+
+
+@cache
+def engines() -> tuple[AnalyzerEngine, AnonymizerEngine]:
+    """Built on the first redaction, not at import: the analyzer loads a 440 MB language
+    model, and the webhook imports this module without ever redacting."""
+    analyzer = AnalyzerEngine()
+    analyzer.registry.add_recognizer(date_of_birth)
+    return analyzer, AnonymizerEngine()
+
 
 ENTITIES = [
     "PERSON",
@@ -64,6 +72,7 @@ def redact(text: str, names: list[str] = ()) -> str:
         if words
         else []
     )
+    analyzer, anonymizer = engines()
     findings = analyzer.analyze(
         text=text, language="en", entities=ENTITIES, ad_hoc_recognizers=known_names
     )

@@ -151,3 +151,11 @@ v3 passed both cooling-off breaches confidently (88 and 78), so reviewing its lo
 **At least once, made safe.** A call can be assessed twice if a worker dies after assessing it but before committing. The second save is ignored (`ON CONFLICT DO NOTHING`), so the only cost is the repeated API call.
 
 **Why Postgres, not a queue service.** It's already the system of record, so the queue is backed up with the data, and the state of every call is one query away. "Received against assessed" is the proof that every call was checked. At much higher volumes, a dedicated queue such as Azure Service Bus would take over the hand-off, with the same rules.
+
+## 2026-11-12: One container image, three commands
+
+**Decision.** One `Dockerfile` builds the image that every part of the deployed system runs, each with its own command: the webhook (`uvicorn`, the default), the worker (`uv run worker`) and the MCP server (`uv run mcp-server --http`). Dependencies are installed in their own layer, before the code, so changing the code doesn't reinstall the 440 MB spaCy model. The app runs as a non-root user. `.dockerignore` keeps out `.env`, `data/` (transcripts and raw payloads), the tests and git history. The running system needs none of them, because the policy wordings live in the pack's code.
+
+**Memory.** Presidio's analyzer now loads on the first redaction, not at import. The webhook never redacts, so it stays at about 150 MB, while the worker reaches about 825 MB once it has redacted something. That lets the webhook run on the smallest Container Apps size, with the worker on 2 GB.
+
+**Built in the cloud.** `az acr build` builds the image on Azure for the amd64 machines it runs on. A Mac with Apple Silicon builds arm64 images by default, which wouldn't run there.
