@@ -17,6 +17,7 @@ the assistant was shown. (stdout belongs to the protocol in stdio mode.)
 """
 
 import argparse
+import json
 import logging
 from datetime import date, datetime
 
@@ -34,6 +35,8 @@ log = logging.getLogger(__name__)
 load_dotenv(REPO_ROOT / ".env")
 PACK = load_pack()
 MAX_ROWS = 100
+# Each market's time zone, for Postgres to turn a call's UTC start time into its date of sale
+ZONES = json.dumps(PACK.timezones)
 # Tells any MCP client these tools only read, and only from this system
 READ_ONLY = ToolAnnotations(read_only_hint=True, open_world_hint=False)
 
@@ -43,7 +46,8 @@ mcp = MCPServer(
         f"Compliance QA data for the {PACK.name} domain pack: reference documents, versioned "
         "by the dates they were in force, and calls assessed against a rubric. Rubric items: "
         + ", ".join(c.id for c in PACK.criteria)
-        + ". Judge a call against the documents in force on its date of sale, not today's."
+        + ". Judge a call against the documents in force on its date_of_sale (the customer's "
+        "local date), not today's, and not the date in its UTC start time."
     ),
 )
 
@@ -62,6 +66,7 @@ class DocumentSection(BaseModel):
 class CallVerdict(BaseModel):
     call_id: str
     started_at: datetime
+    date_of_sale: date  # in the customer's time zone: use this to search the documents
     market: str
     agent_id: str | None
     criterion: str
@@ -73,6 +78,7 @@ class CallVerdict(BaseModel):
 class CallDetail(BaseModel):
     call_id: str
     started_at: datetime
+    date_of_sale: date
     market: str
     agent_id: str | None
     transcript: str  # redacted
@@ -85,11 +91,15 @@ def read_only() -> psycopg.Connection:
     return conn
 
 
+# The call's start time as a date in its market's time zone (UTC if the pack doesn't say).
+# The same rule as date_of_sale() in pack.py, in SQL so the date filters can use it
+DATE_OF_SALE = "(c.started_at AT TIME ZONE COALESCE(%(zones)s::jsonb ->> c.market, 'UTC'))::date"
+
 # The latest verdict for each call and rubric item, with the call's details
-LATEST_VERDICTS = """
+LATEST_VERDICTS = f"""
     SELECT DISTINCT ON (a.call_id, a.criterion)
-           a.call_id, c.started_at, c.market, c.agent_id, a.criterion, a.verdict,
-           a.evidence, a.evidence_verified
+           a.call_id, c.started_at, {DATE_OF_SALE} AS date_of_sale, c.market, c.agent_id,
+           a.criterion, a.verdict, a.evidence, a.evidence_verified
     FROM assessments a
     JOIN assessment_runs r USING (call_id, model, prompt_version)
     JOIN calls c USING (call_id)
@@ -101,7 +111,7 @@ def search_documents(query: str, scope: str, date_of_sale: date, limit: int = 5)
     """Find the sections of the reference documents that best match the query, from the
     versions in force on the date of sale. Scope is what the documents apply to: for
     life sales, the market (AU, UK, CA or NZ). Use this to check what an agent should have
-    said on a call: pass the call's date, not today's."""
+    said on a call: pass the call's date_of_sale, not today's."""
     hits = search(query, scope, date_of_sale, limit=min(limit, 10))
     log.info("search_documents %r %s %s -> %s", query, scope, date_of_sale,
              [f"v{h.section.version} s{h.section.number}" for h in hits])
@@ -131,8 +141,8 @@ def search_calls(
     limit: int = 20,
 ) -> list[CallVerdict]:
     """Find assessed calls by the latest verdict on a rubric item. By default, every
-    breach (verdict 'fail'); pass verdict=None for all verdicts. Dates filter on when the
-    call started: sold_from is included, sold_before is not."""
+    breach (verdict 'fail'); pass verdict=None for all verdicts. Dates filter on the date
+    of sale in the customer's time zone: sold_from is included, sold_before is not."""
     with read_only() as conn:
         rows = conn.execute(
             f"""SELECT * FROM ({LATEST_VERDICTS} ORDER BY a.call_id, a.criterion, r.assessed_at DESC) latest
@@ -140,12 +150,13 @@ def search_calls(
                   AND (%(verdict)s::text IS NULL OR verdict = %(verdict)s)
                   AND (%(market)s::text IS NULL OR market = %(market)s)
                   AND (%(agent_id)s::text IS NULL OR agent_id = %(agent_id)s)
-                  AND (%(sold_from)s::date IS NULL OR started_at::date >= %(sold_from)s)
-                  AND (%(sold_before)s::date IS NULL OR started_at::date < %(sold_before)s)
+                  AND (%(sold_from)s::date IS NULL OR date_of_sale >= %(sold_from)s)
+                  AND (%(sold_before)s::date IS NULL OR date_of_sale < %(sold_before)s)
                 ORDER BY started_at, call_id, criterion
                 LIMIT %(limit)s""",
             {"criterion": criterion, "verdict": verdict, "market": market, "agent_id": agent_id,
-             "sold_from": sold_from, "sold_before": sold_before, "limit": min(limit, MAX_ROWS)},
+             "sold_from": sold_from, "sold_before": sold_before, "limit": min(limit, MAX_ROWS),
+             "zones": ZONES},
         ).fetchall()
     log.info("search_calls criterion=%s verdict=%s market=%s -> %d rows", criterion, verdict, market, len(rows))
     return [CallVerdict(**dict(zip(CallVerdict.model_fields, row))) for row in rows]
@@ -156,24 +167,27 @@ def get_call(call_id: str) -> CallDetail | None:
     """One call's redacted transcript and its latest verdict on each rubric item.
     None if there's no such call."""
     with read_only() as conn:
+        params = {"call_id": call_id, "zones": ZONES}
         call = conn.execute(
-            "SELECT call_id, started_at, market, agent_id, transcript FROM calls WHERE call_id = %s",
-            (call_id,),
+            f"""SELECT c.call_id, c.started_at, {DATE_OF_SALE}, c.market, c.agent_id, c.transcript
+                FROM calls c WHERE c.call_id = %(call_id)s""",
+            params,
         ).fetchone()
         if call is None:
             log.info("get_call %s -> not found", call_id)
             return None
         rows = conn.execute(
-            f"{LATEST_VERDICTS} WHERE a.call_id = %s ORDER BY a.call_id, a.criterion, r.assessed_at DESC",
-            (call_id,),
+            f"{LATEST_VERDICTS} WHERE a.call_id = %(call_id)s ORDER BY a.call_id, a.criterion, r.assessed_at DESC",
+            params,
         ).fetchall()
     log.info("get_call %s -> %d verdicts", call_id, len(rows))
     return CallDetail(
         call_id=call[0],
         started_at=call[1],
-        market=call[2],
-        agent_id=call[3],
-        transcript=call[4],
+        date_of_sale=call[2],
+        market=call[3],
+        agent_id=call[4],
+        transcript=call[5],
         verdicts=[CallVerdict(**dict(zip(CallVerdict.model_fields, row))) for row in rows],
     )
 

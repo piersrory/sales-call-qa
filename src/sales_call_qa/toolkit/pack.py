@@ -9,8 +9,9 @@ import importlib
 import os
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from sales_call_qa.toolkit.schemas import Call
 
@@ -63,6 +64,15 @@ class DomainPack:
     search_method: str = "hybrid"
     # What a live call is assumed to be when its metadata doesn't say, e.g. {"market": "AU"}
     call_defaults: dict[str, str] = field(default_factory=dict)
+    # Each market's time zone, e.g. {"AU": "Australia/Sydney"}, so a call's date of sale is
+    # the customer's date, not UTC's. A market not listed is taken as UTC
+    timezones: dict[str, str] = field(default_factory=dict)
+
+
+def date_of_sale(pack: DomainPack, market: str, started_at: datetime) -> date:
+    """The date the call happened where the customer was. This decides which version of
+    a document was in force: 23:30 UTC on 31 Oct is already 1 Nov in Sydney."""
+    return started_at.astimezone(ZoneInfo(pack.timezones.get(market, "UTC"))).date()
 
 
 def load_pack(name: str | None = None) -> DomainPack:

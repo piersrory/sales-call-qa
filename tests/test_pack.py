@@ -1,9 +1,11 @@
 import hashlib
+from dataclasses import replace
+from datetime import UTC, date, datetime
 
 import pytest
 
 from sales_call_qa.toolkit.assess import PACK, build_prompt, load_call, system_prompt
-from sales_call_qa.toolkit.pack import load_pack
+from sales_call_qa.toolkit.pack import date_of_sale, load_pack
 
 # Fingerprint of the full prompt for the pack's first call, by pack and prompt version. The
 # saved results in data/assessments/<model>/<version> are only meaningful if the prompt
@@ -38,3 +40,23 @@ def test_load_pack_defaults_to_life_sales():
 def test_load_pack_with_an_unknown_name_fails():
     with pytest.raises(ModuleNotFoundError):
         load_pack("no_such_pack")
+
+
+def test_the_date_of_sale_is_the_customers_date_not_utcs():
+    pack = load_pack("life_sales")
+    late_on_31_october = datetime(2026, 10, 31, 23, 30, tzinfo=UTC)
+    assert date_of_sale(pack, "AU", late_on_31_october) == date(2026, 11, 1)  # Sydney is ahead
+    assert date_of_sale(pack, "UK", late_on_31_october) == date(2026, 10, 31)
+    assert date_of_sale(pack, "CA", datetime(2026, 11, 1, 2, 0, tzinfo=UTC)) == date(2026, 10, 31)  # Toronto is behind
+
+
+def test_so_the_version_in_force_follows_the_customers_date():
+    pack = load_pack("life_sales")
+    sold_on = date_of_sale(pack, "AU", datetime(2026, 10, 31, 23, 30, tzinfo=UTC))
+    clause_5 = [s for s in pack.documents() if s.scope == "AU" and s.number == "5" and s.in_force(sold_on)]
+    assert [s.version for s in clause_5] == [2]  # 24 months, not v1's 12
+
+
+def test_a_pack_without_time_zones_uses_utc():
+    pack = replace(load_pack("life_sales"), timezones={})
+    assert date_of_sale(pack, "AU", datetime(2026, 10, 31, 23, 30, tzinfo=UTC)) == date(2026, 10, 31)

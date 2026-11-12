@@ -19,6 +19,7 @@ The toolkit (assess, evaluate, gaming test) never names a domain. Everything spe
 | `data_dir` | Where the conversations, `labels.csv` and the saved assessments live | A new pack gets its own folder, so results never mix |
 | `documents()` (optional) | Reference documents for the RAG kit, as a list of `Section`s: one per clause or paragraph, with scope, version and the dates it was in force | Split by the document's own structure (clauses), not by length, so a search result is something a verdict can cite. `effective_to` is the day the next version starts. Then `uv run ingest-documents` |
 | `call_defaults` (optional) | What a live call is when its metadata doesn't say, e.g. `{"market": "AU"}` | Only for fields the live voice agent always has |
+| `timezones` (optional) | Each market's IANA time zone, e.g. `{"AU": "Australia/Sydney"}` | Whenever documents have versions: the date of sale decides which one applies |
 
 ## Steps for a new pack
 

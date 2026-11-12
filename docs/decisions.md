@@ -92,3 +92,11 @@ On the customer questions, hybrid was wrong where meaning was right 8 times, and
 **Why stateless.** Under the 2026-07-28 spec every request stands alone, so any replica can answer it. That suits Azure Container Apps scaling out.
 
 **Audit.** Each tool call is logged with what it returned (to stderr, because stdout carries the protocol in stdio mode), so it's clear afterwards what the assistant was shown.
+
+## 2026-11-12: The date of sale is the customer's date, not UTC's
+
+**Found by.** The MCP demo on 11 Nov. Call start times are stored in UTC, and the in-force filter compared documents with the UTC date. call-001 started at 23:52 UTC on 28 Oct, which was already 29 Oct in Sydney. Mid-month that makes no difference. But a call at 23:30 UTC on 31 Oct was made on 1 Nov in Sydney, under version 2, and would have been judged against version 1.
+
+**Decision.** The pack declares each market's time zone (`timezones`), because which zone applies is domain knowledge. The toolkit's `date_of_sale()` converts the start time to that zone, or UTC if the pack doesn't say. The MCP server returns `date_of_sale` on every call, so the assistant searches with it instead of working it out from a UTC timestamp. The `sold_from` and `sold_before` filters use it too.
+
+**The rule is written twice.** It's in Python (`date_of_sale`) and in SQL (`AT TIME ZONE` with the pack's zones), so the date filter can run inside the query. Both use IANA zone names, so daylight saving is handled the same way. The tests pin the boundary cases: Sydney ahead of UTC, Toronto behind, and AU clause 5 switching to version 2 for a sale late on 31 Oct UTC.

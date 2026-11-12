@@ -4,7 +4,7 @@ Everything the toolkit needs to know about this problem is built here into PACK.
 """
 
 from sales_call_qa.toolkit.pack import REPO_ROOT, DomainPack
-from sales_call_qa.packs.life_sales.markets import PRODUCTS
+from sales_call_qa.packs.life_sales.markets import PRODUCTS, TIMEZONES
 from sales_call_qa.packs.life_sales.policies import sections
 from sales_call_qa.packs.life_sales.rubric import RUBRIC, Criterion
 from sales_call_qa.toolkit.schemas import Call
@@ -49,4 +49,5 @@ PACK = DomainPack(
     search_method="meaning",
     # The live voice agent sells the AU product
     call_defaults={"market": "AU", "product": PRODUCTS["AU"].name, "agent_name": "Sam"},
+    timezones={str(market): zone for market, zone in TIMEZONES.items()},
 )
