@@ -36,6 +36,9 @@ CREATE TABLE assessments (                          -- one row per run and rubri
     verdict           text NOT NULL CHECK (verdict IN ('pass', 'fail', 'n/a')),
     evidence          text,
     evidence_verified boolean,
+    confidence        int,                          -- 0 to 100, from prompt v3
+    citation          text,                         -- the reference section(s) relied on, from v4
+    citation_verified boolean,                      -- was it a section in force on the date of sale
     PRIMARY KEY (call_id, model, prompt_version, criterion),
     FOREIGN KEY (call_id, model, prompt_version) REFERENCES assessment_runs
 );

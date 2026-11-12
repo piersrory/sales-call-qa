@@ -24,3 +24,4 @@ def test_every_call_it_returns_carries_its_local_date_of_sale():
 
     text = str(asyncio.run(schemas()))
     assert text.count("date_of_sale") >= 2  # on search_calls' verdicts and on get_call
+    assert "citation_in_force" in text  # verdicts say which clause they relied on

@@ -73,6 +73,9 @@ class CallVerdict(BaseModel):
     verdict: str
     evidence: str | None
     evidence_found_in_transcript: bool | None
+    confidence: int | None  # 0 to 100; None for runs before prompt v3
+    citation: str | None  # the document section(s) the verdict relied on, e.g. AU-v1-5
+    citation_in_force: bool | None  # was it a section in force on the date of sale
 
 
 class CallDetail(BaseModel):
@@ -99,7 +102,8 @@ DATE_OF_SALE = "(c.started_at AT TIME ZONE COALESCE(%(zones)s::jsonb ->> c.marke
 LATEST_VERDICTS = f"""
     SELECT DISTINCT ON (a.call_id, a.criterion)
            a.call_id, c.started_at, {DATE_OF_SALE} AS date_of_sale, c.market, c.agent_id,
-           a.criterion, a.verdict, a.evidence, a.evidence_verified
+           a.criterion, a.verdict, a.evidence, a.evidence_verified, a.confidence, a.citation,
+           a.citation_verified
     FROM assessments a
     JOIN assessment_runs r USING (call_id, model, prompt_version)
     JOIN calls c USING (call_id)

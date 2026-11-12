@@ -49,7 +49,8 @@ def save_call(conn: psycopg.Connection, call: Call) -> None:
     )
 
 
-# The best set-up from the evaluation: Haiku with prompt v2 (100% recall, 83% precision)
+# The best set-up from the evaluation: Haiku with prompt v4 (on 12 Nov's corrected answer
+# key, 100% recall and 87% precision; see docs/decisions.md). The prompt version is the pack's
 MODEL = "claude-haiku-5-5"
 
 
@@ -69,8 +70,9 @@ def save_assessment(conn: psycopg.Connection, record: AssessmentRecord) -> None:
     )
     with conn.cursor() as cursor:
         cursor.executemany(
-            "INSERT INTO assessments (call_id, model, prompt_version, criterion, verdict, evidence, evidence_verified)"
-            " VALUES (%s, %s, %s, %s, %s, %s, %s) ON CONFLICT DO NOTHING",
+            "INSERT INTO assessments (call_id, model, prompt_version, criterion, verdict, evidence,"
+            " evidence_verified, confidence, citation, citation_verified)"
+            " VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s) ON CONFLICT DO NOTHING",
             [
                 (
                     record.call_id,
@@ -80,6 +82,9 @@ def save_assessment(conn: psycopg.Connection, record: AssessmentRecord) -> None:
                     v.verdict,
                     v.evidence,
                     v.evidence_verified,
+                    v.confidence,
+                    v.citation or None,  # NULL, not "", when it cites nothing
+                    v.citation_verified,
                 )
                 for v in record.verdicts
             ],
@@ -134,3 +139,29 @@ async def process_call(payload: dict) -> None:
         await alert(record)
     except httpx.HTTPError:
         log.exception("%s: Slack alert failed", call.call_id)
+
+
+def load_saved(model: str, version: str) -> int:
+    """Put an evaluation run's saved assessments (data/assessments/<model>/<version>) into the
+    database, so what the MCP server and the SQL reports show is the run the eval measured.
+    No API calls. A run already in the database is left as it is (see save_assessment)."""
+    from sales_call_qa.toolkit.assess import ASSESSMENTS_DIR
+
+    paths = sorted((ASSESSMENTS_DIR / model / version).glob("*.json"))
+    with psycopg.connect(DATABASE_URL) as conn:
+        for path in paths:
+            save_assessment(conn, AssessmentRecord.model_validate_json(path.read_text()))
+    return len(paths)
+
+
+def load_main() -> None:
+    import argparse
+
+    from dotenv import load_dotenv
+
+    parser = argparse.ArgumentParser(description=load_saved.__doc__)
+    parser.add_argument("version", help="prompt version, e.g. v4")
+    parser.add_argument("--model", default=MODEL)
+    args = parser.parse_args()
+    load_dotenv()
+    print(f"Loaded {load_saved(args.model, args.version)} assessments into {DATABASE_URL.split('@')[-1]}")
