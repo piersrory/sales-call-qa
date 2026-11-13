@@ -1,8 +1,12 @@
 {% extends "base.html" %}
-{% block title %}Call {{ call_id }}{% endblock %}
+{% block title %}{{ "Your call" if caller else "Call " ~ call_id }}{% endblock %}
 {% block content %}
+{% if caller %}
+<h1>Your call</h1>
+{% else %}
 <p><a href="/results">← All calls</a></p>
 <h1>Call {{ call_id }}</h1>
+{% endif %}
 
 {% if call %}
 <p class="muted">

@@ -24,9 +24,10 @@
 <button id="call" type="button" disabled>Loading…</button>
 <p id="status" class="muted" style="text-align:center">Your browser will ask to use the microphone.</p>
 <div id="captions" class="card" hidden></div>
-<!-- No link to the results: they're behind sign-in, and the caller shouldn't meet a login page -->
-<p id="result" style="text-align:center" hidden>The verdict appears on the results screen in about 20 seconds.
-  <br><span class="muted">Your call: <b id="reference"></b></span></p>
+<!-- The caller's link opens only their call, with no sign-in; the results list is behind sign-in -->
+<p id="result" style="text-align:center" hidden>
+  <a id="verdict" class="badge wait" href="#">See your verdict →</a>
+  <br><span class="muted">Ready about 20 seconds after hang-up · call <b id="reference"></b></span></p>
 <p class="muted" style="text-align:center">The call is recorded and transcribed. Please don't give real personal details.</p>
 
 <script type="module">
@@ -50,6 +51,7 @@
   const result = document.getElementById("result");
   let live = false;
   let callId = null;
+  let ticket = null;
 
   button.addEventListener("click", async () => {
     button.disabled = true;
@@ -61,7 +63,10 @@
     captions.replaceChildren();
     result.hidden = true;
     try {
-      const call = await vapi.start({{ assistant_id | tojson }});
+      // A random ticket that only this phone knows. VAPI returns it with the call, and it
+      // opens this call's verdict, and no other call, without signing in
+      ticket = crypto.randomUUID();
+      const call = await vapi.start({{ assistant_id | tojson }}, { metadata: { ticket } });
       callId = call?.id ?? null;
     } catch (error) {
       status.textContent = "Couldn't start the call. Check the microphone is allowed, then try again.";
@@ -85,9 +90,10 @@
     button.textContent = "Start a call";
     button.classList.remove("live");
     status.textContent = "Call ended. Thank you.";
-    if (callId) {
+    if (ticket) {
+      document.getElementById("verdict").href = "/verdict?ticket=" + encodeURIComponent(ticket);
       // The end of the call's ID: the same ID is shown under each call on the results page
-      document.getElementById("reference").textContent = "…" + callId.slice(-6);
+      document.getElementById("reference").textContent = callId ? "…" + callId.slice(-6) : "";
       result.hidden = false;
     }
   });

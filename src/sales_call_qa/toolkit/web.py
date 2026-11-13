@@ -5,10 +5,15 @@ results page, with every call, where it is in the queue, its verdicts and their 
     /qr                 a QR code for that page, to show on a screen
     /results            the calls, with the queue counts; refreshes itself
     /results/{call_id}  one call: each verdict's quote, confidence and the clause it cites
+    /verdict?ticket=    the caller's own call, from their phone, with no sign-in
 
-On Azure, Microsoft sign-in guards everything except /call and /webhooks/vapi (VAPI's
-secret guards that). Neither is the start of a private page's address, so the exclusion is
-safe whether Azure matches paths exactly or by prefix.
+On Azure, Microsoft sign-in guards everything except /call, /verdict and /webhooks/vapi
+(VAPI's secret guards that). None is the start of a private page's address, so the
+exclusion is safe whether Azure matches paths exactly or by prefix.
+
+/verdict opens one call for whoever holds its ticket: a random ID the caller's phone made
+when the call started, which VAPI hands back in the end-of-call report. It isn't the call's
+ID, which appears on the results page, in the logs and in Slack alerts.
 
 It reads through queries.py, the same read-only queries as the MCP server, so a person and an
 AI assistant see the same data.
@@ -18,12 +23,13 @@ appears as words and never runs as code in the reviewer's browser.
 """
 
 import os
+import re
 from datetime import datetime
 from difflib import SequenceMatcher
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 import segno
@@ -33,6 +39,9 @@ from sales_call_qa.toolkit.assess import cited_refs
 from sales_call_qa.toolkit.queries import PACK
 from sales_call_qa.toolkit.references import ref
 
+TICKET = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")  # crypto.randomUUID()
+# The ticket is in the address, so the caller's page never passes it on or stays in a cache
+PRIVATE = {"Referrer-Policy": "no-referrer", "Cache-Control": "no-store"}
 REFRESH_SECONDS = 5  # a verdict appears within this long of being saved
 # VAPI's browser library, at an exact version so code we haven't seen can't arrive unannounced
 VAPI_SDK = "https://cdn.jsdelivr.net/npm/@vapi-ai/web@3.1.0/+esm"
@@ -115,6 +124,26 @@ def results(request: Request):
 
 @router.get("/results/{call_id}", response_class=HTMLResponse)
 def call_page(request: Request, call_id: str):
+    return render_call(request, call_id)
+
+
+@router.get("/verdict", response_class=HTMLResponse)
+def verdict_page(request: Request, ticket: str = ""):
+    if not TICKET.fullmatch(ticket):
+        raise HTTPException(status_code=404)
+    call_id = queries.call_for_ticket(ticket)
+    if call_id is None:  # VAPI's report arrives a few seconds after hang-up
+        return templates.TemplateResponse(
+            request, "call.html",
+            {"call": None, "call_id": None, "status": "not arrived", "error": None, "verdicts": [],
+             "refresh": REFRESH_SECONDS, "caller": True},
+            headers=PRIVATE,
+        )
+    return render_call(request, call_id, caller=True)
+
+
+def render_call(request: Request, call_id: str, caller: bool = False):
+    """One call's page. For the caller (caller=True) there's no way on to the other calls."""
     call = queries.get_call(call_id)
     queued = queries.queue_status(call_id)
     if queued is None:
@@ -142,5 +171,7 @@ def call_page(request: Request, call_id: str):
         "call.html",
         {"call": call, "call_id": call_id, "status": status, "error": error, "verdicts": verdicts,
          # Keep refreshing until the verdicts are in
-         "refresh": REFRESH_SECONDS if status in ("not arrived", "received", "processing") else None},
+         "refresh": REFRESH_SECONDS if status in ("not arrived", "received", "processing") else None,
+         "caller": caller},
+        headers=PRIVATE if caller else None,
     )

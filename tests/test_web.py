@@ -105,14 +105,40 @@ def test_the_qr_code_points_at_the_https_address_a_phone_uses(monkeypatch):
 def test_home_goes_to_the_results_and_the_call_page_needs_no_sign_in_path(monkeypatch):
     test_client = client(monkeypatch)
     assert test_client.get("/").headers["location"] == "/results"
-    # The sign-in exclusions are /call and /webhooks/vapi: no private page may start with either
-    private = [r.path for r in web.router.routes if r.path not in ("/call",)]
-    assert not any(p.startswith(("/call", "/webhooks")) for p in private)
+    # The sign-in exclusions are /call, /verdict and /webhooks/vapi: no private page may start with one
+    private = [r.path for r in web.router.routes if r.path not in ("/call", "/verdict")]
+    assert not any(p.startswith(("/call", "/verdict", "/webhooks")) for p in private)
 
 
 def test_the_call_page_never_sends_a_caller_to_the_signed_in_results(monkeypatch):
     monkeypatch.setenv("VAPI_PUBLIC_KEY", "public-key")
     monkeypatch.setenv("VAPI_ASSISTANT_ID", "assistant")
     page = client(monkeypatch).get("/call").text
-    assert "Start a call" in page or "Loading" in page
+    assert "metadata: { ticket }" in page  # each call carries its ticket to VAPI
     assert 'href="/results' not in page  # a caller on a phone would meet a Microsoft login
+
+
+TICKET = "3f2b9c1e-8d4a-4b6f-9e2d-1a2b3c4d5e6f"
+
+
+def test_a_ticket_opens_the_callers_own_call_and_no_way_on_to_others(monkeypatch):
+    monkeypatch.setattr(queries, "call_for_ticket", lambda ticket: "c1" if ticket == TICKET else None)
+    response = client(monkeypatch, call=detail(verdict()), queued=("assessed", None)).get(f"/verdict?ticket={TICKET}")
+    assert "Your call" in response.text and "AU-v2-5" in response.text
+    assert 'href="/results' not in response.text
+    assert response.headers["referrer-policy"] == "no-referrer"  # the ticket never leaves in a Referer
+    assert response.headers["cache-control"] == "no-store"
+
+
+def test_a_ticket_waits_for_its_call_to_arrive(monkeypatch):
+    monkeypatch.setattr(queries, "call_for_ticket", lambda ticket: None)
+    page = client(monkeypatch).get(f"/verdict?ticket={TICKET}").text
+    assert "Not arrived yet" in page and 'http-equiv="refresh"' in page
+
+
+def test_anything_but_a_ticket_is_refused_before_the_database(monkeypatch):
+    def never(ticket):
+        raise AssertionError("looked up a malformed ticket")
+    monkeypatch.setattr(queries, "call_for_ticket", never)
+    for bad in ["", "c1", "' OR 1=1 --", TICKET.upper()]:
+        assert client(monkeypatch).get("/verdict", params={"ticket": bad}).status_code == 404

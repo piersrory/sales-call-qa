@@ -163,6 +163,19 @@ def recent_calls(limit: int = 50) -> list[QueuedCall]:
     return [QueuedCall(**dict(zip(fields, c)), verdicts=verdicts.get(c[0], {})) for c in calls]
 
 
+def call_for_ticket(ticket: str) -> str | None:
+    """The call started with this ticket, or None if it hasn't arrived. The Start a call page
+    makes a random ticket for each call and sends it with the call to VAPI, which returns it
+    in the end-of-call report; only the phone that made the call knows it."""
+    with read_only() as conn:
+        row = conn.execute(
+            "SELECT call_id FROM raw_events"
+            " WHERE payload #>> '{message,call,assistantOverrides,metadata,ticket}' = %s",
+            (ticket,),
+        ).fetchone()
+    return row[0] if row else None
+
+
 def queue_status(call_id: str) -> tuple[str, str | None] | None:
     """Where one call is in the queue (status, last error), or None if it never arrived."""
     with read_only() as conn:
