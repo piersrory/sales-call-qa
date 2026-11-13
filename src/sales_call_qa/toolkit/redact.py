@@ -1,3 +1,4 @@
+import logging
 import re
 from functools import cache
 
@@ -39,6 +40,9 @@ date_of_birth = PatternRecognizer(
 def engines() -> tuple[AnalyzerEngine, AnonymizerEngine]:
     """Built on the first redaction, not at import: the analyzer loads a 440 MB language
     model, and the webhook imports this module without ever redacting."""
+    # Presidio logs a warning for each recognizer it skips because its language isn't English
+    # (the Spanish, Italian and Polish ones). The English ones all load; real errors still show
+    logging.getLogger("presidio-analyzer").setLevel(logging.ERROR)
     analyzer = AnalyzerEngine()
     analyzer.registry.add_recognizer(date_of_birth)
     return analyzer, AnonymizerEngine()

@@ -47,3 +47,9 @@ def test_names_that_are_also_ordinary_words_only_match_when_capitalised():
     redacted = redact("You may want to think it over, May.", ["May Jones"])
     assert redacted.startswith("You may want")
     assert not redacted.endswith("May.")
+
+
+def test_a_card_number_is_redacted_by_the_english_recognizer():
+    # Presidio skips its Spanish, Italian and Polish card recognizers (with a warning we
+    # silence); the English one must still catch a card number
+    assert redact("My card is 4111 1111 1111 1111") == "My card is <CREDIT_CARD>"
