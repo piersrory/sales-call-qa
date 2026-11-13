@@ -25,6 +25,7 @@ PRICES = {
     "claude-haiku-5-5": (0.10, 0.50),
     "claude-sonnet-5-5": (2.00, 10.00),
     "claude-opus-5-5": (4.00, 20.00),
+    "claude-fable-5-2": (8.00, 40.00),  # launched 9 Nov 2026 (Claude Platform release notes)
 }
 CHEAP, STRONG = "claude-haiku-5-5", "claude-sonnet-5-5"
 
