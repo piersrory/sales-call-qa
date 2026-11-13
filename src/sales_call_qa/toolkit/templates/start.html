@@ -24,7 +24,9 @@
 <button id="call" type="button" disabled>Loading…</button>
 <p id="status" class="muted" style="text-align:center">Your browser will ask to use the microphone.</p>
 <div id="captions" class="card" hidden></div>
-<p id="result" style="text-align:center" hidden><a id="verdict" class="badge wait" href="/results">See the verdict →</a></p>
+<!-- No link to the results: they're behind sign-in, and the caller shouldn't meet a login page -->
+<p id="result" style="text-align:center" hidden>The verdict appears on the results screen in about 20 seconds.
+  <br><span class="muted">Your call: <b id="reference"></b></span></p>
 <p class="muted" style="text-align:center">The call is recorded and transcribed. Please don't give real personal details.</p>
 
 <script type="module">
@@ -82,9 +84,10 @@
     button.disabled = false;
     button.textContent = "Start a call";
     button.classList.remove("live");
-    status.textContent = "Call ended. The verdict is usually ready about 20 seconds after hang-up.";
+    status.textContent = "Call ended. Thank you.";
     if (callId) {
-      document.getElementById("verdict").href = "/results/" + encodeURIComponent(callId);
+      // The end of the call's ID: the same ID is shown under each call on the results page
+      document.getElementById("reference").textContent = "…" + callId.slice(-6);
       result.hidden = false;
     }
   });

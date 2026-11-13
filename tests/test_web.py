@@ -108,3 +108,11 @@ def test_home_goes_to_the_results_and_the_call_page_needs_no_sign_in_path(monkey
     # The sign-in exclusions are /call and /webhooks/vapi: no private page may start with either
     private = [r.path for r in web.router.routes if r.path not in ("/call",)]
     assert not any(p.startswith(("/call", "/webhooks")) for p in private)
+
+
+def test_the_call_page_never_sends_a_caller_to_the_signed_in_results(monkeypatch):
+    monkeypatch.setenv("VAPI_PUBLIC_KEY", "public-key")
+    monkeypatch.setenv("VAPI_ASSISTANT_ID", "assistant")
+    page = client(monkeypatch).get("/call").text
+    assert "Start a call" in page or "Loading" in page
+    assert 'href="/results' not in page  # a caller on a phone would meet a Microsoft login
