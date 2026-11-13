@@ -158,4 +158,27 @@ v3 passed both cooling-off breaches confidently (88 and 78), so reviewing its lo
 
 **Memory.** Presidio's analyzer now loads on the first redaction, not at import. The webhook never redacts, so it stays at about 150 MB, while the worker reaches about 825 MB once it has redacted something. That lets the webhook run on the smallest Container Apps size, with the worker on 2 GB.
 
-**Built in the cloud.** `az acr build` builds the image on Azure for the amd64 machines it runs on. A Mac with Apple Silicon builds arm64 images by default, which wouldn't run there.
+**Built for amd64.** Container Apps runs amd64 machines, and a Mac with Apple Silicon builds arm64 images by default, which wouldn't run there. `az acr build` would build on Azure, but the trial subscription blocks it, so the image is cross-built with `docker buildx build --platform linux/amd64` and pushed. Production would build in CI.
+
+## 2026-11-13: A web app to make a call and see its verdicts
+
+**Decision.** The webhook's FastAPI app also serves the web app (`web.py`), rather than a separate front end:
+- `/call` starts a call to the voice agent from a phone's browser, and `/qr` shows a QR code for it
+- `/results` lists the calls newest first, with the queue counts
+- `/results/{call_id}` shows each verdict's quote, when it was said, the confidence and the cited clause's text
+
+It's server-rendered HTML that refreshes itself every 5 seconds, so there's no front-end build and nothing to keep in step with the API.
+
+**One set of queries.** The page and the MCP server read through the same read-only queries (`queries.py`), so a person and an AI assistant see the same verdicts. Both connect read-only, and both give up after 5 seconds: a firewall that drops the connection otherwise left a page loading for minutes.
+
+**Transcripts are untrusted.** Jinja2 escapes everything the page shows, and live captions are set as text, never HTML. Whatever a caller says can't run as code in a reviewer's browser.
+
+**A flagged quote shows the closest line.** Haiku's v4 quote of call-002's recording disclosure changed one word ("we" became "I"), so the quote check flagged it. The check stays strict, but the page shows the most similar transcript line beside a flagged quote, so a reviewer can confirm it at a glance.
+
+**VAPI's web library at an exact version** (3.1.0, through jsDelivr), so code we haven't seen can't arrive unannounced. jsDelivr wraps the package, so the class is the default export's `default`. Getting that wrong left a button that did nothing. The button now stays disabled until the library has loaded, and says so if it fails.
+
+**Sign-in.** Container Apps' built-in authentication puts Microsoft sign-in in front of everything, for accounts in my own directory only. The exceptions are `/call`, for the interviewers' phones, and `/webhooks/vapi`, which VAPI's secret guards. Azure doesn't document whether its exclusions match exactly or by prefix. Neither open path starts a private page's address, so it's safe either way. After deploying, curl confirmed it: `/results`, `/qr` and `/` redirect a browser to sign-in, `/callx` is refused, `/call` is open, and the webhook without the secret gets our own 401.
+
+**Found on the way.**
+- **Enabling sign-in restarted the webhook.** For about a minute it answered 503, so a call ending then would never have been queued. A nightly reconcile against VAPI's call list would catch such a call. Until then, no configuration changes on a demo day.
+- **The demo runs off the laptop.** Testing from a laptop on a corporate network, the gateway reset the Postgres connection and the public IP kept changing. The demo runs entirely in Azure, so neither matters.

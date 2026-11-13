@@ -10,7 +10,7 @@ Automated QA for life insurance sales calls: Claude checks every call against a 
 
 Measured on 40 fake calls with 40 breaches: 38 planted, plus 2 that v4 found and the original answer key had missed (see [v4](#judging-against-the-wording-in-force-v4)). Ranges are 95% confidence intervals: catching all 40 shows recall is at least 91%, not that it's 100%. The full comparison is under [Results](#results).
 
-It runs in Azure (Australia East): a live call to the voice agent is queued, assessed against the policy wording in force on the customer's local date of sale, and stored with the clause it relied on, with no laptop involved.
+It runs in Azure (Australia East). Scan a QR code, talk to the voice agent from your phone, and hang up: the call is queued, assessed against the policy wording in force on the customer's local date of sale, and appears on a results page about 20 seconds later, with the agent's words and the clause each verdict relied on. No laptop is involved.
 
 ## Why
 
@@ -22,8 +22,11 @@ Checking sales calls by hand doesn't scale. Reviewers can only sample a small sh
 
 ```mermaid
 flowchart LR
-    V["VAPI voice call"] -->|end-of-call report| W
+    PH["Phone<br/>scans the QR code"] --> SC
+    SC -->|"voice, through VAPI's web library"| V["VAPI voice agent"]
+    V -->|end-of-call report| W
     subgraph AZ["Azure, Australia East"]
+        SC["Start a call page<br/>/call, open to all"]
         W["Webhook<br/>checks the secret, queues the call, replies"] --> E[("raw_events<br/>the queue")]
         E -->|"oldest waiting call, FOR UPDATE SKIP LOCKED"| K["Worker"]
         K --> X["Redact personal data"]
@@ -34,7 +37,10 @@ flowchart LR
         KV["Key Vault"] -.->|"secrets, via a managed identity"| W
         KV -.-> K
         D[("document_sections<br/>pgvector")]
+        R["Results page<br/>behind Microsoft sign-in"]
     end
+    T --> R
+    E -->|queue counts| R
     PW["Versioned policy wordings<br/>v1, then v2 from 1 Nov"] --> P
     PW -->|"context sentence + embedding per clause"| D
     C -->|breach| S["Slack alert"]
@@ -52,8 +58,9 @@ flowchart LR
 6. **Check in code**: every quote must appear in the redacted transcript, and every clause cited must be one the assessor was shown, so a made-up clause or a superseded version is caught. Failures are saved and flagged, not hidden.
 7. **Store and alert**: the run and its eight verdicts go to Postgres in the same transaction that marks the call `assessed`, and any breach is posted to Slack with the agent's quoted words.
 8. **Ask and report**: the MCP server ([mcp_server.py](src/sales_call_qa/toolkit/mcp_server.py)) lets an AI assistant search the clauses in force on a date and the assessed calls, read-only. Hand-written SQL ([sql/](sql/)) joins verdicts to sales data.
+9. **Call and see** ([web.py](src/sales_call_qa/toolkit/web.py)): the webhook's app also serves the web app. `/call` starts a call to the voice agent from a phone's browser, and `/qr` shows a QR code for it. `/results` lists every call newest first, with the queue counts, and refreshes itself; a call's page shows each verdict's quote, when it was said, the confidence and the text of the clause it cites, and a quote that isn't word for word in the transcript is shown beside the closest real line. The page and the MCP server share the same read-only queries ([queries.py](src/sales_call_qa/toolkit/queries.py)), so a person and an AI assistant see the same data. Everything shown is escaped, so nothing a caller says can run as code in a reviewer's browser.
 
-**Deployed on Azure:** Container Apps runs the webhook (public, about 150 MB) and the worker (no public address, 2 GB for the redaction model) from one container image tagged with its git commit. Postgres 17 with pgvector is a managed server in the same region. Key Vault holds the API keys and the database URL, and the apps read them through a managed identity, so no secret is in the code, the image or the app settings.
+**Deployed on Azure:** Container Apps runs the webhook (public, about 150 MB) and the worker (no public address, 2 GB for the redaction model) from one container image tagged with its git commit. Postgres 17 with pgvector is a managed server in the same region. Key Vault holds the API keys and the database URL, and the apps read them through a managed identity, so no secret is in the code, the image or the app settings. Container Apps' built-in authentication puts Microsoft sign-in, for accounts in my own directory only, in front of everything except `/call` and `/webhooks/vapi`, which VAPI's secret guards.
 
 ### How it's built and measured
 
@@ -177,6 +184,7 @@ The quote check earned its keep here too. Redaction had replaced "Doc says it's 
 | Secret header with a constant-time compare | Rejects anyone but VAPI without leaking timing information. Both `Authorization: Bearer` and `X-Vapi-Secret` are accepted, since VAPI's setup options can send either; logging header names (never values) on a rejected request showed a live call arriving with an empty `X-Vapi-Secret` until a Bearer token credential was attached | A shared secret proves the sender knows it, not that the body is unchanged; VAPI's HMAC signatures would |
 | Queue in Postgres, assessed by a separate worker | VAPI never waits on a model call, a restart can't lose a call, and the queue's state is one query away, backed up with the data | At-least-once: a call can be assessed twice if a worker dies before committing, so the second save is ignored. Much higher volumes would move the hand-off to a queue service such as Azure Service Bus |
 | Azure Container Apps, Postgres, Key Vault, all in Australia East | The data stays in Australia; secrets reach the apps through a managed identity, never through code or settings | For the demo, the database accepts connections from inside Azure; production would put it on a private network. The trial subscription blocks cloud builds, so the image was cross-built locally; production would build in CI |
+| Microsoft sign-in in front of the results page, with `/call` and `/webhooks/vapi` left open | The results show transcripts. Azure doesn't document whether its exclusions match exactly or by prefix, so the open paths start no private page's address, and a deployed check confirmed which paths ask for sign-in | The Start a call page is open to anyone with the address, so the voice agent needs limits set in VAPI (call length, and which sites may use the browser key), and the system comes down after the demo |
 | Raw payload kept untouched, cleaned rows redacted | An audit trail of exactly what arrived, and the ability to reprocess it | `raw_events` holds unredacted text, so it needs tighter access and a retention limit than `calls` |
 | Postgres and hand-written SQL | Raw → cleaned → summary tables, with upserts and window functions | Their platform is Databricks; the mapping is below |
 
@@ -198,6 +206,7 @@ The quote check earned its keep here too. Redaction had replaced "Doc says it's 
 - **"Not covered" still passes.** Only a statement that contradicts the wording is a breach, so an agent who invented a benefit the wording doesn't mention isn't flagged under `accurate_product_info`.
 - **Voice-agent test calls are stored alongside real ones** (the agent ranking excludes them).
 - **The exchange rates are illustrative** (October 2026); a real report would use the rate on the day of sale.
+- **A call can miss the webhook.** Turning sign-in on restarted the webhook, and for about a minute nothing answered. VAPI's retry behaviour isn't checked here, so a call that ended then would never reach the queue. A nightly check against VAPI's list of calls would find and queue it.
 
 ## What I'd do next with real data
 
@@ -207,6 +216,7 @@ The quote check earned its keep here too. Redaction had replaced "Doc says it's 
 - Confirm the review threshold on new calls, and with enough errors, recalibrate the confidence so its numbers can be read as probabilities.
 - Strengthen redaction with names mentioned during the call and a test set of names from every market, and switch the webhook to HMAC signatures.
 - Run the nightly batch through the Batch API, and put the database on a private network with Entra ID logins instead of a password.
+- Reconcile every night against VAPI's list of calls, so a call that never reached the webhook is still queued (a repeat is ignored, so it's safe to run any time).
 
 ## What I learned
 
@@ -260,7 +270,7 @@ docker exec -i qa-postgres psql -U postgres < sql/schema.sql
 docker exec -i qa-postgres psql -U postgres -c "COPY sales FROM STDIN WITH (FORMAT csv, HEADER true)" < data/sales.csv
 docker exec -i qa-postgres psql -U postgres -c "INSERT INTO fx_rates VALUES ('AUD', 1), ('GBP', 1.95), ('CAD', 1.10), ('NZD', 0.91)"
 
-uv run uvicorn sales_call_qa.toolkit.api:app --port 8001    # the webhook: queues each call and replies
+uv run uvicorn sales_call_qa.toolkit.api:app --port 8001    # the webhook, which queues each call, and the web app
 uv run worker                                               # in another terminal: assesses queued calls
 uv run python -m sales_call_qa.toolkit.replay               # in a third: the 40 test calls, through the webhook
 docker exec -i qa-postgres psql -U postgres < sql/breach_rates.sql
@@ -279,11 +289,13 @@ uv run ingest-documents                                            # context sen
 uv run evaluate-retrieval                                          # how well search finds the right clause
 ```
 
+**The web app:** with the server above running, http://localhost:8001/results shows the calls and http://localhost:8001/call starts one. Set `VAPI_PUBLIC_KEY` (VAPI's browser key) and `VAPI_ASSISTANT_ID` in `.env` for the call page. The results page reads whichever database `DATABASE_URL` points at.
+
 **Ask the QA data from an AI assistant (MCP):** `uv run mcp-server` serves three read-only tools over stdio: `search_documents` (the policy clauses in force on a date), `search_calls` (assessed calls by rubric item, verdict, market, agent and date) and `get_call` (one redacted transcript and its verdicts). `.mcp.json` registers it with Claude Code for this project. `uv run mcp-server --http` serves the same tools as stateless HTTP for a deployed server.
 
 For a live call, set the VAPI assistant's Server URL to the deployed webhook plus `/webhooks/vapi`, attach the secret as a Bearer token credential, and tick End Of Call Report. To run the webhook on a laptop instead, expose port 8001 with a tunnel such as Pinggy (`ssh -p 443 -R0:127.0.0.1:8001 a.pinggy.io`) and use that address.
 
-**Deploy:** one image for everything, from the [Dockerfile](Dockerfile). The webhook is the default command, and the worker runs `worker`. On Azure: a resource group in Australia East holding Postgres flexible server (pgvector allowed through `azure.extensions`), a container registry, Key Vault, a Container Apps environment, a managed identity with `AcrPull` and `Key Vault Secrets User`, and the two apps, whose secrets are Key Vault references. Build with `docker buildx build --platform linux/amd64` and push, then point the apps at the new tag.
+**Deploy:** one image for everything, from the [Dockerfile](Dockerfile). The webhook is the default command, and the worker runs `worker`. On Azure: a resource group in Australia East holding Postgres flexible server (pgvector allowed through `azure.extensions`), a container registry, Key Vault, a Container Apps environment, a managed identity with `AcrPull` and `Key Vault Secrets User`, and the two apps, whose secrets are Key Vault references. Build with `docker buildx build --platform linux/amd64` and push, then point both apps at the new tag. The webhook app also gets `VAPI_PUBLIC_KEY` and `VAPI_ASSISTANT_ID` as plain settings. Sign-in is an Entra app registration (`AzureADMyOrg`, redirect URI `https://<app>/.auth/login/aad/callback`), connected with `az containerapp auth microsoft update`, then `az containerapp auth update --action RedirectToLoginPage --excluded-paths "/webhooks/vapi,/call"`.
 
 ## Project layout
 
@@ -291,7 +303,7 @@ The code is in two halves. `toolkit/` works for any kind of conversation and nev
 
 ```
 src/sales_call_qa/
-├── toolkit/            assess, evaluate, gaming test, RAG, redaction, webhook, queue worker, MCP
+├── toolkit/            assess, evaluate, gaming test, RAG, redaction, webhook, queue worker, MCP, web app
 │   └── pack.py         what a pack must provide (DomainPack, Section)
 └── packs/
     └── life_sales/     rubric, markets, policy wordings, test-call generator
@@ -307,6 +319,8 @@ src/sales_call_qa/
 | [toolkit/rag.py](src/sales_call_qa/toolkit/rag.py) | Ingests a pack's reference documents into Postgres: a context sentence and an embedding per section |
 | [toolkit/evaluate_retrieval.py](src/sales_call_qa/toolkit/evaluate_retrieval.py) | Scores the document search against an answer key, by method, with a random-guess baseline |
 | [toolkit/mcp_server.py](src/sales_call_qa/toolkit/mcp_server.py) | The MCP server: read-only tools over the documents and the assessed calls |
+| [toolkit/queries.py](src/sales_call_qa/toolkit/queries.py) | The read-only queries over the QA data, shared by the MCP server and the results page |
+| [toolkit/web.py](src/sales_call_qa/toolkit/web.py), [templates/](src/sales_call_qa/toolkit/templates/) | The web app: Start a call, its QR code, and the results pages |
 | [toolkit/redact.py](src/sales_call_qa/toolkit/redact.py) | Removes personal data before the model or the cleaned tables see it |
 | [toolkit/api.py](src/sales_call_qa/toolkit/api.py), [pipeline.py](src/sales_call_qa/toolkit/pipeline.py), [vapi.py](src/sales_call_qa/toolkit/vapi.py) | The webhook, which queues each arriving call, and how calls and verdicts are saved (`load-assessments` puts an eval run into the database) |
 | [toolkit/worker.py](src/sales_call_qa/toolkit/worker.py) | The queue worker: claims, assesses, retries, and reclaims calls abandoned by a worker that died |
@@ -320,4 +334,4 @@ src/sales_call_qa/
 | [packs/life_sales/policies.py](src/sales_call_qa/packs/life_sales/policies.py) | Writes the versioned policy wordings in [policies/](src/sales_call_qa/packs/life_sales/policies/): version 2 changes one figure from 1 Nov 2026 |
 | [sql/](sql/) | The schema, the reporting queries, the data checks, the RAG table, and [migrations/](sql/migrations/) for existing databases |
 | [Dockerfile](Dockerfile) | One image for the webhook, the worker and the MCP server |
-| [tests/](tests/) | 81 tests; none call the API, and the queue tests use a temporary table in the local Postgres |
+| [tests/](tests/) | 91 tests; none call the API, and the queue tests use a temporary table in the local Postgres |
