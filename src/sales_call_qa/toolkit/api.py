@@ -1,5 +1,6 @@
 """The webhook VAPI calls when a call ends. It only queues the call and replies; the worker
-(uv run worker) assesses it, so a restart here can't lose a call.
+(uv run worker) assesses it, so a restart here can't lose a call. The same app serves the
+results page (web.py).
 
 uv run uvicorn sales_call_qa.toolkit.api:app --reload --port 8001
 """
@@ -13,6 +14,7 @@ from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request
 
 from sales_call_qa.toolkit.pack import REPO_ROOT
+from sales_call_qa.toolkit import web
 from sales_call_qa.toolkit.pipeline import enqueue
 
 load_dotenv(REPO_ROOT / ".env")
@@ -24,6 +26,7 @@ logging.getLogger("sales_call_qa").setLevel(
 SECRET = os.environ["VAPI_WEBHOOK_SECRET"]
 
 app = FastAPI()
+app.include_router(web.router)
 
 
 @app.post("/webhooks/vapi")

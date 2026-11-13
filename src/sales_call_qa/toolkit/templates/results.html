@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Call results{% endblock %}
+{% block content %}
+<h1>Call results</h1>
+<p class="muted">Every call, newest first. Updates every {{ refresh }} seconds.</p>
+
+<div class="tiles">
+  <div class="tile"><b>{{ counts.received }}</b><span class="muted">Waiting</span></div>
+  <div class="tile"><b>{{ counts.processing }}</b><span class="muted">Being assessed</span></div>
+  <div class="tile"><b>{{ counts.assessed }}</b><span class="muted">Assessed</span></div>
+  <div class="tile"><b>{{ counts.failed }}</b><span class="muted">Failed</span></div>
+</div>
+
+{% for c in calls %}
+{% set fails = c.breaches %}
+<a class="card" href="/results/{{ c.call_id | urlencode }}">
+  <div class="row spread">
+    <span>{{ c.arrived_at | when(c.market) }}{% if c.market %} · {{ c.market }}{% endif %}{% if c.agent_id %} · {{ c.agent_id }}{% endif %}</span>
+    {% if c.status == "received" %}<span class="badge wait">Waiting</span>
+    {% elif c.status == "processing" %}<span class="badge wait">Being assessed</span>
+    {% elif c.status == "failed" %}<span class="badge fail">Couldn't assess</span>
+    {% elif fails %}<span class="badge fail">{{ fails | length }} breach{{ "es" if fails | length > 1 }}</span>
+    {% else %}<span class="badge pass">No breaches</span>{% endif %}
+  </div>
+  {% if fails %}<div class="muted">{{ fails | map("label") | join(", ") }}</div>{% endif %}
+  {% if c.verdicts %}
+  <div class="dots" aria-hidden="true">
+    {% for item in criteria %}{% set v = c.verdicts.get(item) %}
+    <span class="dot {{ 'na' if v in (none, 'n/a') else v }}" title="{{ item | label }}: {{ v or 'not assessed' }}"></span>
+    {% endfor %}
+  </div>
+  {% endif %}
+  <div class="muted">{{ c.call_id }}</div>
+</a>
+{% else %}
+<p>No calls yet.</p>
+{% endfor %}
+{% endblock %}

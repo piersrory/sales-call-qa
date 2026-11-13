@@ -40,6 +40,7 @@ import psycopg
 from dotenv import load_dotenv
 
 from sales_call_qa.toolkit.pack import REPO_ROOT, Section, load_pack
+from sales_call_qa.toolkit.queries import database_url
 
 log = logging.getLogger(__name__)
 
@@ -55,11 +56,6 @@ the sentence only."""
 
 def embedding_model() -> str:
     return os.environ.get("EMBEDDING_MODEL", "text-embedding-3-small")
-
-
-def database_url() -> str:
-    # The local Docker database by default, as in pipeline.py
-    return os.environ.get("DATABASE_URL", "postgresql://postgres:postgres@localhost:5433/postgres")
 
 
 def section_text(section: Section) -> str:

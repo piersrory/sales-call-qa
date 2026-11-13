@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Call {{ call_id }}{% endblock %}
+{% block content %}
+<p><a href="/results">← All calls</a></p>
+<h1>Call {{ call_id }}</h1>
+
+{% if call %}
+<p class="muted">
+  Started {{ call.started_at | when(call.market) }} · date of sale {{ call.date_of_sale.strftime("%d %b %Y") }}
+  · {{ call.market }}{% if call.agent_id %} · agent {{ call.agent_id }}{% endif %}
+</p>
+{% endif %}
+
+{% if status in ("received", "processing") %}
+<div class="card"><span class="badge wait">{{ "Waiting" if status == "received" else "Being assessed" }}</span>
+  <span class="muted">This page updates itself until the verdicts are in.</span></div>
+{% elif status == "failed" %}
+<div class="card"><span class="badge fail">Couldn't assess</span>
+  <p class="muted">{{ error }}</p></div>
+{% endif %}
+
+{% for item in verdicts %}{% set v = item.v %}
+<div class="card">
+  <div class="row spread">
+    <h2>{{ v.criterion | label }}</h2>
+    <span class="row">
+      {% if v.confidence is not none %}<span class="muted">{{ v.confidence }}% sure</span>{% endif %}
+      <span class="badge {{ 'na' if v.verdict == 'n/a' else v.verdict }}">{{ v.verdict }}</span>
+    </span>
+  </div>
+  <div class="muted">{{ item.requirement }}</div>
+
+  {% if v.evidence %}
+  <blockquote>“{{ v.evidence }}”</blockquote>
+  <div class="muted">
+    {% if item.said_at %}Said at {{ item.said_at }} · {% endif %}
+    {% if v.evidence_found_in_transcript %}✓ found in the transcript
+    {% elif v.evidence_found_in_transcript is sameas false %}✗ not word for word in the transcript: check it against the closest line{% endif %}
+  </div>
+  {% if item.closest %}<blockquote class="muted">Closest line: {{ item.closest }}</blockquote>{% endif %}
+  {% endif %}
+
+  {% for r, section in item.clauses %}
+  <div class="clause">
+    <div class="row spread">
+      <b>{{ r }}{% if section %}: {{ section.number }}. {{ section.title }}{% endif %}</b>
+      {% if v.citation_in_force %}<span class="badge pass">In force on the date of sale</span>
+      {% elif v.citation_in_force is sameas false %}<span class="badge fail">Not a clause it was shown</span>{% endif %}
+    </div>
+    {% if section %}
+    <div class="muted">{{ section.document }}, version {{ section.version }}, in force from {{ section.effective_from.strftime("%d %b %Y") }}{% if section.effective_to %}, replaced on {{ section.effective_to.strftime("%d %b %Y") }}{% endif %}</div>
+    <p>{{ section.text }}</p>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% endfor %}
+
+{% if call %}
+<details class="card">
+  <summary>Transcript (redacted)</summary>
+  <pre>{{ call.transcript }}</pre>
+</details>
+{% endif %}
+{% endblock %}
