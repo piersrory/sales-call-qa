@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Scan to call{% endblock %}
+{% block head %}
+<style>
+  .qr { text-align: center; padding-top: 24px; }
+  .qr svg { width: min(80vw, 420px); height: auto; background: #fff; border-radius: 12px; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="qr">
+  <h1>Scan to talk to the sales agent</h1>
+  {{ svg | safe }}
+  <p class="muted">{{ url }}</p>
+</div>
+{% endblock %}

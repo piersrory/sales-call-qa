@@ -11,7 +11,10 @@
 </p>
 {% endif %}
 
-{% if status in ("received", "processing") %}
+{% if status == "not arrived" %}
+<div class="card"><span class="badge wait">Not arrived yet</span>
+  <span class="muted">VAPI sends the call a few seconds after hang-up. This page keeps checking.</span></div>
+{% elif status in ("received", "processing") %}
 <div class="card"><span class="badge wait">{{ "Waiting" if status == "received" else "Being assessed" }}</span>
   <span class="muted">This page updates itself until the verdicts are in.</span></div>
 {% elif status == "failed" %}

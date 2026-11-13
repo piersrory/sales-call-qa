@@ -27,7 +27,8 @@ def database_url() -> str:
 
 
 def read_only() -> psycopg.Connection:
-    conn = psycopg.connect(database_url())
+    # A firewall that drops the connection would otherwise leave a page loading for minutes
+    conn = psycopg.connect(database_url(), connect_timeout=5)
     conn.read_only = True  # Postgres refuses any write in this session
     return conn
 

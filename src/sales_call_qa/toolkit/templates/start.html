@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}Start a call{% endblock %}
+{% block head %}
+<style>
+  .hero { text-align: center; padding: 24px 0 8px; }
+  #call { width: 180px; height: 180px; border-radius: 50%; border: 0; cursor: pointer;
+          font: 600 1.15rem system-ui, sans-serif; color: #fff; background: var(--pass);
+          box-shadow: 0 6px 24px rgb(0 0 0 / 0.18); margin: 20px auto; display: block; }
+  #call.live { background: var(--fail); }
+  #call:disabled { opacity: 0.6; cursor: wait; }
+  #status { min-height: 3em; }
+  #captions { max-height: 40vh; overflow-y: auto; text-align: left; }
+  #captions p { margin: 6px 0; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="hero">
+  <h1>Talk to the sales agent</h1>
+  <p class="muted">You're the customer: the agent will try to sell you life cover. When you hang up,
+    an AI assessor checks the call against the compliance rules and cites the policy wording.</p>
+</div>
+
+{% if public_key and assistant_id %}
+<button id="call" type="button" disabled>Loading…</button>
+<p id="status" class="muted" style="text-align:center">Your browser will ask to use the microphone.</p>
+<div id="captions" class="card" hidden></div>
+<p id="result" style="text-align:center" hidden><a id="verdict" class="badge wait" href="/results">See the verdict →</a></p>
+<p class="muted" style="text-align:center">The call is recorded and transcribed. Please don't give real personal details.</p>
+
+<script type="module">
+  // The button stays disabled until VAPI's library has loaded, so a failure shows, not a dead button
+  const button = document.getElementById("call");
+  const status = document.getElementById("status");
+  let vapi;
+  try {
+    const sdk = await import({{ sdk | tojson }});
+    // jsDelivr wraps the package: the class is the default export's default
+    const Vapi = sdk.default?.default ?? sdk.default;
+    vapi = new Vapi({{ public_key | tojson }});
+  } catch (error) {
+    status.textContent = "The call service didn't load. Check the connection, then reload the page.";
+    console.error(error);
+    throw error;
+  }
+  button.disabled = false;
+  button.textContent = "Start a call";
+  const captions = document.getElementById("captions");
+  const result = document.getElementById("result");
+  let live = false;
+  let callId = null;
+
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    if (live) {
+      await vapi.stop();
+      return;
+    }
+    status.textContent = "Connecting…";
+    captions.replaceChildren();
+    result.hidden = true;
+    try {
+      const call = await vapi.start({{ assistant_id | tojson }});
+      callId = call?.id ?? null;
+    } catch (error) {
+      status.textContent = "Couldn't start the call. Check the microphone is allowed, then try again.";
+      button.disabled = false;
+      console.error(error);
+    }
+  });
+
+  vapi.on("call-start", () => {
+    live = true;
+    button.disabled = false;
+    button.textContent = "Hang up";
+    button.classList.add("live");
+    status.textContent = "You're through. Say hello.";
+    captions.hidden = false;
+  });
+
+  vapi.on("call-end", () => {
+    live = false;
+    button.disabled = false;
+    button.textContent = "Start a call";
+    button.classList.remove("live");
+    status.textContent = "Call ended. The verdict is usually ready about 20 seconds after hang-up.";
+    if (callId) {
+      document.getElementById("verdict").href = "/results/" + encodeURIComponent(callId);
+      result.hidden = false;
+    }
+  });
+
+  // Live captions. textContent, never innerHTML: what's said is shown as words, not run as code
+  vapi.on("message", (message) => {
+    if (message.type !== "transcript" || message.transcriptType !== "final") return;
+    const line = document.createElement("p");
+    line.textContent = (message.role === "assistant" ? "Agent: " : "You: ") + message.transcript;
+    captions.append(line);
+    captions.scrollTop = captions.scrollHeight;
+  });
+
+  vapi.on("error", (error) => {
+    status.textContent = "Something went wrong with the call. Please try again.";
+    console.error(error);
+  });
+</script>
+{% else %}
+<div class="card">Not set up yet: set VAPI_PUBLIC_KEY and VAPI_ASSISTANT_ID.</div>
+{% endif %}
+{% endblock %}

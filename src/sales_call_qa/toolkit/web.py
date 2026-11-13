@@ -1,6 +1,8 @@
-"""The results page: every call newest first, where it is in the queue and its verdicts, and
-each call's evidence. Served by the webhook's app (api.py).
+"""The web app, served by the webhook's app (api.py): a page to call the voice agent, and the
+results page, with every call, where it is in the queue, its verdicts and their evidence.
 
+    /                   "Start a call": talk to the voice agent from a phone's browser
+    /qr                 a QR code for that page, to show on a screen
     /results            the calls, with the queue counts; refreshes itself
     /results/{call_id}  one call: each verdict's quote, confidence and the clause it cites
 
@@ -11,14 +13,16 @@ Jinja2 escapes everything it shows. Transcripts are untrusted text, so whatever 
 appears as words and never runs as code in the reviewer's browser.
 """
 
+import os
 from datetime import datetime
 from difflib import SequenceMatcher
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
+import segno
 
 from sales_call_qa.toolkit import queries
 from sales_call_qa.toolkit.assess import cited_refs
@@ -26,6 +30,8 @@ from sales_call_qa.toolkit.queries import PACK
 from sales_call_qa.toolkit.references import ref
 
 REFRESH_SECONDS = 5  # a verdict appears within this long of being saved
+# VAPI's browser library, at an exact version so code we haven't seen can't arrive unannounced
+VAPI_SDK = "https://cdn.jsdelivr.net/npm/@vapi-ai/web@3.1.0/+esm"
 CRITERIA = {c.id: c for c in PACK.criteria}
 SECTIONS = {ref(s): s for s in PACK.documents()}  # AU-v2-5 -> the clause, to show its text
 
@@ -58,8 +64,34 @@ def said_at(transcript: str, quote: str | None) -> tuple[str | None, str | None]
     return line[1 : line.index("]")], line
 
 
+def public_url(request: Request, page: str) -> str:
+    """A page's address as a phone would reach it. On Azure, HTTPS ends at the ingress, which
+    passes the original scheme in X-Forwarded-Proto, so the app itself sees plain http."""
+    url = request.url_for(page)
+    return str(url.replace(scheme=request.headers.get("x-forwarded-proto", url.scheme)))
+
+
 templates.env.filters["label"] = label
 templates.env.filters["when"] = when
+
+
+@router.get("/", response_class=HTMLResponse)
+def start_page(request: Request):
+    # The public key is VAPI's browser key, made to be seen: it can start calls to the
+    # assistants it's allowed, nothing else. Limits on misuse are set in VAPI's dashboard
+    return templates.TemplateResponse(
+        request,
+        "start.html",
+        {"sdk": VAPI_SDK, "public_key": os.environ.get("VAPI_PUBLIC_KEY", ""),
+         "assistant_id": os.environ.get("VAPI_ASSISTANT_ID", "")},
+    )
+
+
+@router.get("/qr", response_class=HTMLResponse)
+def qr_page(request: Request):
+    url = public_url(request, "start_page")
+    svg = segno.make(url, error="m").svg_inline(scale=10, border=2)  # made here, from our own URL
+    return templates.TemplateResponse(request, "qr.html", {"url": url, "svg": svg})
 
 
 @router.get("/results", response_class=HTMLResponse)
@@ -76,9 +108,11 @@ def results(request: Request):
 def call_page(request: Request, call_id: str):
     call = queries.get_call(call_id)
     queued = queries.queue_status(call_id)
-    if call is None and queued is None:
-        raise HTTPException(status_code=404)
-    status, error = queued or ("assessed", None)
+    if queued is None:
+        # Loaded straight into the database if there's a call; otherwise not here yet (the
+        # page after hang-up opens a few seconds before VAPI's report arrives)
+        queued = ("assessed", None) if call else ("not arrived", None)
+    status, error = queued
 
     verdicts = []
     if call is not None:
@@ -99,5 +133,5 @@ def call_page(request: Request, call_id: str):
         "call.html",
         {"call": call, "call_id": call_id, "status": status, "error": error, "verdicts": verdicts,
          # Keep refreshing until the verdicts are in
-         "refresh": REFRESH_SECONDS if status in ("received", "processing") else None},
+         "refresh": REFRESH_SECONDS if status in ("not arrived", "received", "processing") else None},
     )
