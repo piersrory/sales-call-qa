@@ -277,7 +277,8 @@ async def assess(
     if response is None:
         return None
     verdicts = verify_evidence(response.parsed_output, turns, sections)
-    unverified = [v.criterion for v in verdicts if not v.evidence_verified]
+    # False, not None: None means there was nothing to check (an n/a with no quote)
+    unverified = [v.criterion for v in verdicts if v.evidence_verified is False]
     if unverified:
         log.warning(
             "%s: evidence not found in the transcript for %s", call.call_id, unverified
