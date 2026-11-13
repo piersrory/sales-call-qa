@@ -1,10 +1,14 @@
 """The web app, served by the webhook's app (api.py): a page to call the voice agent, and the
 results page, with every call, where it is in the queue, its verdicts and their evidence.
 
-    /                   "Start a call": talk to the voice agent from a phone's browser
+    /call               "Start a call": talk to the voice agent from a phone's browser
     /qr                 a QR code for that page, to show on a screen
     /results            the calls, with the queue counts; refreshes itself
     /results/{call_id}  one call: each verdict's quote, confidence and the clause it cites
+
+On Azure, Microsoft sign-in guards everything except /call and /webhooks/vapi (VAPI's
+secret guards that). Neither is the start of a private page's address, so the exclusion is
+safe whether Azure matches paths exactly or by prefix.
 
 It reads through queries.py, the same read-only queries as the MCP server, so a person and an
 AI assistant see the same data.
@@ -20,7 +24,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 import segno
 
@@ -75,7 +79,12 @@ templates.env.filters["label"] = label
 templates.env.filters["when"] = when
 
 
-@router.get("/", response_class=HTMLResponse)
+@router.get("/")
+def home():
+    return RedirectResponse("/results")
+
+
+@router.get("/call", response_class=HTMLResponse)
 def start_page(request: Request):
     # The public key is VAPI's browser key, made to be seen: it can start calls to the
     # assistants it's allowed, nothing else. Limits on misuse are set in VAPI's dashboard
