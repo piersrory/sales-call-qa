@@ -88,5 +88,6 @@ class AssessmentRecord(BaseModel):
     prompt_version: str
     input_tokens: int
     output_tokens: int
+    cost: float | None = None  # USD, when the provider reports it; otherwise priced from tokens
     seconds: float
     verdicts: list[CheckedVerdict]  # one per rubric criterion, in rubric order

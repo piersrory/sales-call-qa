@@ -5,9 +5,11 @@ import re
 import time
 
 import anthropic
+import openai
 import pydantic
 from dotenv import load_dotenv
 
+from sales_call_qa.toolkit import openrouter
 from sales_call_qa.toolkit.models import DEFAULT_MODEL, MAX_ATTEMPTS, fallback_options
 from sales_call_qa.toolkit.pack import REPO_ROOT, load_pack
 from sales_call_qa.toolkit.pack import Section
@@ -172,26 +174,30 @@ async def assess_call(
     client: anthropic.AsyncAnthropic, call: Call, turns: list[Turn], model: str,
     sections: list[Section],
 ):
-    """Ask Claude to assess one call. Returns None if it can't produce an assessment."""
+    """Ask the model to assess one call: Claude through Anthropic, or a vendor/model name
+    through OpenRouter. Returns None if it can't produce an assessment."""
     # Built once, outside the retry loop: it's the same every attempt
     prompt = build_prompt(call, turns, sections)
     for attempt in range(1, MAX_ATTEMPTS + 1):
         try:
-            response = await client.beta.messages.parse(
-                model=model,
-                max_tokens=8000,
-                system=system_prompt(),
-                messages=[{"role": "user", "content": prompt}],
-                output_format=Assessment,
-                output_config={"effort": "medium"},
-                **fallback_options(model),
-            )
+            if openrouter.is_openrouter(model):
+                response = await openrouter.parse(model, system_prompt(), prompt, Assessment, max_tokens=8000)
+            else:
+                response = await client.beta.messages.parse(
+                    model=model,
+                    max_tokens=8000,
+                    system=system_prompt(),
+                    messages=[{"role": "user", "content": prompt}],
+                    output_format=Assessment,
+                    output_config={"effort": "medium"},
+                    **fallback_options(model),
+                )
         except pydantic.ValidationError:
             log.warning(
                 "%s: attempt %d returned cut-off JSON, retrying", call.call_id, attempt
             )
             continue
-        except anthropic.APIStatusError as e:
+        except (anthropic.APIStatusError, openai.APIStatusError) as e:
             if e.status_code != 429 and e.status_code < 500:
                 raise  # a bad request or key won't fix itself, so stop the whole run
             log.warning(
@@ -200,7 +206,7 @@ async def assess_call(
                 e.status_code,
             )
             return None
-        except anthropic.APIConnectionError:
+        except (anthropic.APIConnectionError, openai.APIConnectionError):
             log.warning(
                 "%s: network error after the SDK's retries, skipping", call.call_id
             )
@@ -208,7 +214,7 @@ async def assess_call(
 
         if response.stop_reason == "refusal":
             log.warning(
-                "%s: Claude declined to assess this call, skipping", call.call_id
+                "%s: the model declined to assess this call, skipping", call.call_id
             )
             return None
         assessment = response.parsed_output
@@ -285,6 +291,7 @@ async def assess(
         prompt_version=PACK.prompt_version,
         input_tokens=response.usage.input_tokens,
         output_tokens=response.usage.output_tokens,
+        cost=getattr(response.usage, "cost", None),  # set when the provider reports it (OpenRouter)
         seconds=round(seconds, 1),
         verdicts=with_market_rows(call, verdicts),
     )

@@ -26,6 +26,9 @@ PRICES = {
     "claude-sonnet-5-5": (2.00, 10.00),
     "claude-opus-5-5": (4.00, 20.00),
     "claude-fable-5-2": (8.00, 40.00),  # launched 9 Nov 2026 (Claude Platform release notes)
+    # Challengers through OpenRouter. None: no fixed price (a router's depends on the model it
+    # picks), so each call's cost is the one OpenRouter reported
+    "typesafe/jev-router": None,
 }
 CHEAP, STRONG = "claude-haiku-5-5", "claude-sonnet-5-5"
 
@@ -47,6 +50,10 @@ def load_run(model: str, version: str) -> dict[str, AssessmentRecord]:
 
 
 def cost(record: AssessmentRecord, model: str) -> float:
+    if record.cost is not None:  # what the provider charged
+        return record.cost
+    if PRICES[model] is None:
+        raise ValueError(f"{record.call_id}: {model} has no fixed price and no reported cost")
     input_price, output_price = PRICES[model]
     return (
         record.input_tokens * input_price + record.output_tokens * output_price
