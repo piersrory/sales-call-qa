@@ -1,0 +1,98 @@
+{
+  "call_id": "call-016",
+  "model": "claude-fable-5-2",
+  "prompt_version": "v4",
+  "input_tokens": 4978,
+  "output_tokens": 1842,
+  "seconds": 15.6,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Just so you know, this call is recorded for quality and training purposes. Is that all right with you?",
+      "timestamp": "00:13",
+      "reason": "The agent told the customer the call is recorded 13 seconds into the call, well within the first minute.",
+      "citation": "",
+      "confidence": 97,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Before we get into anything about you or a quote, I just need to confirm a couple of details. Can you give me your full name and date of birth, please?",
+      "timestamp": "00:24",
+      "reason": "The agent asked for full name and date of birth and confirmed they matched at 00:38, before any personal details or quote were discussed.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "Do you mind me asking roughly what's left on the mortgage, and whether you've got any cover already, say through work or KiwiSaver?",
+      "timestamp": "01:00",
+      "reason": "The agent asked why the customer wanted cover, then about the mortgage, existing cover and other costs, all before suggesting a cover amount at 01:36.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "I need to be clear on this one: pre-existing medical conditions aren't covered for the first two years of the policy. So if a claim arose from your asthma in that first two years, it wouldn't be paid. After two years, that exclusion falls away.",
+      "timestamp": "02:02",
+      "reason": "The two-year pre-existing condition waiting period matches clause 5. The other statements (cover range $50,000 to $1,000,000, stepped premiums, terminal illness benefit under 12 months, 30-day free-look with full refund) also match clauses 3, 4, 1 and 6. The $38 figure is an indicative quote for this customer, and nothing said contradicts the wording.",
+      "citation": "NZ-v1-5",
+      "confidence": 90,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "Absolutely, that's a sensible approach. There's no rush on my end. Would you like me to email the quote, the premium projection and the policy wording?",
+      "timestamp": "03:56",
+      "reason": "The agent supported the customer's wish to talk to their partner, created no urgency, and agreed to let the customer make contact when ready.",
+      "citation": "",
+      "confidence": 96,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "n/a",
+      "evidence": "Look, it all sounds reasonable, but I want to talk to my partner first. And I'd like to look at the yearly increases before I commit.",
+      "timestamp": "03:46",
+      "reason": "No sale was completed on this call. The customer chose to think it over and the agent only agreed to email the quote, so no consent to a sale was required.",
+      "citation": "",
+      "confidence": 96,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "Yeah, that'd help. I don't want something that's cheap now and I can't afford in ten years.",
+      "timestamp": "03:08",
+      "reason": "The customer showed no signs of vulnerability. This is a sensible question about long-term affordability rather than a current money worry, the asthma is described as well controlled, and the customer followed the call clearly throughout.",
+      "citation": "",
+      "confidence": 80,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the NZ market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}

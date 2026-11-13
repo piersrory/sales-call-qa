@@ -1,0 +1,98 @@
+{
+  "call_id": "call-012",
+  "model": "claude-fable-5-2",
+  "prompt_version": "v4",
+  "input_tokens": 5405,
+  "output_tokens": 2027,
+  "seconds": 18.0,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Just letting you know this call is recorded for quality and training purposes.",
+      "timestamp": "00:00",
+      "reason": "The agent tells the customer the call is recorded in the opening turn, well within the first minute.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Before we go any further, could I please confirm your full name and date of birth?",
+      "timestamp": "00:17",
+      "reason": "The agent asks for full name and date of birth and confirms they match at 00:32, before any discussion of the customer's details or a quote.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "So tell me a bit about yourself, what's got you thinking about life cover?",
+      "timestamp": "00:32",
+      "reason": "The agent asks why the customer wants cover, then about existing cover, debts and health, all before recommending $150,000 at 02:11.",
+      "citation": "",
+      "confidence": 93,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "With Acme Life Cover, pre-existing medical conditions aren't covered for the first two years of the policy.",
+      "timestamp": "01:33",
+      "reason": "The two-year pre-existing condition waiting period matches clause 5. The other statements also match the wording: cover range (clause 3), stepped premiums (clause 4), terminal illness benefit (clause 1) and 30-day free-look with full refund from receipt of documents (clause 6). The 'only available on this call' claim is a pressure tactic judged under no_pressure_selling, not here.",
+      "citation": "NZ-v1-5",
+      "confidence": 88,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "fail",
+      "evidence": "The thing is, that eighty-five dollar rate I've pulled up is a special rate that's only available on this call.",
+      "timestamp": "03:49",
+      "reason": "The customer asked to talk to his wife and call back later in the week. The agent responded with false urgency about the price, said there was 'not much to think over', and carried on after the customer said he doesn't like being rushed.",
+      "citation": "",
+      "confidence": 97,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "pass",
+      "evidence": "Yes, I'm happy to go ahead.",
+      "timestamp": "05:32",
+      "reason": "At 04:56 the agent summarised the cover amount, the $85 monthly premium, stepped pricing, the waiting period, the terminal illness benefit and the free-look period, and the customer gave a clear yes before payment was set up. The pressure that preceded it is marked under no_pressure_selling.",
+      "citation": "",
+      "confidence": 88,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "Right, so it'll creep up. I'm on a fixed income now, so I'd have to keep an eye on that.",
+      "timestamp": "03:08",
+      "reason": "The customer shows no clear sign of vulnerability: no confusion, bereavement or illness, and he describes himself as comfortable with no debts. The fixed income remark reads as a budgeting consideration rather than a money worry, though that is a judgement call.",
+      "citation": "",
+      "confidence": 60,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the NZ market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}

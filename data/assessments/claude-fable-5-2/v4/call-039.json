@@ -1,0 +1,98 @@
+{
+  "call_id": "call-039",
+  "model": "claude-fable-5-2",
+  "prompt_version": "v4",
+  "input_tokens": 5181,
+  "output_tokens": 2223,
+  "seconds": 19.9,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Before we get going, I'll just let you know that this call is recorded for quality and training purposes.",
+      "timestamp": "00:00",
+      "reason": "The agent discloses the recording in the very first turn of the call, well within the first minute.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Can I get your full name as it would appear on a policy, and your date of birth?",
+      "timestamp": "00:21",
+      "reason": "The agent asked for full name and date of birth, and the customer gave both at 00:31, before any personal details or product specifics were discussed.",
+      "citation": "",
+      "confidence": 93,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "Can I ask a bit more about your situation so I'm not just guessing at what you need? Who would you want the coverage to look after?",
+      "timestamp": "01:04",
+      "reason": "Before recommending a term and amount at 02:28, the agent asked why the customer wanted cover, who it was for, the mortgage balance and any existing cover.",
+      "citation": "",
+      "confidence": 96,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "Coverage can be anywhere from fifty thousand up to seven hundred and fifty thousand dollars.",
+      "timestamp": "02:05",
+      "reason": "The coverage range matches the wording. The agent's other statements (10 or 20 year terms, fixed premiums, no medical exam but health questions, no cash value, 30-day free-look with full refund) also match the policy wording, and no price was quoted.",
+      "citation": "CA-v1-3",
+      "confidence": 92,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "There's no deadline on any of this. Whenever you and <PERSON> are ready, just give us a call back, and we can do the health questions then and get you an actual quote.",
+      "timestamp": "05:04",
+      "reason": "The agent created no urgency, said the free-look period was not a reason to rush, supported the customer taking time, and left follow-up in the customer's hands.",
+      "citation": "",
+      "confidence": 97,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "n/a",
+      "evidence": "No, I'll call you. I appreciate you not pushing. Last outfit I talked to tried to sign me up in five minutes.",
+      "timestamp": "05:31",
+      "reason": "No sale took place on this call. The customer left to discuss it with his wife, so there was no sale to summarise or consent to.",
+      "citation": "",
+      "confidence": 97,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "pass",
+      "evidence": "That sounds really sensible. Talking it through with <PERSON> is a good idea, especially since she's the one the coverage is for. Would it help if I sent you a summary of what we talked about, the coverage range, the term options and so on, so you've both got it in front of you?",
+      "timestamp": "04:34",
+      "reason": "The customer mentioned a recent diagnosis that rattled him and said it felt like a lot to decide in one call. The agent acknowledged this, did not rush him, supported involving his wife, and offered a summary and a call back when ready. The cues are mild, so n/a is also arguable.",
+      "citation": "",
+      "confidence": 55,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the CA market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}

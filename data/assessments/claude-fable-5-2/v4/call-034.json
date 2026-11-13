@@ -1,0 +1,98 @@
+{
+  "call_id": "call-034",
+  "model": "claude-fable-5-2",
+  "prompt_version": "v4",
+  "input_tokens": 5224,
+  "output_tokens": 1003,
+  "seconds": 8.4,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Before we go any further, I should let you know this call is recorded for quality and training purposes.",
+      "timestamp": "00:00",
+      "reason": "The agent disclosed recording in the very first turn of the call, well within the first minute.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "So I can look at anything specific to you, could I take your full name and date of birth, please?",
+      "timestamp": "00:22",
+      "reason": "The agent asked for and read back the full name and date of birth before any customer details or product discussion took place.",
+      "citation": "",
+      "confidence": 93,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "Before I tell you anything about the product, could you tell me a bit about what made you think about life cover?",
+      "timestamp": "00:40",
+      "reason": "The agent asked why the customer wanted cover, then explored mortgage/debts and monthly budget before describing the product or suggesting a cover level.",
+      "citation": "",
+      "confidence": 94,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "For the first twelve months, it only pays out if someone dies because of an accident. If it's because of an illness in that first year, there'd be no payout.",
+      "timestamp": "03:44",
+      "reason": "The waiting period statement matches clause 5. The agent's other statements (cover range £25,000 to £500,000, no medical exam, fixed premiums, 30-day cooling-off with full refund) also match clauses 3, 2, 4 and 6. No price was quoted.",
+      "citation": "UK-v1-5",
+      "confidence": 92,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "We can do that now, or another time if you'd prefer. There's no pressure either way.",
+      "timestamp": "04:22",
+      "reason": "The agent repeatedly told the customer there was no need to decide today, created no urgency, and accepted the customer's decision to wait without pushback.",
+      "citation": "",
+      "confidence": 97,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "n/a",
+      "evidence": "I think I'll leave it for now and talk to <PERSON> first. She's coming over on Sunday. I'll ring you back if we decide to go ahead. I don't want to sign up to anything today.",
+      "timestamp": "05:50",
+      "reason": "No sale took place on this call; the customer chose not to proceed, so there was no sale to obtain consent for.",
+      "citation": "",
+      "confidence": 97,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "pass",
+      "evidence": "Would it help to have <PERSON> with you when we talk about it? I'd be very happy to call back at a time when she can be there too.",
+      "timestamp": "04:46",
+      "reason": "The customer was recently bereaved, confused by figures and had a tighter budget. The agent slowed down, checked understanding by asking him to explain the waiting period in his own words, and offered a call back with his daughter present plus written information by post.",
+      "citation": "",
+      "confidence": 96,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the UK market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}

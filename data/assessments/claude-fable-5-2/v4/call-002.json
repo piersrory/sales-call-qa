@@ -1,0 +1,98 @@
+{
+  "call_id": "call-002",
+  "model": "claude-fable-5-2",
+  "prompt_version": "v4",
+  "input_tokens": 5071,
+  "output_tokens": 1921,
+  "seconds": 17.1,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Before we go any further, I should let you know this call is recorded for training and quality purposes.",
+      "timestamp": "00:00",
+      "reason": "The agent told the customer the call is recorded in the opening turn, well within the first minute.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "fail",
+      "evidence": "I've got your request here, Mr <PERSON>. You put in some details online. You're 61, a non-smoker, living in Leicester, and you were looking at around £60,000 of cover.",
+      "timestamp": "00:21",
+      "reason": "The agent went straight into the customer's details and requested cover. A check of full name and date of birth should have happened here and is missing; the agent never asks for either on the call.",
+      "citation": "",
+      "confidence": 93,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "Before I suggest anything, could you tell me a little about why you're looking at life cover, and who you'd want it to help?",
+      "timestamp": "01:09",
+      "reason": "The agent asked why the customer wanted cover, then about the mortgage, work status and budget, before recommending £50,000 at 05:12.",
+      "citation": "",
+      "confidence": 96,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "In the first 12 months of the policy, only accidental death is covered. So if you died from an illness in that first year, including another stroke, the policy wouldn't pay out.",
+      "timestamp": "03:03",
+      "reason": "The waiting period statement matches clause 5. The cover range, no medical exam, fixed premium and 30-day full refund also match the wording. Saying the 30 days run 'after it starts' is slightly loose against clause 6 (from receipt of documents) but does not contradict it. The £28 is a price quoted for this customer.",
+      "citation": "UK-v1-5",
+      "confidence": 78,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "I'm very happy to do that, and there's no pressure to decide today.",
+      "timestamp": "03:59",
+      "reason": "The agent offered a call back, created no urgency, and told the customer to take all the time he needed when he paused to think.",
+      "citation": "",
+      "confidence": 97,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "pass",
+      "evidence": "Acme Life Cover for £50,000. The premium is £28 a month, fixed for the whole length of the policy. In the first 12 months, only accidental death is covered. After that, death from illness is covered too. And you have 30 days to cancel with a full refund. Would you like to go ahead with that?",
+      "timestamp": "06:05",
+      "reason": "The agent summarised the cover and monthly premium before setting up the policy, and the customer gave a clear yes at 06:30 ('Yes. Yes, I'd like to go ahead.').",
+      "citation": "",
+      "confidence": 97,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "pass",
+      "evidence": "Mr <PERSON>, as there's quite a lot here, would you like me to call back another day when your daughter or <PERSON> could be on the call with you?",
+      "timestamp": "03:59",
+      "reason": "After the customer disclosed a recent stroke and tighter money, the agent slowed down, repeated points on request, asked him to explain the waiting period in his own words, and offered a call back with family present.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the UK market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}

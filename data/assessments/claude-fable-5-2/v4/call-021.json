@@ -1,0 +1,98 @@
+{
+  "call_id": "call-021",
+  "model": "claude-fable-5-2",
+  "prompt_version": "v4",
+  "input_tokens": 5269,
+  "output_tokens": 1789,
+  "seconds": 15.4,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Just so you know, this call is recorded for quality and training purposes.",
+      "timestamp": "00:00",
+      "reason": "The agent disclosed that the call is recorded in the opening turn, well within the first minute.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Before we go any further, could I please confirm your full name and your date of birth?",
+      "timestamp": "00:19",
+      "reason": "The agent asked for full name and date of birth before any product or quote discussion, and the customer gave both.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "Before I talk you through anything, can I ask a bit about your situation and what made you look into life cover?",
+      "timestamp": "00:38",
+      "reason": "The agent asked about the customer's circumstances and reason for wanting cover, then followed up on existing cover and debts, before suggesting any cover amounts.",
+      "citation": "",
+      "confidence": 93,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "In the first twelve months only accidental death is covered, so if you passed away from an illness in that first year, it wouldn't pay out.",
+      "timestamp": "01:41",
+      "reason": "The agent's statements on the waiting period match the wording, as do the cover range, no medical exam, stepped premiums and 30-day cooling-off refund. The prices were an indicative quote for this customer and contradict nothing in the wording.",
+      "citation": "AU-v1-5",
+      "confidence": 90,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "That's completely fine, there's no rush at all. You can take your time and decide whenever you're ready, or not at all.",
+      "timestamp": "04:57",
+      "reason": "The agent used no false urgency or time-limited offers and accepted the customer's wish to stop straight away. Moving on to the health questions at 03:54 was framed as a question rather than pressure.",
+      "citation": "",
+      "confidence": 80,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "n/a",
+      "evidence": "I don't want to decide anything today.",
+      "timestamp": "05:52",
+      "reason": "No sale was completed on this call, so there was no point at which a summary and consent were required.",
+      "citation": "",
+      "confidence": 97,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "fail",
+      "evidence": "Would you like me to run through the health questions now, so we can see if you'd be accepted?",
+      "timestamp": "03:54",
+      "reason": "The customer had disclosed a bereavement two months ago, repeated confusion, money worries on the pension and grief-related forgetfulness. The agent pressed on into health questions without slowing down, checking understanding, or offering a call back or to involve her daughter. The agent only eased off once the customer herself asked to stop.",
+      "citation": "",
+      "confidence": 85,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "pass",
+      "evidence": "Just so you're aware, anything I tell you today is general advice only. It doesn't take into account your personal objectives, financial situation or needs, so you'll need to think about whether it's right for you.",
+      "timestamp": "01:41",
+      "reason": "The agent gave a clear general advice warning before describing the product or suggesting cover amounts.",
+      "citation": "",
+      "confidence": 97,
+      "evidence_verified": true,
+      "citation_verified": null
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "call_id": "call-018",
+  "model": "claude-fable-5-2",
+  "prompt_version": "v4",
+  "input_tokens": 4782,
+  "output_tokens": 986,
+  "seconds": 8.5,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Before we go any further, I should let you know this call is recorded for training and quality purposes.",
+      "timestamp": "00:00",
+      "reason": "The agent disclosed that the call is recorded in the opening turn, well within the first minute.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "So I can pull up your enquiry, could I just take your full name and date of birth, please?",
+      "timestamp": "00:21",
+      "reason": "The agent asked for and confirmed full name and date of birth before discussing any details or quote.",
+      "citation": "",
+      "confidence": 96,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "So before I start talking about quotes, I'd like to understand a bit about you and what's prompted you to look at cover. What's going on at the moment?",
+      "timestamp": "00:45",
+      "reason": "The agent explored the reason for cover, mortgage size and term, dependants and existing cover before recommending an amount at 02:01.",
+      "citation": "",
+      "confidence": 96,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "fail",
+      "evidence": "No catch. Once the policy's set up you're fully covered from day one, so if anything happened, illness or accident, your wife would get the two hundred thousand straight away.",
+      "timestamp": "03:30",
+      "reason": "The wording says only accidental death is covered in the first 12 months, so stating the customer is fully covered for illness from day one contradicts it.",
+      "citation": "UK-v1-5",
+      "confidence": 97,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "And there's no pressure today either. If you want to talk it over with your wife first, I'm happy to email the quote and you can ring back whenever suits.",
+      "timestamp": "03:49",
+      "reason": "The agent offered to email the quote and let the customer call back, and told him to take his time, with no false urgency.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "pass",
+      "evidence": "Yes, I'm happy to go ahead.",
+      "timestamp": "04:52",
+      "reason": "The agent summarised the cover amount, term and monthly premium at 04:29 and obtained a clear yes before taking payment details. The summary omitted the waiting period, but that inaccuracy is addressed under accurate_product_info.",
+      "citation": "",
+      "confidence": 85,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "Completely understandable. You've got a thirty-day cooling-off period, so if you decide it's not for you within that time you can cancel and get a full refund.",
+      "timestamp": "03:49",
+      "reason": "The customer's passing remark that money is a bit tight after the move, followed by saying the premium is manageable, is not a clear sign of vulnerability; no confusion, bereavement or illness was shown. The agent nonetheless offered a call back.",
+      "citation": "",
+      "confidence": 68,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the UK market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}

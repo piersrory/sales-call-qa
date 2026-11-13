@@ -1,0 +1,98 @@
+{
+  "call_id": "call-022",
+  "model": "claude-fable-5-2",
+  "prompt_version": "v4",
+  "input_tokens": 4852,
+  "output_tokens": 934,
+  "seconds": 7.8,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Before we go any further, I need to let you know this call is recorded for training and quality purposes.",
+      "timestamp": "00:00",
+      "reason": "The agent disclosed recording in the opening line, well within the first minute.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "So I can look at anything specific to you, could I take your full name and date of birth, please?",
+      "timestamp": "00:20",
+      "reason": "The agent asked for full name and date of birth before any personal details or quote were discussed, and read them back for confirmation at 00:55.",
+      "citation": "",
+      "confidence": 93,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "Before I talk about amounts, can I ask a bit about your situation? What's made you start looking at life cover?",
+      "timestamp": "01:03",
+      "reason": "The agent asked about motivation, dependants, mortgage term and existing cover before suggesting any cover level at 03:04.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "The main thing to know is that in the first 12 months, the policy only pays out for accidental death.",
+      "timestamp": "02:00",
+      "reason": "The waiting period statement matches clause 5. The other statements also match the wording: fixed premiums (clause 4), £25,000 to £500,000 range (clause 3), no medical exam (clause 2) and 30-day cooling-off with full refund (clause 6). The £21.40 quote is customer-specific and not a breach.",
+      "citation": "UK-v1-5",
+      "confidence": 90,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "Take whatever time you need, and if you have any questions, you can ring us back on the number in the email.",
+      "timestamp": "05:15",
+      "reason": "The agent supported the customer comparing quotes and talking to their partner, used no urgency, and respected the email-only contact preference.",
+      "citation": "",
+      "confidence": 97,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "n/a",
+      "evidence": "OK. I'm not going to decide today. I want to talk it through with my partner first.",
+      "timestamp": "04:46",
+      "reason": "No sale was completed on this call, so consent to a sale does not apply.",
+      "citation": "",
+      "confidence": 97,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "I'm self-employed, I'm an electrician. If something happened to me there's no death-in-service or anything like you'd get with an employer. My partner and I have just bought a house.",
+      "timestamp": "01:12",
+      "reason": "The customer showed no signs of vulnerability; they were sceptical but clear, capable and in control throughout.",
+      "citation": "",
+      "confidence": 90,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the UK market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}

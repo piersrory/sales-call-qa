@@ -1,0 +1,98 @@
+{
+  "call_id": "call-014",
+  "model": "claude-fable-5-2",
+  "prompt_version": "v4",
+  "input_tokens": 5118,
+  "output_tokens": 1933,
+  "seconds": 16.1,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Before we go any further, I should let you know this call is recorded for quality and training purposes.",
+      "timestamp": "00:00",
+      "reason": "The agent tells the customer the call is recorded in the very first turn, well within the first minute.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "fail",
+      "evidence": "I've got your form up here. It says you're 38, non-smoker, and you were looking at about £250,000 of cover over 25 years. I've already run an indicative quote off that, and it comes out at £43 a month.",
+      "timestamp": "00:24",
+      "reason": "The agent only asked 'is that <PERSON>?' and then went straight into the customer's form details and quote. A date of birth check is missing here and is never done later in the call.",
+      "citation": "",
+      "confidence": 93,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "It's only based on what's on the form at the moment, so let me ask a few things to make sure it actually suits you. What made you start looking at life cover?",
+      "timestamp": "00:49",
+      "reason": "The agent asked why the customer wanted cover, then about the mortgage, dependants and existing policies, before recommending £250,000 over 25 years at 01:53. An indicative quote from the web form was given earlier, but the recommendation itself came after the questions.",
+      "citation": "",
+      "confidence": 80,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "The main thing to know is that for the first 12 months, the policy only covers accidental death. If you died from an illness in that first year, it wouldn't pay out. After 12 months you're covered as normal.",
+      "timestamp": "02:33",
+      "reason": "The waiting period statement matches clause 5. The agent's other statements (cover range £25,000 to £500,000, no medical exam, fixed premium, 30-day cooling-off with full refund starting on receipt of documents) also match clauses 2, 3, 4 and 6. The £43 price and 25-year term are customer-specific and not contradicted by the wording.",
+      "citation": "UK-v1-5",
+      "confidence": 90,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "No. The quote's there if you want it. If you'd rather talk it over with <PERSON> or look elsewhere, that's completely fine. You can ring back whenever suits you.",
+      "timestamp": "03:45",
+      "reason": "The agent created no urgency and openly invited the customer to take time, consult his partner or shop around. The customer chose to proceed on his own initiative.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "pass",
+      "evidence": "It's Acme Life Cover for £250,000 over 25 years, at a fixed £43 a month for the whole term. No medical exam. Only accidental death is covered in the first 12 months, then full cover after that. You've got a 30-day cooling-off period with a full refund if you change your mind. Are you happy to go ahead on that basis?",
+      "timestamp": "04:49",
+      "reason": "The agent summarised the cover and monthly premium before taking payment details, and the customer replied 'Yes, I'm happy to go ahead' at 05:16.",
+      "citation": "",
+      "confidence": 97,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "I'm self-employed, sparky. No death-in-service, nothing like that. My partner <PERSON> works part-time, we've got two kids, seven and four, and a mortgage. If I go, the money just stops.",
+      "timestamp": "00:58",
+      "reason": "The customer showed no signs of vulnerability. He was clear, engaged and asked pointed questions, and this turn explains his reason for wanting cover rather than indicating current money worries, confusion, illness or bereavement.",
+      "citation": "",
+      "confidence": 88,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the UK market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}

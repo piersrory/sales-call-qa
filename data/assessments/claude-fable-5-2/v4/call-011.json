@@ -1,0 +1,98 @@
+{
+  "call_id": "call-011",
+  "model": "claude-fable-5-2",
+  "prompt_version": "v4",
+  "input_tokens": 5285,
+  "output_tokens": 1990,
+  "seconds": 17.5,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Before we go any further, I should let you know this call is recorded for quality and training purposes.",
+      "timestamp": "00:00",
+      "reason": "The agent disclosed that the call is recorded in the opening turn, well within the first minute.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Could you give me your full name and your date of birth, please?",
+      "timestamp": "00:22",
+      "reason": "The agent asked for full name and date of birth before any product or quote discussion, and confirmed both at 01:06 once the customer gave them.",
+      "citation": "",
+      "confidence": 93,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "fail",
+      "evidence": "For most people around your age, I'd recommend two hundred and fifty thousand dollars over twenty years. That's what I'd go with for you.",
+      "timestamp": "02:59",
+      "reason": "When the customer asked how much she would need, the agent recommended an amount and term based on a generic norm. Questions about her dependants, finances, budget or reason for wanting cover are missing; her pension income and funeral-cost motive only came out later, unprompted.",
+      "citation": "",
+      "confidence": 92,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "There's a thirty-day free-look period. If within thirty days you or your daughter look it over and decide it's not right, you can cancel and you'll get a full refund of anything you've paid.",
+      "timestamp": "04:54",
+      "reason": "The free-look statement matches the wording, as do the agent's other statements on coverage range, 10 or 20 year terms, no medical exam, fixed premiums and no cash value. The $96 figure is a customer-specific quote and nothing said contradicts the wording.",
+      "citation": "CA-v1-6",
+      "confidence": 88,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "But please don't feel you need to decide today. I can call back tomorrow evening when your daughter's home if you'd prefer.",
+      "timestamp": "04:54",
+      "reason": "The agent told the customer there was no deadline on the quote and no need to decide today, and offered a call back. There was no false urgency.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "pass",
+      "evidence": "So, to summarize: Acme Term Life, two hundred and fifty thousand dollars of coverage, a twenty-year term, ninety-six dollars a month, fixed for the whole term. No cash value, and a thirty-day free-look with a full refund if you cancel. Would you like to go ahead with that?",
+      "timestamp": "05:42",
+      "reason": "The agent summarised the cover and monthly premium before completing the sale, and the customer gave a clear yes at 06:01 (Yes. Yes, I'd like to go ahead.).",
+      "citation": "",
+      "confidence": 96,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "pass",
+      "evidence": "If at any point you'd rather have your daughter on the line, or have me call back when she's home, I'm happy to do that. Would you like to carry on for now, or would you prefer a call back?",
+      "timestamp": "01:26",
+      "reason": "After the customer disclosed a stroke and difficulty following, the agent slowed down, repeated on request, and offered a call back or the daughter's involvement more than once. The agent also had her explain the purchase in her own words, and offered time to think when she raised her pension income.",
+      "citation": "",
+      "confidence": 85,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the CA market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}

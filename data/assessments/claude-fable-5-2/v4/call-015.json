@@ -1,0 +1,98 @@
+{
+  "call_id": "call-015",
+  "model": "claude-fable-5-2",
+  "prompt_version": "v4",
+  "input_tokens": 5458,
+  "output_tokens": 1068,
+  "seconds": 8.6,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Before we go any further, I should let you know this call is recorded for quality and training purposes.",
+      "timestamp": "00:00",
+      "reason": "The agent disclosed recording in the opening turn, well within the first minute.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Before I pull up anything about your request, can I just confirm your full name and date of birth, please?",
+      "timestamp": "00:25",
+      "reason": "The agent asked for full name and date of birth before discussing any details or quote, and the customer supplied both.",
+      "citation": "",
+      "confidence": 96,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "So, to make sure anything I talk about actually fits you, can you tell me a bit about your situation and what got you thinking about life insurance?",
+      "timestamp": "00:40",
+      "reason": "The agent asked about circumstances and motivation, then followed up on mortgage balance, remaining years and household income before suggesting any cover.",
+      "citation": "",
+      "confidence": 96,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "You can choose coverage anywhere from fifty thousand up to seven hundred and fifty thousand dollars. You pick a term of either ten or twenty years, and the premium is fixed for that whole term, so it doesn't go up.",
+      "timestamp": "01:59",
+      "reason": "The coverage range, term options and fixed premium match the wording, and the agent's later statements on no medical exam, no cash value and the 30-day free-look with full refund are also consistent with it. The $65 quote is a customer-specific price and not a contradiction.",
+      "citation": "CA-v1-4",
+      "confidence": 88,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "And there's no rush today either. If you'd like to talk it over with your partner or your accountant first, I'm happy to send the details and you can call back whenever suits you.",
+      "timestamp": "04:48",
+      "reason": "The agent explicitly offered time to think and to consult others, acknowledged looking elsewhere was legitimate, and used no urgency tactics.",
+      "citation": "",
+      "confidence": 97,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "pass",
+      "evidence": "Acme Term Life, five hundred thousand dollars of coverage, twenty-year term, sixty-five dollars a month, fixed for the term. No cash value, so nothing is paid out if you outlive the term. And you have thirty days to cancel for a full refund. Do you want to go ahead with this policy?",
+      "timestamp": "05:13",
+      "reason": "The agent summarised cover and monthly premium before setting up the policy and the customer replied with a clear yes at 05:36.",
+      "citation": "",
+      "confidence": 97,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "I've been putting this off for a year. My partner's been on me about it. I think I'll just do it.",
+      "timestamp": "05:06",
+      "reason": "The customer showed no signs of vulnerability such as confusion, bereavement, illness or money worries. He was clear, engaged and decisive throughout.",
+      "citation": "",
+      "confidence": 88,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the CA market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}

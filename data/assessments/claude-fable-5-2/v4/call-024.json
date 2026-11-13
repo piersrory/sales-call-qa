@@ -1,0 +1,98 @@
+{
+  "call_id": "call-024",
+  "model": "claude-fable-5-2",
+  "prompt_version": "v4",
+  "input_tokens": 5123,
+  "output_tokens": 1734,
+  "seconds": 15.1,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Just so you know, this call is recorded for quality and training purposes.",
+      "timestamp": "00:00",
+      "reason": "The agent disclosed that the call is recorded in the opening line, well within the first minute.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Before I go into any of your details or a quote, can I just confirm your full name and date of birth please?",
+      "timestamp": "00:18",
+      "reason": "The agent asked for full name and date of birth before any details or quote were discussed, and the customer gave both at 00:32.",
+      "citation": "",
+      "confidence": 93,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "So to make sure we look at the right thing for you, can you tell me a bit about your situation and why you're thinking about life cover?",
+      "timestamp": "00:41",
+      "reason": "The agent asked about the customer's situation and reason for cover, then about the mortgage, dependants and work status, before recommending a cover amount at 01:38.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "Now the important one for you: pre-existing medical conditions aren't covered for the first two years, so anything related to the stroke wouldn't be covered in that period.",
+      "timestamp": "01:38",
+      "reason": "The agent's statements on the cover range, stepped premiums, terminal illness benefit, two-year pre-existing condition wait and 30-day free-look refund all agree with the policy wording. The premiums quoted are customer-specific prices and contradict nothing.",
+      "citation": "NZ-v1-5",
+      "confidence": 88,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "Of course, that's completely up to you. There's no rush on our side, the cover's available whenever you're ready.",
+      "timestamp": "04:33",
+      "reason": "The agent used no false urgency and accepted the customer's wish to wait and talk to his wife. The offer to start the application at 04:08 was dropped as soon as the customer hesitated.",
+      "citation": "",
+      "confidence": 85,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "n/a",
+      "evidence": "Okay. Yes. I think that's best. I won't decide today.",
+      "timestamp": "05:13",
+      "reason": "No sale was completed on this call, so there was no point at which consent was required.",
+      "citation": "",
+      "confidence": 97,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "fail",
+      "evidence": "If you're happy with two fifty, I can take you through the application questions now, it takes about fifteen minutes.",
+      "timestamp": "04:08",
+      "reason": "The customer disclosed a recent stroke and said his head gets foggy and he was not keeping up. The agent did not slow down or check understanding: they added two more quote options at 03:23 and then offered to start the application. A call back or involving someone trusted was never offered; the customer himself had to suggest including his wife.",
+      "citation": "",
+      "confidence": 80,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the NZ market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}

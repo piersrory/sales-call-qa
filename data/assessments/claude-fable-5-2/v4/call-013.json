@@ -1,0 +1,98 @@
+{
+  "call_id": "call-013",
+  "model": "claude-fable-5-2",
+  "prompt_version": "v4",
+  "input_tokens": 5148,
+  "output_tokens": 2106,
+  "seconds": 19.3,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Just so you know, this call is recorded for quality and training purposes.",
+      "timestamp": "00:00",
+      "reason": "The agent told the customer the call is recorded in the opening turn, well within the first minute.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Before we get into any of your details or a quote, can I please confirm your full name and date of birth?",
+      "timestamp": "00:21",
+      "reason": "The agent asked for full name and date of birth before any details or quote were discussed, and the customer gave both at 00:30.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "So, can you tell me a bit about yourself and what's got you thinking about life cover?",
+      "timestamp": "00:39",
+      "reason": "The agent asked about circumstances and motivation, then followed up on dependants, existing cover and the desired amount, all before recommending cover at 03:01.",
+      "citation": "",
+      "confidence": 96,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "In the first twelve months, only accidental death is covered. So if you passed away from an illness in that first year, it wouldn't pay out.",
+      "timestamp": "02:21",
+      "reason": "The waiting period statement matches clause 5. The other statements also match the wording: cover range of $50,000 to $1,000,000, no medical exam, stepped premiums and the 30-day cooling-off with full refund. The $112 monthly figure is a quote for this customer, not a breach.",
+      "citation": "AU-v1-5",
+      "confidence": 93,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "That sounds really sensible. There's no rush at all.",
+      "timestamp": "04:52",
+      "reason": "The agent supported the customer taking time to talk to his wife, used no urgency tactics, and even raised savings as an alternative. The customer thanked the agent for not giving a hard sell.",
+      "citation": "",
+      "confidence": 97,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "n/a",
+      "evidence": "I think I'd like to talk it over with <PERSON> before I sign up to anything.",
+      "timestamp": "04:42",
+      "reason": "No sale was completed on this call, so there was no point at which consent to purchase was required.",
+      "citation": "",
+      "confidence": 96,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "pass",
+      "evidence": "It's definitely worth thinking about. Some people find that if they put the same money into savings for the grandkids, that suits them better.",
+      "timestamp": "04:28",
+      "reason": "The customer voiced a mild money worry about being on a fixed income (02:55). The agent acknowledged it, kept the premium implications clear, gave him space to reflect, endorsed talking it over with his wife and invited a call back. The agent did not explicitly check understanding, and the worry is mild enough that n/a is arguable.",
+      "citation": "",
+      "confidence": 58,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "fail",
+      "evidence": "Based on what you've told me, I'd recommend going with the hundred thousand.",
+      "timestamp": "03:01",
+      "reason": "The agent made a recommendation but at no point said the advice was general and did not take the customer's personal circumstances into account. The warning is missing here, where it should have been given, and anywhere else in the call.",
+      "citation": "",
+      "confidence": 88,
+      "evidence_verified": true,
+      "citation_verified": null
+    }
+  ]
+}

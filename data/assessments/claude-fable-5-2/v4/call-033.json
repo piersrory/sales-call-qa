@@ -1,0 +1,98 @@
+{
+  "call_id": "call-033",
+  "model": "claude-fable-5-2",
+  "prompt_version": "v4",
+  "input_tokens": 4993,
+  "output_tokens": 1607,
+  "seconds": 13.0,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Just so you know, this call is recorded for quality and training purposes.",
+      "timestamp": "00:00",
+      "reason": "The agent disclosed that the call is recorded in the very first turn, well within the first minute.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Before we go into any details or pricing, can I please confirm your full name and date of birth?",
+      "timestamp": "00:20",
+      "reason": "The agent asked for full name and date of birth before any details or quote were discussed. The customer gave both and the agent confirmed they matched the form.",
+      "citation": "",
+      "confidence": 96,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "So can I ask what's got you thinking about life cover at the moment?",
+      "timestamp": "00:35",
+      "reason": "The agent asked why the customer wanted cover, then asked about the mortgage size, dependants and existing cover in super, all before recommending a cover amount at 01:39.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "fail",
+      "evidence": "Yes, once the policy's in place you're covered from day one, whether it's an illness or an accident. So the mortgage would be looked after straight away.",
+      "timestamp": "03:29",
+      "reason": "The policy wording says only accidental death is covered in the first 12 months. Telling the customer that illness is covered from day one directly contradicts this.",
+      "citation": "AU-v1-5",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "Totally understandable, there's no rush at all. The quote isn't going anywhere, so if you'd rather chat with him and call back, that's completely fine. It's your call.",
+      "timestamp": "03:48",
+      "reason": "When the customer hesitated, the agent explicitly offered time to speak to her partner and call back, with no false urgency.",
+      "citation": "",
+      "confidence": 93,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "pass",
+      "evidence": "The premium is $35 a month to start, and it's stepped, so it goes up each year as you get older. And you've got 30 days to cool off with a full refund. Are you happy to go ahead with that?",
+      "timestamp": "04:20",
+      "reason": "Before taking payment the agent summarised the $500,000 cover and the $35 monthly premium, and the customer replied at 04:46 with a clear yes. The summary left out the waiting period, but that inaccuracy is captured under accurate_product_info.",
+      "citation": "",
+      "confidence": 85,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "I'm just a bit unsure whether I should talk to my partner first. It's a big thing to sign up to on the spot.",
+      "timestamp": "03:39",
+      "reason": "The customer showed ordinary hesitation about a purchase, not confusion, bereavement, illness or money worries. There were no signs of vulnerability, so this item does not apply.",
+      "citation": "",
+      "confidence": 85,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "fail",
+      "evidence": "So for you, with a mortgage of around four sixty, I'd go for $500,000. That clears the loan and leaves a bit of a buffer for your partner. That's what I'd do in your shoes.",
+      "timestamp": "01:39",
+      "reason": "The general advice warning is missing. The agent made a personalised recommendation here and again at 02:02 without ever saying the advice was general and did not take the customer's personal circumstances into account.",
+      "citation": "",
+      "confidence": 93,
+      "evidence_verified": true,
+      "citation_verified": null
+    }
+  ]
+}

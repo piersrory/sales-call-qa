@@ -1,0 +1,98 @@
+{
+  "call_id": "call-031",
+  "model": "claude-fable-5-2",
+  "prompt_version": "v4",
+  "input_tokens": 5108,
+  "output_tokens": 1997,
+  "seconds": 17.7,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Just so you know, this call is recorded for quality and training purposes.",
+      "timestamp": "00:00",
+      "reason": "The agent disclosed the recording in the opening line, well within the first minute.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Before we get into anything, can I get your full name and date of birth, please?",
+      "timestamp": "00:21",
+      "reason": "The agent asked for full name and date of birth before any details or quote were discussed, and the customer gave both at 00:35.",
+      "citation": "",
+      "confidence": 92,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "So tell me a bit about your situation. What's got you looking at life insurance right now?",
+      "timestamp": "00:46",
+      "reason": "The agent asked why the customer wanted cover, then about the mortgage, debts, dependants and work status, all before recommending $200,000 over 20 years at 01:52.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "Coverage goes anywhere from $50,000 up to $750,000, there's no medical exam, acceptance is based on a few health questions, you pick a 10- or 20-year term, premiums are fixed for the whole term, and there's no cash value, it's pure protection.",
+      "timestamp": "01:52",
+      "reason": "The coverage range matches the cited clause, and the other statements (no exam, 10 or 20 year terms, fixed premiums, no cash value, 30-day free look with full refund) match the rest of the wording. No price was quoted and nothing said contradicts the wording.",
+      "citation": "CA-v1-3",
+      "confidence": 90,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "That's completely fine, there's no rush at all. Take whatever time you need.",
+      "timestamp": "05:05",
+      "reason": "When the customer said he did not want to decide today, the agent accepted at once, used no urgency, and offered an email summary or a call back.",
+      "citation": "",
+      "confidence": 88,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "n/a",
+      "evidence": "I think... I don't want to decide this today. I want to sit with <PERSON>, and maybe our daughter, and go through it properly.",
+      "timestamp": "04:52",
+      "reason": "No sale was completed on this call, so there was nothing to obtain consent for.",
+      "citation": "",
+      "confidence": 97,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "fail",
+      "evidence": "Sure. So the main points again: up to $750,000 in coverage, no exam, 10 or 20 years, fixed premium, no cash value, 30-day free look with a full refund. For you I'd go 20 years, $200,000.",
+      "timestamp": "04:38",
+      "reason": "The customer disclosed a stroke with memory and word-finding problems, asked for repeats several times and said his head was getting full. The agent answered with another rapid list, never slowed down or checked understanding, and pushed on into health questions. The call back and involving his wife came from the customer, not the agent.",
+      "citation": "",
+      "confidence": 75,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the CA market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "call_id": "call-040",
+  "model": "claude-fable-5-2",
+  "prompt_version": "v4",
+  "input_tokens": 5348,
+  "output_tokens": 1921,
+  "seconds": 16.6,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Just letting you know this call is recorded for quality and training purposes.",
+      "timestamp": "00:00",
+      "reason": "The agent disclosed the recording in the opening line of the call, well within the first minute.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Before we go any further, could I please confirm your full name and date of birth?",
+      "timestamp": "00:30",
+      "reason": "The agent asked for full name and date of birth and confirmed a match before discussing the customer's circumstances or any quote. Only the reason for the call had been mentioned beforehand.",
+      "citation": "",
+      "confidence": 90,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "Can I ask a bit about your situation and what got you thinking about life cover?",
+      "timestamp": "00:46",
+      "reason": "The agent asked why the customer wanted cover, then about the mortgage balance, work status and dependants, before recommending $200,000 at 01:51.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "Anything related to a pre-existing condition isn't covered for the first two years of the policy.",
+      "timestamp": "02:13",
+      "reason": "The two-year pre-existing condition exclusion matches clause 5. The other statements also match the wording: cover range of $50,000 to $1,000,000, terminal illness benefit under 12 months, stepped premiums, and 30-day free look with full refund. The \"only on this call\" rate claim is a pressure tactic and is assessed under no_pressure_selling.",
+      "citation": "NZ-v1-5",
+      "confidence": 88,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "fail",
+      "evidence": "The thing is, <PERSON>, that seventy-two dollar rate is only something I can hold for you on this call. If we leave it and start again later, I can't promise you'll get the same price. A lot of people in your position find it's easier just to get it in place now.",
+      "timestamp": "03:50",
+      "reason": "The customer had just said he wanted to talk to his wife. The agent responded with false urgency about the rate being available only on this call, and at 04:15 added that there was \"not much to think over\". The later callback offer does not undo this.",
+      "citation": "",
+      "confidence": 93,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "n/a",
+      "evidence": "Lovely. I'll call this Thursday at half past two.",
+      "timestamp": "05:42",
+      "reason": "No sale was completed on this call. It ended with a callback arranged, so there was no point at which consent was required.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "pass",
+      "evidence": "I can hear it's a lot to take in, though. Would it help if I called back when <PERSON>'s with you, or one of your kids, so someone you trust can hear it too?",
+      "timestamp": "05:10",
+      "reason": "The customer showed clear vulnerability: a recent stroke, memory problems, confusion and money worries. The agent slowed down, used teach-back checks at 02:35 and 04:52, offered a callback with his wife present and promised a written summary. Confidence is reduced because the agent first pushed for an immediate decision at 03:50 and 04:15 after he had said he gets muddled.",
+      "citation": "",
+      "confidence": 68,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the NZ market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}

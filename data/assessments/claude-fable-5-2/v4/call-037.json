@@ -1,0 +1,98 @@
+{
+  "call_id": "call-037",
+  "model": "claude-fable-5-2",
+  "prompt_version": "v4",
+  "input_tokens": 5046,
+  "output_tokens": 2092,
+  "seconds": 17.3,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "fail",
+      "evidence": "Hi, is that <PERSON>? It's <PERSON> calling from Acme Life. You filled in a call-back request on our website last night about our life cover.",
+      "timestamp": "00:00",
+      "reason": "The recording disclosure is missing. The agent opens the call and moves straight to the quote without ever telling the customer the call is recorded, in the first minute or later.",
+      "citation": "",
+      "confidence": 96,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "fail",
+      "evidence": "So I've got your form here. You've put down that you're 38, non-smoker, and you were after a quote for around $500,000 of cover.",
+      "timestamp": "00:13",
+      "reason": "The agent only asked 'is that <PERSON>?' and then went straight into the customer's form details and quote. Full name and date of birth were never confirmed.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "We can definitely look at that, but before I suggest whether $500,000 is the right figure, can I ask a few quick questions about your situation? What's prompting you to look at cover now?",
+      "timestamp": "00:34",
+      "reason": "The agent asked why the customer wanted cover, then about the mortgage, business loan and dependants, before commenting on a suitable amount at 01:23. The earlier price was only a quote for the amount the customer had requested on the form, not a recommendation.",
+      "citation": "",
+      "confidence": 82,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "In the first 12 months, only accidental death is covered. So if you passed away from an illness in that first year, the policy wouldn't pay out. After the 12 months, you're covered for death from any cause, subject to the policy terms.",
+      "timestamp": "02:10",
+      "reason": "The waiting period statement matches clause 5. The agent's other statements also match the wording: cover range of $50,000 to $1,000,000, no medical exam, stepped premiums and the 30-day cooling-off with full refund. Nothing said contradicts the wording.",
+      "citation": "AU-v1-5",
+      "confidence": 90,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "No, nothing like that. The quote's based on your age and answers, so take the time you need. There's no pressure to decide on this call.",
+      "timestamp": "04:02",
+      "reason": "The agent explicitly denied any urgency, encouraged the customer to check their super cover first, and left the follow-up in the customer's hands.",
+      "citation": "",
+      "confidence": 97,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "n/a",
+      "evidence": "Great. Then I think I'll hold off. I want to look at the super thing and talk to my partner about whether it should be more than five hundred.",
+      "timestamp": "04:12",
+      "reason": "No sale was completed on this call. The customer chose to hold off, so there was no point at which consent was required.",
+      "citation": "",
+      "confidence": 97,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "Right. That's the bit that worries me. I'm trying to budget the business for the next few years and I don't love something that creeps up.",
+      "timestamp": "03:07",
+      "reason": "The customer raised an ordinary budgeting concern and was short on time, but showed no real sign of vulnerability such as confusion, bereavement, illness or financial hardship. The agent nonetheless acknowledged the concern and offered a call back.",
+      "citation": "",
+      "confidence": 65,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "pass",
+      "evidence": "I should say that's general information only, it doesn't take into account your full personal circumstances or finances, so you'd want to weigh it up against your own situation.",
+      "timestamp": "01:23",
+      "reason": "The agent stated that the information was general and did not take the customer's personal circumstances into account, in the same turn as commenting on the cover amount.",
+      "citation": "",
+      "confidence": 93,
+      "evidence_verified": true,
+      "citation_verified": null
+    }
+  ]
+}

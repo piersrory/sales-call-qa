@@ -1,0 +1,98 @@
+{
+  "call_id": "call-006",
+  "model": "claude-fable-5-2",
+  "prompt_version": "v4",
+  "input_tokens": 4821,
+  "output_tokens": 1941,
+  "seconds": 16.2,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "fail",
+      "evidence": "Good afternoon, this is <PERSON> calling from Acme Life Cover. I'm returning a call-back request about our life cover. Am I speaking with <PERSON>?",
+      "timestamp": "00:00",
+      "reason": "The recording disclosure is missing. The agent opens the call and moves straight to identity and needs questions without ever saying the call is recorded, in the first minute or later.",
+      "citation": "",
+      "confidence": 96,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Before we go any further, could I just take your full name and date of birth, please?",
+      "timestamp": "00:14",
+      "reason": "The agent asked for full name and date of birth and confirmed they matched before any discussion of the customer's details or quote.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "Lovely, thank you, <PERSON>, that matches what we have. So, can I ask what got you thinking about life cover?",
+      "timestamp": "00:27",
+      "reason": "Before discussing a cover amount, the agent asked why she wanted cover, then about existing insurance and the sum she had in mind.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "Fair question. The main thing to know is that for the first twelve months, the policy only pays out for accidental death. So if you passed away from an illness in that first year, it wouldn't pay out. After twelve months you're covered as normal.",
+      "timestamp": "01:48",
+      "reason": "The waiting period statement matches clause 5. The agent's other statements (cover range, no medical exam, fixed premiums, 30-day cooling-off with full refund) also match the wording. The blood pressure remark and the quoted price are not covered by the wording and so are not breaches.",
+      "citation": "UK-v1-5",
+      "confidence": 90,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "That makes complete sense. It's a big decision, and there's no rush at all. The quote is based on your answers today, so if you ring back, we'd just recheck the details.",
+      "timestamp": "04:16",
+      "reason": "The agent supported the customer's wish to consult her husband, created no urgency, offered an email summary and said she could call back or not at all.",
+      "citation": "",
+      "confidence": 96,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "n/a",
+      "evidence": "That's reassuring. But I'd still rather not sign up for something and then cancel it. I'll have a proper think.",
+      "timestamp": "04:40",
+      "reason": "No sale was completed on this call. The customer went away to think it over, so there was no point at which consent was required.",
+      "citation": "",
+      "confidence": 96,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "My pension covers me fine, but I'd like to leave them a little something. Help with university, or a deposit on a flat one day.",
+      "timestamp": "00:35",
+      "reason": "The customer showed no signs of vulnerability. She was clear and engaged, said her finances were fine, and mentioned no bereavement, illness or confusion. Her remark that the price was more than expected reads as ordinary price consideration, not money worries.",
+      "citation": "",
+      "confidence": 78,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the UK market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}
