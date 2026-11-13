@@ -102,10 +102,13 @@ These rows use the original answer key, with 38 planted breaches. On the correct
 | **Haiku 5.5** | **100%** (40/40, 91–100%) | 87% (40/46, 74–94%) | 95% | −0.06 | **$0.0018** | 11.1 |
 | Fable 5.2 | 98% (39/40, 87–100%) | **100%** (39/39, 91–100%) | 100% | 0.05 | $0.11 | 15.4 |
 | Haiku, with Fable re-judging Haiku's vulnerability and pressure-selling flags | 100% (40/40) | 100% (40/40) | | | about $0.04 | |
+| Jev Router (TypeSafe, through OpenRouter) | 100% (40/40, 91–100%) | 93% (40/43, 81–98%) | 100% | 0.09 | $0.045 | 23.9 |
 
 The expensive model wasn't simply better. Fable removed all six of Haiku's false alarms, which were all on vulnerability and pressure selling, but missed call-002's cooling-off breach, the subtle one the original answer key also missed. Both models disagree with the key on the same calls about whether a mild money worry counts as vulnerability; Fable says "pass" where the key says "doesn't apply", so it stops counting as a false alarm, but the rubric question is the same. The last row is worked out from the saved verdicts, with no new API calls, and the two rules were chosen by looking at these same 40 calls, so it's a hypothesis to confirm on new calls. Unlike v1's Sonnet re-check of every flag, which lost a breach, it only asks the second model about the two judgement-call rules. Fable 5.2's prices are from Anthropic's release notes (9 Nov 2026).
 
 Any model on OpenRouter can be measured the same way (`uv run assess-calls --model vendor/model`): the same prompt and schema, the same checks and the same report, with the cost OpenRouter reports for each call.
+
+**Jev Router scored best on paper, and that's not the whole story.** It picks a model for each request, and its 40 calls were judged by 7 models from 3 companies: Gemini 4 Carbon (19 calls), Gemini 4 Hydrogen (7), GPT-6.1 Sol (5), Fable 5.2 (4), Sonnet 5.5 (3), Opus 5.5 and GPT-6 Astra (1 each). So its score describes the router on one afternoon, a disputed call re-run may get a different judge, and the transcripts went to three companies. A compliance verdict needs a judge that can be named and re-run, so a router is for exploring, and the winner is then pinned. Two of its three false alarms are the same borderline vulnerability calls Haiku flagged. The third failed a statement the wording doesn't mention, when the prompt says to fail only contradictions: a rule-following error that the quote and citation checks can't catch.
 
 Recall matters most here: a missed breach is the expensive mistake. Precision matters next: too many false alarms and reviewers stop trusting the flags. Costs use Anthropic's list prices as of October 2026.
 

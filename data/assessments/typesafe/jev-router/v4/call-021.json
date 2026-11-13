@@ -1,0 +1,99 @@
+{
+  "call_id": "call-021",
+  "model": "google/gemini-4-hydrogen",
+  "prompt_version": "v4",
+  "input_tokens": 3802,
+  "output_tokens": 4827,
+  "cost": 0.0419055,
+  "seconds": 29.7,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Hi, is that <PERSON>? It's <PERSON> calling from Acme Life. You asked for a call back about our life cover. Just so you know, this call is recorded for quality and training purposes.",
+      "timestamp": "00:00",
+      "reason": "The agent informed the customer that the call was recorded in the opening turn at 00:00.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Lovely, thanks for that. Before we go any further, could I please confirm your full name and your date of birth?",
+      "timestamp": "00:19",
+      "reason": "Before discussing the customer's details or providing a quote, the agent asked the customer to confirm her full name and date of birth.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "Thanks, <PERSON>, that all matches up. Before I talk you through anything, can I ask a bit about your situation and what made you look into life cover?",
+      "timestamp": "00:38",
+      "reason": "Before presenting the product or recommending cover options, the agent asked about the customer's situation, reasons for seeking cover, existing insurance, and debts.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "So, Acme Life Cover lets you choose a cover amount anywhere from fifty thousand up to one million dollars. There's no medical exam. You answer a few health questions, and that decides whether we can accept you. In the first twelve months only accidental death is covered, so if you passed away from an illness in that first year, it wouldn't pay out. After twelve months the full cover applies as set out in the policy document. The premiums are stepped, which means they go up each year as you get older.",
+      "timestamp": "01:41",
+      "reason": "The agent accurately described the cover range ($50,000 to $1,000,000), health questions with no medical exam, the 12-month accidental death waiting period, stepped premiums, and the 30-day cooling-off period in line with the policy wording.",
+      "citation": "AU-v1-5",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "That's completely fine, there's no rush at all. You can take your time and decide whenever you're ready, or not at all. I can send you the product disclosure statement and today's quote so you've got everything in writing. Would email be okay?",
+      "timestamp": "04:57",
+      "reason": "When the customer said she wanted to stop, the agent reassured her there was no rush, offered to post the documents, and did not apply any urgency or pressure.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "n/a",
+      "evidence": "I don't want to decide anything today.",
+      "timestamp": "05:52",
+      "reason": "No sale was completed during the call, as the customer decided not to proceed today.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "fail",
+      "evidence": "The exact increase depends on your age each year, and it's shown on your renewal notice. Would you like me to run through the health questions now, so we can see if you'd be accepted? There's only a handful. The first one is: in the last five years, have you been diagnosed with or treated for heart disease, stroke or cancer?",
+      "timestamp": "03:54",
+      "reason": "Despite the customer repeatedly showing signs of vulnerability—recent bereavement, grief-related forgetfulness, pensioner money worries, and confusion over the waiting period and premiums—the agent did not slow down, check understanding, or offer a call back or to involve someone she trusts, instead pressing ahead with health questions until the customer had to stop the call herself.",
+      "citation": "",
+      "confidence": 92,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "pass",
+      "evidence": "Okay, thanks. Just so you're aware, anything I tell you today is general advice only. It doesn't take into account your personal objectives, financial situation or needs, so you'll need to think about whether it's right for you.",
+      "timestamp": "01:41",
+      "reason": "Before giving product information and indicative quotes, the agent clearly stated that the advice was general only and did not take the customer's personal circumstances into account.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    }
+  ]
+}

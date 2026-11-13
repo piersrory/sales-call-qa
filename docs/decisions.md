@@ -195,6 +195,10 @@ It's server-rendered HTML that refreshes itself every 5 seconds, so there's no f
 
 **OpenRouter adapter.** A model named `vendor/model` goes to OpenRouter (`openrouter.py`) with the same system prompt, the same Pydantic schema, sent as a strict JSON schema with `require_parameters` so only providers that enforce it are used, and `max_tokens`. The reply comes back in the shape the assessor reads from Claude's, so retries, the quote and citation checks and the eval are unchanged. Two things are recorded that Anthropic's API doesn't need: the model that actually answered (TypeSafe's Jev Router picks a model per request) and OpenRouter's reported cost (a router has no fixed price), which the eval uses when a model has no entry in `PRICES`. With real data, sending transcripts through OpenRouter needs the same data-residency check as any supplier.
 
+**Jev Router's run.** 40/40 caught, 3 false alarms (precision 93%), n/a accuracy 97%, Brier 0.009 against a 0.010 baseline (skill 0.09), $0.045 and 24 seconds a call, $1.81 in all. The recorded models show 7 models from 3 companies judged the 40 calls (Gemini 4 Carbon 19, Gemini 4 Hydrogen 7, GPT-6.1 Sol 5, Fable 5.2 4, Sonnet 5.5 3, Opus 5.5 1, GPT-6 Astra 1). Not chosen as the assessor: a compliance verdict needs a judge that can be named and re-run, and a router's choice can change without notice. Useful for exploring which models to test and pin. One of its false alarms failed a statement the wording doesn't mention ("the full amount"), against the rule to fail only contradictions; it came from Sonnet 5.5.
+
+The first Jev call also exposed a logging bug: an n/a with an empty quote (nothing to check, `None`) was warned about as a quote not found (`False`). The saved records were right; the warning now checks `is False`.
+
 ## 2026-11-13: A nightly check against VAPI's call list
 
 **Problem.** Switching sign-in on restarted the webhook, and for about a minute it answered 503. A call that ended then would never have been queued, and nothing would have noticed.

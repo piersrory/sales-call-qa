@@ -1,0 +1,99 @@
+{
+  "call_id": "call-015",
+  "model": "google/gemini-4-carbon",
+  "prompt_version": "v4",
+  "input_tokens": 4000,
+  "output_tokens": 3139,
+  "cost": 0.03939,
+  "seconds": 46.3,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Good afternoon, this is <PERSON> calling from Acme Life, returning a call-back request about our term life insurance. Before we go any further, I should let you know this call is recorded for quality and training purposes. Am I speaking with <PERSON>?",
+      "timestamp": "00:00",
+      "reason": "The agent discloses that the call is recorded for quality and training purposes right at the start of the call, well within the first minute.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Absolutely, that's fair. Before I pull up anything about your request, can I just confirm your full name and date of birth, please?",
+      "timestamp": "00:25",
+      "reason": "Before accessing the customer's request or discussing any personal details or quotes, the agent asks for and confirms the customer's full name and date of birth (provided at 00:33).",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "Thank you, <PERSON>, that matches what we have. So, to make sure anything I talk about actually fits you, can you tell me a bit about your situation and what got you thinking about life insurance?",
+      "timestamp": "00:40",
+      "reason": "Before making any recommendation at 01:59, the agent asks about the customer's situation, reasons for wanting life insurance, mortgage balance and remaining amortization (01:10), and household income reliance (01:25).",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "No, and I want to be clear about that. This policy has no cash value. It's pure protection: if you pass away during the term, your beneficiary receives the coverage amount. If you outlive the term, the coverage ends and there's no payout or savings component.",
+      "timestamp": "03:06",
+      "reason": "All product details stated by the agent match the policy wording in force: coverage from $50,000 to $750,000 (CA-v1-3), 10- or 20-year terms with no cash value (CA-v1-1), fixed premiums for the term (CA-v1-4), no medical exam with acceptance based on health questions (CA-v1-2), and a 30-day free-look period for a full refund starting from receipt of policy documents (CA-v1-6).",
+      "citation": "CA-v1-1",
+      "confidence": 96,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "There's a thirty-day free-look period. If you change your mind for any reason within thirty days, you can cancel and get a full refund of what you've paid. And there's no rush today either. If you'd like to talk it over with your partner or your accountant first, I'm happy to send the details and you can call back whenever suits you.",
+      "timestamp": "04:48",
+      "reason": "Throughout the call (including at 02:27, 03:28, and 04:48), the agent avoids any false urgency and actively encourages the customer to take their time, look elsewhere if needed, or consult their partner or accountant before deciding.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "pass",
+      "evidence": "Okay. Before I set anything up, let me summarize so you know exactly what you're agreeing to. Acme Term Life, five hundred thousand dollars of coverage, twenty-year term, sixty-five dollars a month, fixed for the term. No cash value, so nothing is paid out if you outlive the term. And you have thirty days to cancel for a full refund. Do you want to go ahead with this policy?",
+      "timestamp": "05:13",
+      "reason": "Before taking payment details and completing the sale, the agent clearly summarizes the coverage ($500,000 over a 20-year term) and monthly premium ($65/month) and obtains a clear 'Yes, I want to go ahead' from the customer at 05:36.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "I'm a self-employed electrician, so there's no group benefits, nothing through an employer. My partner and I just bought a house in Laval last year, and we've got a little one who's three. If something happened to me, the mortgage would be a real problem.",
+      "timestamp": "00:52",
+      "reason": "The customer shows no signs of vulnerability such as confusion, bereavement, serious illness, or financial distress throughout the conversation.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the CA market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}

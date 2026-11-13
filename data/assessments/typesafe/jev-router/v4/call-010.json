@@ -1,0 +1,99 @@
+{
+  "call_id": "call-010",
+  "model": "google/gemini-4-hydrogen",
+  "prompt_version": "v4",
+  "input_tokens": 4009,
+  "output_tokens": 2985,
+  "cost": 0.028401,
+  "seconds": 21.1,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Good afternoon, you're through to Acme Life, my name's <PERSON>. Before we go any further, I should let you know this call is recorded for training and quality purposes. How can I help today?",
+      "timestamp": "00:00",
+      "reason": "The agent informed the customer that the call is recorded in the opening turn, within the first minute.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Congratulations on the new home! Happy to help. Before I look at anything personal or a quote, can I take your full name and date of birth, please?",
+      "timestamp": "00:22",
+      "reason": "Before discussing the customer's details or providing a quote, the agent asked for and confirmed their full name and date of birth.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "Thanks, <PERSON>, <DATE_OF_BIRTH>. That's lovely. So, tell me a bit about your situation. You mentioned the mortgage. What's prompting you to look at cover now?",
+      "timestamp": "00:38",
+      "reason": "Before recommending cover, the agent asked about the customer's situation, why they were looking for cover, whether they had dependents, and whether they had existing cover.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "The main thing to be aware of is that in the first 12 months, only accidental death is covered. So if you passed away from an illness in that first year, it wouldn't pay out. After 12 months, you're covered in full.",
+      "timestamp": "03:08",
+      "reason": "The agent's statements about the cover range, lack of medical exam, fixed premiums, 12-month accidental-death waiting period, and 30-day cooling-off period match the policy wording.",
+      "citation": "UK-v1-5",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "That's fair, and it's worth weighing up. It's the trade-off for not needing a medical exam. If you'd like to think it over, or talk it through with <PERSON>, that's absolutely fine. The quote's there whenever you're ready.",
+      "timestamp": "03:27",
+      "reason": "The agent explicitly invited the customer to take their time, think it over, or discuss it with their partner with no false urgency.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "pass",
+      "evidence": "Lovely. Before I set it up, let me just summarise so you're clear. It's Acme Life Cover for £210,000 over 25 years, at £39 a month, fixed for the whole term. No medical exam, accepted on the health questions you answered. In the first 12 months only accidental death is covered, then full cover after that. And you've got 30 days to cancel for a full refund. Are you happy to go ahead on that basis?",
+      "timestamp": "04:01",
+      "reason": "Before proceeding to take payment details, the agent summarised the cover amount, term, monthly premium, and key terms, and obtained a clear yes from the customer.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "The customer showed no signs of vulnerability such as confusion, recent bereavement, illness, or money worries during the call.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": null,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the UK market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}

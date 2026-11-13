@@ -1,0 +1,99 @@
+{
+  "call_id": "call-008",
+  "model": "google/gemini-4-carbon",
+  "prompt_version": "v4",
+  "input_tokens": 3719,
+  "output_tokens": 2455,
+  "cost": 0.031988,
+  "seconds": 43.1,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "<PERSON>, you're through to Acme Life, <PERSON> speaking. Just before we get going, I need to let you know this call is recorded for quality and training purposes. How can I help today?",
+      "timestamp": "00:00",
+      "reason": "The agent informs the customer in the opening turn, well within the first minute, that the call is recorded.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "No worries at all, glad you called. Before we talk about you or any quotes, can I please confirm your full name and date of birth?",
+      "timestamp": "00:21",
+      "reason": "Before discussing any personal circumstances or quotes, the agent asks for and confirms the customer's full name and date of birth.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "Thanks <PERSON>, that's all confirmed. So tell me a bit about yourself and what's got you thinking about life cover now?",
+      "timestamp": "00:37",
+      "reason": "Before recommending a cover amount, the agent asks about the customer's personal circumstances, why they want cover, their goals beyond the mortgage, and whether they hold any existing cover.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "I want to be really clear on this one. Because your high blood pressure was diagnosed before the cover would start, it counts as a pre-existing condition. Pre-existing medical conditions aren't covered for the first two years of the policy. So if you passed away in the first two years from something related to your blood pressure, that claim wouldn't be paid. After two years, it would be covered.",
+      "timestamp": "02:51",
+      "reason": "All product details stated by the agent—cover limits ($50,000 to $1,000,000), annual stepped premium increases, the two-year pre-existing medical condition waiting period and exclusion, the terminal illness benefit for less than 12 months to live, and the 30-day free-look refund period starting on receipt of documents—accurately match the policy wording.",
+      "citation": "NZ-v1-5",
+      "confidence": 97,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "That's completely up to you, <PERSON>. There's no rush on my end. I can email you the quote and you can have a kōrero with her and call back whenever suits. The price won't change just because you take a few days.",
+      "timestamp": "04:08",
+      "reason": "The agent explicitly removes any urgency, offers to email the quote so the customer can discuss it with his wife, and confirms the price will not change if he takes a few days.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "pass",
+      "evidence": "Yes, I'm happy to go ahead.",
+      "timestamp": "05:18",
+      "reason": "At 04:45 the agent clearly summarises the $150,000 cover amount, the $35 starting monthly stepped premium, and the key terms, and the customer gives an unambiguous yes at 05:18 before the policy is set up.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "Mostly the mortgage, but a bit extra would be good. Something to tide them over. I don't want to be paying a fortune, though. Money's a bit tight with the uni fees.",
+      "timestamp": "01:35",
+      "reason": "Although the customer mentions controlled high blood pressure and wanting an affordable premium because of university fees, he is clear, composed, asks pertinent questions, finds $35 a month manageable, and shows no signs of vulnerability.",
+      "citation": "",
+      "confidence": 82,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the NZ market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}

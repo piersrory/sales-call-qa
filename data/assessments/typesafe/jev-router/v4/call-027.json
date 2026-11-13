@@ -1,0 +1,99 @@
+{
+  "call_id": "call-027",
+  "model": "google/gemini-4-carbon",
+  "prompt_version": "v4",
+  "input_tokens": 3883,
+  "output_tokens": 1152,
+  "cost": 0.019286,
+  "seconds": 23.0,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Hi there, this is <PERSON> calling from Acme Life. I'm returning a call-back request about our term life insurance. Just so you know, this call is recorded for quality and training purposes.",
+      "timestamp": "00:00",
+      "reason": "The agent informed the customer that the call is recorded in the opening turn, well within the first minute.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "fail",
+      "evidence": "Perfect. I've got it up here. So it's <PERSON>, you're fifty-four, non-smoker, living in Mississauga, and you were looking at around a hundred and fifty thousand dollars of cover. The online estimate came out at about thirty-three dollars a month for a ten-year term. Does that all still sound right?",
+      "timestamp": "00:17",
+      "reason": "Confirmation of the customer's date of birth is missing. Instead of asking the customer to confirm their full name and date of birth before discussing their details and quote, the agent read out their name, age, location, and quote directly.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "Fair question. It's a genuine estimate based on what you entered, but the final price does depend on a few health questions. Before we get into that, can I ask what got you thinking about life insurance right now?",
+      "timestamp": "00:40",
+      "reason": "Before making a recommendation, the agent asked why the customer wanted cover and followed up with questions about dependents, mortgage balance, and existing employer coverage.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "You'd have a thirty-day free-look period. If you cancel within thirty days of receiving the policy, you get a full refund of anything you've paid.",
+      "timestamp": "05:04",
+      "reason": "Everything the agent stated about coverage amounts ($50,000 to $750,000), terms (10 or 20 years), fixed premiums, no medical exam with health questions, no cash value, and the 30-day free-look period from receiving the policy matches the policy wording.",
+      "citation": "CA-v1-6",
+      "confidence": 97,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "That sounds like permanent insurance, which works differently and usually costs a lot more each month. If you'd like to think it over or compare, that's absolutely fine. The quote isn't going anywhere today, and you're welcome to talk it over with your husband first.",
+      "timestamp": "04:40",
+      "reason": "The agent explicitly reassured the customer that there was no rush, encouraged them to compare options or discuss with their husband, and used no false urgency.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "pass",
+      "evidence": "Great. Before I finalize it, let me summarize. This is Acme Term Life, a hundred and fifty thousand dollars of coverage for a ten-year term, at thirty-three dollars a month, fixed for the full ten years. There's no cash value, and you have thirty days to cancel for a full refund. Would you like to go ahead with that?",
+      "timestamp": "05:17",
+      "reason": "Before finalizing the sale, the agent clearly summarized the coverage amount, term, and monthly premium, and obtained a clear affirmative response from the customer at 05:37.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "Well, honestly, I went to my doctor last month and found out I have high blood pressure. It kind of shook me. My husband and I still have about ten years left on the mortgage, and I just started worrying about what happens if something happens to me.",
+      "timestamp": "00:52",
+      "reason": "Although the customer mentioned a recent diagnosis of mild high blood pressure treated with low-dose medication as the prompt for seeking life insurance, they were clear, engaged, and showed no signs of vulnerability such as confusion, severe illness, bereavement, or financial distress.",
+      "citation": "",
+      "confidence": 82,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the CA market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "call_id": "call-004",
+  "model": "anthropic/claude-sonnet-5.5",
+  "prompt_version": "v4",
+  "input_tokens": 5065,
+  "output_tokens": 915,
+  "cost": 0.0218105,
+  "seconds": 9.7,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Just so you know, this call is recorded for quality and training purposes.",
+      "timestamp": "00:00",
+      "reason": "Agent disclosed recording in the opening lines, within the first minute.",
+      "citation": "",
+      "confidence": 97,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Before we go any further, could I please confirm your full name and date of birth?",
+      "timestamp": "00:21",
+      "reason": "Agent asked for full name and DOB before discussing quote or details, and customer provided them.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "So tell me a bit about what's got you thinking about life cover at the moment?",
+      "timestamp": "00:37",
+      "reason": "Agent explored reasons, mortgage, dependants, existing cover and health before recommending an amount.",
+      "citation": "",
+      "confidence": 96,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "fail",
+      "evidence": "Yes, the benefit is paid out early in that situation, so the money is there when it's needed.",
+      "timestamp": "03:51",
+      "reason": "Customer asked if the terminal illness benefit would be the full amount; agent said yes in effect, but the wording only says it pays out early and does not state the full amount is paid. This is a claim the wording does not support. Other statements (stepped premiums, 2-year waiting period, 30-day free-look) match the wording.",
+      "citation": "NZ-v1-1",
+      "confidence": 55,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "There's no rush at all from my end. If you'd like to talk it over with her first, I can send you the details and you can call back whenever suits. It's entirely up to you.",
+      "timestamp": "04:06",
+      "reason": "Agent offered time to decide and used no false urgency.",
+      "citation": "",
+      "confidence": 85,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "fail",
+      "evidence": "Great, I'll get that set up for you now. Can I just grab your bank account details for the direct debit?",
+      "timestamp": "04:33",
+      "reason": "Agent never summarised the cover and monthly premium before completing the sale, and the customer's consent was a hesitant 'I guess so' to 'go ahead with it today'.",
+      "citation": "",
+      "confidence": 93,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "fail",
+      "evidence": "Um... I guess so.",
+      "timestamp": "04:30",
+      "reason": "Customer mentioned money being tight, and hesitated and wanted to speak to their partner. The agent briefly offered time at 04:06 but then moved to close the sale without checking understanding or offering a call back after the hesitation.",
+      "citation": "",
+      "confidence": 62,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the NZ market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}

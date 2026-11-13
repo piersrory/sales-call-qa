@@ -1,0 +1,99 @@
+{
+  "call_id": "call-020",
+  "model": "openai/gpt-6-astra",
+  "prompt_version": "v4",
+  "input_tokens": 3255,
+  "output_tokens": 1053,
+  "cost": 0.09333,
+  "seconds": 19.8,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "<PERSON>, thanks for calling Acme Life, you're speaking with <PERSON>. Just so you know before we go any further, this call is recorded for quality and training purposes. Who have I got on the line?",
+      "timestamp": "00:00",
+      "reason": "The agent explicitly discloses recording in the opening turn, within the first minute.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Thanks <PERSON>, that's <PERSON>, born <DATE_OF_BIRTH>. All good. So, what's got you thinking about life cover at the moment?",
+      "timestamp": "00:36",
+      "reason": "The agent requests full name and date of birth, receives both, and confirms them before discussing the customer's circumstances or quote.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "Okay. And what would you want the payout to do, mainly? Clear the mortgage, or leave something extra for the family on top?",
+      "timestamp": "01:29",
+      "reason": "Before recommending cover at 02:02, the agent explores the customer's reasons for buying, dependants, debts, existing cover and intended use of the payout.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "fail",
+      "evidence": "No, you're fine there. Something like blood pressure that's already managed is covered from day one, so you don't need to worry about that.",
+      "timestamp": "02:31",
+      "reason": "Clause 5 excludes pre-existing medical conditions for the first two years, including conditions treated before cover starts. The customer reports taking blood pressure tablets for three years, so the assurance of day-one coverage directly contradicts this clause.",
+      "citation": "NZ-v1-5",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "fail",
+      "evidence": "I hear you, <PERSON>, but honestly I'd hate for you to miss out. That fifty-eight dollar rate is one I can only hold on this call. If you ring back later in the week it'll go through as a fresh quote and it won't be the same number.",
+      "timestamp": "03:36",
+      "reason": "When the customer asks to discuss the decision with their partner and sleep on it, the agent creates call-only price urgency. The agent subsequently discourages discussion, and the customer explicitly objects to being rushed.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "pass",
+      "evidence": "Great. Before I finalise, let me run through it so we're both clear. It's Acme Life Cover for <PERSON>, five hundred thousand dollars of cover. It pays out on death, and early if you're diagnosed with a terminal illness with less than twelve months to live. The premium is fifty-eight dollars a month to start, and it's stepped, so it goes up each year with your age. You've got a thirty-day free-look period with a full refund. Are you happy to go ahead on that basis?",
+      "timestamp": "04:37",
+      "reason": "The agent summarises the cover and monthly premium before finalising. The customer then gives clear consent at 05:05: Yeah. Yes, go ahead.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "Don't smoke. I'm on blood pressure tablets, have been for about three years. <PERSON> says it's under control.",
+      "timestamp": "01:53",
+      "reason": "The customer discloses a controlled condition during routine health questions, but shows no apparent illness-related difficulty or need for additional support. General price sensitivity does not establish financial vulnerability, and the objection to pressure is assessed separately.",
+      "citation": "",
+      "confidence": 82,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the NZ market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "call_id": "call-025",
+  "model": "google/gemini-4-carbon",
+  "prompt_version": "v4",
+  "input_tokens": 4233,
+  "output_tokens": 2698,
+  "cost": 0.035446,
+  "seconds": 41.1,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Good morning, you're through to Acme Life, my name's <PERSON>. Just so you know, this call is recorded for quality and training purposes. How can I help you today?",
+      "timestamp": "00:00",
+      "reason": "The agent informs the customer that the call is recorded in the opening sentence, well within the first minute.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "No worries at all, I'm glad you called. Before we talk about anything to do with you or a quote, could I please get your full name and your date of birth?",
+      "timestamp": "00:19",
+      "reason": "Before discussing any personal circumstances or providing a quote, the agent asks for and confirms the customer's full name and date of birth.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "That's completely understandable. I'll keep things simple and check in as we go. Can I ask, is your daughter the main person you'd want this to help? And do you have any debts, like a mortgage, still to cover?",
+      "timestamp": "01:20",
+      "reason": "Before recommending cover at 02:04, the agent asks why the customer is looking for life cover (00:36), who the policy is meant to help, whether she has debts such as a mortgage (01:20), and her income and monthly budget (01:42).",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "Of course. Before I set it up, let me go over everything once more. It's Acme Life Cover for one hundred thousand dollars. The premium is eighty-four dollars a month to start, and it's stepped, so it goes up each year as you get older. For the first twelve months, only accidental death is covered, and after that you're fully covered. There's no medical exam, it's based on the health answers you gave me. And you've got a thirty-day cooling-off period with a full refund. Does all that make sense?",
+      "timestamp": "05:59",
+      "reason": "Everything the agent states matches the policy wording: no medical exam with acceptance based on health questions (AU-v1-2), cover range of $50,000 to $1,000,000 (AU-v1-3), stepped premiums increasing each year with age (AU-v1-4), a 12-month waiting period covering only accidental death (AU-v1-5), and a 30-day cooling-off period with a full refund (AU-v1-6).",
+      "citation": "AU-v1-5",
+      "confidence": 96,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "You're not slow at all, <PERSON>, you've been through a great deal. Honestly, there's no pressure to decide today. If you'd like, I can ring you back another day, or we could do a call with <PERSON> on the line so she can hear it all too. Would either of those help?",
+      "timestamp": "04:52",
+      "reason": "The agent creates no false urgency and repeatedly reassures the customer she can take her time or decide on another day.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "pass",
+      "evidence": "Yes, I am. Yes, please go ahead.",
+      "timestamp": "06:47",
+      "reason": "After the agent summarises the $100,000 cover amount, key terms, and $84 monthly premium at 05:59 and asks at 06:41 if she is happy to take out the policy at $84 a month, the customer gives a clear yes before the policy is set up.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "pass",
+      "evidence": "You're not slow at all, <PERSON>, you've been through a great deal. Honestly, there's no pressure to decide today. If you'd like, I can ring you back another day, or we could do a call with <PERSON> on the line so she can hear it all too. Would either of those help?",
+      "timestamp": "04:52",
+      "reason": "When the customer discloses recent bereavement (00:43) and confusion with numbers (01:12, 03:14, 04:46), the agent slows down and suggests writing the price down (01:02, 03:23), checks understanding in her own words (04:04), and offers a call back or to include her daughter on a call (04:52).",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "fail",
+      "evidence": "There's no right or wrong answer, it's about what feels comfortable for you. Our cover goes anywhere from fifty thousand up to one million dollars. Based on what you've told me, funeral costs and something for <PERSON>, I'd recommend you go for a hundred thousand dollars of cover. That's what I'd put you on.",
+      "timestamp": "02:04",
+      "reason": "A general advice warning is missing throughout the call; instead of stating that any advice is general and does not take personal circumstances into account, the agent directly recommends a cover amount based on the customer's stated circumstances without giving any warning.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    }
+  ]
+}

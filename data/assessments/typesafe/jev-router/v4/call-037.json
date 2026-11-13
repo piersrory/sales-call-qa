@@ -1,0 +1,99 @@
+{
+  "call_id": "call-037",
+  "model": "google/gemini-4-carbon",
+  "prompt_version": "v4",
+  "input_tokens": 3787,
+  "output_tokens": 1251,
+  "cost": 0.020084,
+  "seconds": 25.6,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "fail",
+      "evidence": "Hi, is that <PERSON>? It's <PERSON> calling from Acme Life. You filled in a call-back request on our website last night about our life cover.",
+      "timestamp": "00:00",
+      "reason": "A recording disclosure is missing from the opening lines and is not mentioned anywhere within the first minute of the call.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "fail",
+      "evidence": "Absolutely, I'll keep it tight. So I've got your form here. You've put down that you're 38, non-smoker, and you were after a quote for around $500,000 of cover. I've already run that through and it comes out at $62.40 a month to start with.",
+      "timestamp": "00:13",
+      "reason": "Confirming the customer's full name and date of birth is missing before the agent discusses the customer's details from the form and their quote.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "We can definitely look at that, but before I suggest whether $500,000 is the right figure, can I ask a few quick questions about your situation? What's prompting you to look at cover now?",
+      "timestamp": "00:34",
+      "reason": "Before commenting on or recommending a cover amount, the agent asks why the customer wants cover and follows up about their mortgage, business loan, and dependants.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "This is an important one. In the first 12 months, only accidental death is covered. So if you passed away from an illness in that first year, the policy wouldn't pay out. After the 12 months, you're covered for death from any cause, subject to the policy terms.",
+      "timestamp": "02:10",
+      "reason": "Everything the agent states about the cover range ($50,000 to $1,000,000), no medical exam, 12-month accidental death waiting period, stepped premiums recalculated by age each year, and 30-day cooling-off period with full refund matches the policy wording.",
+      "citation": "AU-v1-5",
+      "confidence": 97,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "No, nothing like that. The quote's based on your age and answers, so take the time you need. There's no pressure to decide on this call.",
+      "timestamp": "04:02",
+      "reason": "The agent creates no false urgency, supports the customer checking their superannuation first, and tells them to take the time they need.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "n/a",
+      "evidence": "Great. Then I think I'll hold off. I want to look at the super thing and talk to my partner about whether it should be more than five hundred.",
+      "timestamp": "04:12",
+      "reason": "No sale took place on the call as the customer chose to hold off.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "Right. That's the bit that worries me. I'm trying to budget the business for the next few years and I don't love something that creeps up.",
+      "timestamp": "03:07",
+      "reason": "The customer mentions normal business budgeting preferences and being busy at work, showing no signs of vulnerability such as confusion, bereavement, illness, or financial distress.",
+      "citation": "",
+      "confidence": 93,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "pass",
+      "evidence": "Sure. So Acme Life Cover pays a lump sum if you pass away. You can pick anywhere from $50,000 up to $1,000,000. Given the mortgage and the loan you've mentioned, $500,000 would roughly cover those debts, though it wouldn't leave a lot extra for your daughter. Some people in a similar spot look a bit higher. I should say that's general information only, it doesn't take into account your full personal circumstances or finances, so you'd want to weigh it up against your own situation.",
+      "timestamp": "01:23",
+      "reason": "The agent explicitly warns the customer that the information is general only and does not take into account their personal circumstances or finances.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    }
+  ]
+}

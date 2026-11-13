@@ -1,0 +1,99 @@
+{
+  "call_id": "call-019",
+  "model": "openai/gpt-6.1-sol",
+  "prompt_version": "v4",
+  "input_tokens": 3231,
+  "output_tokens": 1095,
+  "cost": 0.019026,
+  "seconds": 18.9,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "fail",
+      "evidence": "Good afternoon, thanks for calling Acme Life, this is <PERSON>. How can I help you today?",
+      "timestamp": "00:00",
+      "reason": "The recording disclosure is missing from the opening and is not given within the first minute.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Thanks, <PERSON>. That's <PERSON>, born <DATE_OF_BIRTH>. Got it. So we're talking about Acme Term Life. It's a simple policy. You pick an amount of coverage and a term, and if you pass away during that term, your beneficiaries get the payout.",
+      "timestamp": "00:26",
+      "reason": "The agent requests, receives and confirms the customer's full name and date of birth before discussing their circumstances or quote.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "No real catch, but I'd rather understand your situation before I suggest anything. What's got you looking into life insurance right now?",
+      "timestamp": "00:45",
+      "reason": "Before recommending cover, the agent establishes the customer's reason for seeking insurance and asks follow-up questions about the mortgage and household income.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "No. The premium is fixed for the whole term. It's $87 in year one and $87 in year twenty.",
+      "timestamp": "03:16",
+      "reason": "The fixed-premium statement matches clause 4. No statement demonstrably contradicts the supplied wording. Customer-specific pricing and comparative pricing claims are not established as incorrect by that wording. The activation statement does not establish that acceptance or first-premium requirements were bypassed.",
+      "citation": "CA-v1-4",
+      "confidence": 86,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "That's completely fine. There's no deadline on my end. The quote is based on your age and answers, so you can take some time, talk it over with your partner, and call back whenever you're ready. Or we can set it up today if you'd prefer. Whatever works for you.",
+      "timestamp": "03:59",
+      "reason": "The agent explicitly allows time to consider the decision, discuss it with the customer's partner and call back, without creating urgency.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "fail",
+      "evidence": "Okay. So, do you want to go ahead with it?",
+      "timestamp": "04:43",
+      "reason": "The agent does not summarise the cover and monthly premium when seeking final agreement. The customer gives a tentative response, and the agent proceeds without obtaining an unequivocal confirmation.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "Nothing. I had a shoulder thing from work a couple of years ago, but that's done. Physio, that's it.",
+      "timestamp": "02:51",
+      "reason": "No signs of current vulnerability are evident. The customer describes a resolved past injury; reluctance about phone sales and ordinary family financial planning do not themselves establish vulnerability.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the CA market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}

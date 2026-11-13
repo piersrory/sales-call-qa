@@ -1,0 +1,99 @@
+{
+  "call_id": "call-011",
+  "model": "google/gemini-4-carbon",
+  "prompt_version": "v4",
+  "input_tokens": 3867,
+  "output_tokens": 1150,
+  "cost": 0.019234,
+  "seconds": 23.8,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Good afternoon, thanks for calling Acme Life. My name is <PERSON>. Before we go any further, I should let you know this call is recorded for quality and training purposes. Who am I speaking with today?",
+      "timestamp": "00:00",
+      "reason": "The agent discloses that the call is recorded in the opening turn within the first minute.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Thank you, <PERSON>, born <DATE_OF_BIRTH>. That's all confirmed. Now, I'll go slowly, and please stop me any time you'd like me to repeat something. Is that alright?",
+      "timestamp": "01:06",
+      "reason": "The agent asks for and confirms the customer's full name and date of birth before discussing product details or generating a quote.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "fail",
+      "evidence": "For most people around your age, I'd recommend two hundred and fifty thousand dollars over twenty years. That's what I'd go with for you. Let me run through the health questions and I can give you a price on that.",
+      "timestamp": "02:59",
+      "reason": "Before recommending $250,000 of cover over 20 years, the agent never asked about the customer's financial circumstances, dependants, or why they wanted cover. Those needs assessment questions are completely missing.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "Sure. Acme Term Life pays a lump sum to the people you choose if you pass away during the term of the policy. You can pick coverage anywhere from fifty thousand to seven hundred and fifty thousand dollars. There's no medical exam. Instead, I ask you a few health questions, and acceptance depends on your answers.",
+      "timestamp": "01:45",
+      "reason": "All product statements made by the agent—coverage from $50,000 to $750,000, 10 or 20 year terms, fixed premiums, no medical exam with health questions, no cash value, and a 30-day free-look period starting from receipt of the policy—accurately match the policy wording.",
+      "citation": "CA-v1-1",
+      "confidence": 96,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "There's a thirty-day free-look period. If within thirty days you or your daughter look it over and decide it's not right, you can cancel and you'll get a full refund of anything you've paid. But please don't feel you need to decide today. I can call back tomorrow evening when your daughter's home if you'd prefer.",
+      "timestamp": "04:54",
+      "reason": "The agent applies no urgency or pressure, explicitly noting there is no deadline on the quote and encouraging the customer to take time or discuss it with their daughter.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "pass",
+      "evidence": "Yes. Yes, I'd like to go ahead.",
+      "timestamp": "06:01",
+      "reason": "At 05:42 the agent clearly summarises the cover ($250,000 over 20 years) and monthly premium ($96/month) and obtains a clear 'Yes' from the customer before setting up the policy.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "pass",
+      "evidence": "That's completely understandable. If at any point you'd rather have your daughter on the line, or have me call back when she's home, I'm happy to do that. Would you like to carry on for now, or would you prefer a call back?",
+      "timestamp": "01:26",
+      "reason": "When the customer mentions recovering from a stroke, feeling slow, Confusion/needing repeats, and being on a pension, the agent slows down, repeats questions patiently, checks understanding in the customer's own words (05:24), and repeatedly offers to call back or involve the customer's daughter.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the CA market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}

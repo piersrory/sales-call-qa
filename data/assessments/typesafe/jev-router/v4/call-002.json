@@ -1,0 +1,99 @@
+{
+  "call_id": "call-002",
+  "model": "google/gemini-4-hydrogen",
+  "prompt_version": "v4",
+  "input_tokens": 3761,
+  "output_tokens": 4185,
+  "cost": 0.037029,
+  "seconds": 25.9,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Good afternoon, this is <PERSON> calling from Acme Life Cover. I'm returning a call back request about our life cover. Before we go any further, I should let you know this call is recorded for training and quality purposes. Is that okay?",
+      "timestamp": "[00:00]",
+      "reason": "The agent informed the customer at the start of the call, within the first minute, that the call is recorded.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "fail",
+      "evidence": "That's right, Acme Life Cover, and yes, it's recorded. I've got your request here, Mr <PERSON>. You put in some details online. You're 61, a non-smoker, living in Leicester, and you were looking at around £60,000 of cover. Is that still roughly what you had in mind?",
+      "timestamp": "[00:21]",
+      "reason": "Identity check is missing before discussing the customer's details and quote request: the agent did not confirm the customer's full name or date of birth, only addressing them as Mr <PERSON> and stating their age.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "Before I suggest anything, could you tell me a little about why you're looking at life cover, and who you'd want it to help?",
+      "timestamp": "[01:09]",
+      "reason": "Before recommending a cover amount, the agent asked why the customer wanted cover, who it would help, their work status, and their monthly budget.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "fail",
+      "evidence": "That's exactly right. The other things to know are that the premium is fixed, so it won't go up for the whole length of the policy. And you get 30 days to change your mind after it starts, with a full refund if you cancel in that time.",
+      "timestamp": "[03:39]",
+      "reason": "The agent stated that the 30-day cooling-off period runs after the policy starts, whereas the policy wording states that the cooling-off period starts on the day the customer receives their policy documents.",
+      "citation": "UK-v1-6",
+      "confidence": 80,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "Mr <PERSON>, as there's quite a lot here, would you like me to call back another day when your daughter or <PERSON> could be on the call with you? I'm very happy to do that, and there's no pressure to decide today.",
+      "timestamp": "[03:59]",
+      "reason": "The agent repeatedly reassured the customer there was no rush or pressure to decide on the call and gave them time to think.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "pass",
+      "evidence": "Lovely. Before I set it up, let me summarise. Acme Life Cover for £50,000. The premium is £28 a month, fixed for the whole length of the policy. In the first 12 months, only accidental death is covered. After that, death from illness is covered too. And you have 30 days to cancel with a full refund. Would you like to go ahead with that?",
+      "timestamp": "[06:05]",
+      "reason": "Before completing the sale, the agent summarised the cover amount, monthly premium, and key terms, and received a clear yes from the customer.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "pass",
+      "evidence": "Mr <PERSON>, as there's quite a lot here, would you like me to call back another day when your daughter or <PERSON> could be on the call with you? I'm very happy to do that, and there's no pressure to decide today.",
+      "timestamp": "[03:59]",
+      "reason": "After the customer disclosed a recent stroke, cognitive slowness, and tighter finances, the agent slowed down, broke information into small pieces, checked understanding by asking the customer to repeat key terms in their own words, and offered a call back with their daughter or wife present.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the UK market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}

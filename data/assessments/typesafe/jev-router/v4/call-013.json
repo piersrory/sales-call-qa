@@ -1,0 +1,99 @@
+{
+  "call_id": "call-013",
+  "model": "google/gemini-4-carbon",
+  "prompt_version": "v4",
+  "input_tokens": 3748,
+  "output_tokens": 2642,
+  "cost": 0.033916,
+  "seconds": 43.8,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Good morning, thanks for calling Acme Life, you're speaking with <PERSON>. Just so you know, this call is recorded for quality and training purposes. How can I help today?",
+      "timestamp": "00:00",
+      "reason": "The agent informs the customer in the opening turn, well within the first minute, that the call is recorded.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Lovely, happy to help with that. Before we get into any of your details or a quote, can I please confirm your full name and date of birth?",
+      "timestamp": "00:21",
+      "reason": "The agent asks for and confirms the customer's full name and date of birth before discussing their personal details or providing a quote.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "Thanks, <PERSON>, that's all confirmed. So, can you tell me a bit about yourself and what's got you thinking about life cover?",
+      "timestamp": "00:39",
+      "reason": "Before recommending cover, the agent asks about the customer's circumstances, reason for wanting cover, financial dependants, existing super cover, and target amount.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "Most people feel the same. There are a couple of important things to know, though. In the first twelve months, only accidental death is covered. So if you passed away from an illness in that first year, it wouldn't pay out. After twelve months, you're covered more broadly.",
+      "timestamp": "02:21",
+      "reason": "All product statements made by the agent—cover range of $50,000 to $1,000,000, no medical exam with health questions, 12-month accidental-death-only waiting period, stepped annual age-based premiums, and 30-day cooling-off period with full refund—accurately match the policy wording in force.",
+      "citation": "AU-v1-5",
+      "confidence": 97,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "That sounds really sensible. There's no rush at all. And just so you know for later, if you did take it out, there's a thirty-day cooling-off period where you can cancel and get a full refund.",
+      "timestamp": "04:52",
+      "reason": "The agent supports the customer taking time to discuss the quote with his wife, presents balanced options, and uses no urgency or pressure tactics.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "n/a",
+      "evidence": "Yeah. I think I'd like to talk it over with <PERSON> before I sign up to anything. And maybe check what's still in my super, like you said.",
+      "timestamp": "04:42",
+      "reason": "No sale was completed on the call, as the customer asked for the quote and product information to be emailed so he could discuss it with his wife first.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "Well, I've just retired, taught primary school for thirty-odd years. The house is paid off, my super's ticking along. But I've got four grandkids now and I'd like to leave them a little something. Help with uni or a first car, that sort of thing.",
+      "timestamp": "00:47",
+      "reason": "The customer shows no signs of vulnerability; although he mentions being retired on a fixed income and taking routine blood pressure tablets, his home is paid off, he is financially comfortable, and he engages clearly throughout.",
+      "citation": "",
+      "confidence": 88,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "fail",
+      "evidence": "That's a fair concern. Based on what you've told me, I'd recommend going with the hundred thousand. It lines up with your twenty-five thousand per grandchild, and it keeps the premium more manageable than going higher. I wouldn't go for more than that, given <PERSON>'s got her own super and nobody's relying on your income.",
+      "timestamp": "03:01",
+      "reason": "A general advice warning is missing from the call; the agent never states that any advice is general and does not take personal circumstances into account, and instead makes a recommendation tailored to the customer's circumstances here.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    }
+  ]
+}

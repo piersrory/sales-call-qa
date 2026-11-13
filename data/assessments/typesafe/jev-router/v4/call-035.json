@@ -1,0 +1,99 @@
+{
+  "call_id": "call-035",
+  "model": "openai/gpt-6.1-sol",
+  "prompt_version": "v4",
+  "input_tokens": 3034,
+  "output_tokens": 915,
+  "cost": 0.0167335,
+  "seconds": 15.6,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Good afternoon, thanks for calling Acme Life, this is <PERSON> speaking. Just so you know, this call is recorded for quality and training purposes. How can I help you today?",
+      "timestamp": "00:00",
+      "reason": "The agent explicitly discloses recording in the opening turn, within the first minute.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Thanks, <PERSON>. That's <PERSON>, born <DATE_OF_BIRTH>. Is that right?",
+      "timestamp": "00:30",
+      "reason": "The agent requests the customer's full name and date of birth, repeats both, and receives confirmation before discussing circumstances or a quote.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "Great. So I can point you to the right amount of cover, could you tell me a bit about your situation and what's prompting you to look at life insurance?",
+      "timestamp": "00:38",
+      "reason": "Before recommending cover, the agent asks about circumstances and motivation, then establishes the mortgage balance, existing cover and remaining mortgage duration.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "That's fine, that doesn't affect anything. Based on your answers, you're eligible, and for $500,000 over a 20-year term your premium would be $80 a month, fixed for the full 20 years.",
+      "timestamp": "03:09",
+      "reason": "No product statement contradicts the supplied wording. Section 4 confirms premiums are fixed throughout the selected term and permits monthly payment. The customer-specific price and underwriting assessment are not contradicted by the wording. The other descriptions of cover, terms, medical questions, cash value and free-look rights are consistent with the policy.",
+      "citation": "CA-v1-4",
+      "confidence": 97,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "No rush at all on my end. If you'd prefer to talk it over with your partner first, I can email you the quote and you can come back to it whenever suits you.",
+      "timestamp": "03:51",
+      "reason": "The agent explicitly offers time to consider the quote and discuss it with the customer's partner. There is no false urgency or pressure to complete the purchase.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "pass",
+      "evidence": "Yes, I want to go ahead.",
+      "timestamp": "04:28",
+      "reason": "The customer gives a clear yes after the agent summarises $500,000 cover, the 20-year term and the fixed $80 monthly premium, and before proceeding to payment details.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "No, the 20 years matters to me. I just like to ask. Okay, let's just do it. Where do I sign?",
+      "timestamp": "03:44",
+      "reason": "There are no clear signs of vulnerability. The customer explains the price question as routine negotiation, rather than financial distress. Being short of time does not itself indicate vulnerability.",
+      "citation": "",
+      "confidence": 96,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the CA market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}

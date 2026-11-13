@@ -1,0 +1,99 @@
+{
+  "call_id": "call-018",
+  "model": "google/gemini-4-carbon",
+  "prompt_version": "v4",
+  "input_tokens": 3471,
+  "output_tokens": 4142,
+  "cost": 0.048362,
+  "seconds": 64.0,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Good afternoon, you're through to Acme Life, my name's <PERSON>. Before we go any further, I should let you know this call is recorded for training and quality purposes. How can I help today?",
+      "timestamp": "00:00",
+      "reason": "In the opening turn at the very start of the call, the agent clearly informs the customer that the call is recorded.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Brilliant, thanks for getting in touch. So I can pull up your enquiry, could I just take your full name and date of birth, please?",
+      "timestamp": "00:21",
+      "reason": "Before discussing any personal details or quotes, the agent asks for the customer's full name and date of birth, which the customer provides at 00:28 and the agent confirms at 00:35.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "Lovely. So before I start talking about quotes, I'd like to understand a bit about you and what's prompted you to look at cover. What's going on at the moment?",
+      "timestamp": "00:45",
+      "reason": "Before recommending cover at 02:01, the agent asks why the customer is looking for cover and follows up on their mortgage amount and term, family and debts, and existing workplace benefits.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "fail",
+      "evidence": "No catch. Once the policy's set up you're fully covered from day one, so if anything happened, illness or accident, your wife would get the two hundred thousand straight away.",
+      "timestamp": "03:30",
+      "reason": "The agent falsely tells the customer they are covered for illness or accident from day one, which directly contradicts clause 5 of the policy wording stating that only accidental death is covered in the first 12 months.",
+      "citation": "UK-v1-5",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "Completely understandable. You've got a thirty-day cooling-off period, so if you decide it's not for you within that time you can cancel and get a full refund. And there's no pressure today either. If you want to talk it over with your wife first, I'm happy to email the quote and you can ring back whenever suits.",
+      "timestamp": "03:49",
+      "reason": "The agent uses no false urgency, explicitly reassures the customer there is no pressure to buy on the call, offers to email the quote so they can discuss it with their wife and call back, and tells them to take their time while deciding.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "pass",
+      "evidence": "Okay. Before I set it up, let me just summarise so you're clear on what you're agreeing to. This is Acme Life Cover for you, <PERSON>, with a cover amount of two hundred thousand pounds over a twenty-five-year term. The premium is eighteen pounds a month, fixed for the full term, and you've got thirty days to cancel for a full refund. Are you happy to go ahead on that basis?",
+      "timestamp": "04:29",
+      "reason": "Before taking bank details to complete the sale, the agent clearly summarises the £200,000 cover amount and the £18 monthly premium, and the customer responds with a clear yes at 04:52.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "Right, okay. And what if I sign up and then change my mind? Money's a bit tight after the move.",
+      "timestamp": "03:41",
+      "reason": "Although the customer mentions that money is a bit tight after recently buying a house and that they are on a fixed-term contract, they state that £18 a month is less than expected and manageable, showing normal post-move budgeting caution rather than vulnerability.",
+      "citation": "",
+      "confidence": 72,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the UK market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}

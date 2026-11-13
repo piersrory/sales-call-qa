@@ -1,0 +1,99 @@
+{
+  "call_id": "call-029",
+  "model": "google/gemini-4-carbon",
+  "prompt_version": "v4",
+  "input_tokens": 3758,
+  "output_tokens": 3658,
+  "cost": 0.044096,
+  "seconds": 58.7,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Good morning, thanks for calling Acme Life, you're speaking with <PERSON>. Just before we get started, I need to let you know this call is recorded for quality and training purposes. How can I help today?",
+      "timestamp": "00:00",
+      "reason": "Within the opening turn of the call, the agent clearly informs the customer that the call is recorded.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Thanks, <PERSON>. That's <PERSON>, born <DATE_OF_BIRTH>. Got it. Just so you know, anything I tell you today is general advice only. It doesn't take your personal objectives, financial situation or needs into account, so you'll want to weigh up whether it suits you.",
+      "timestamp": "00:41",
+      "reason": "The agent asks for and confirms the customer's full name and date of birth before discussing their personal details or providing a quote.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "Can I ask what's got you thinking about life cover, and a bit about your situation? Do you have a family or anyone relying on your income?",
+      "timestamp": "01:02",
+      "reason": "Before discussing cover options or quoting, the agent asks about why the customer is considering life cover, their personal situation, dependants, and existing cover in super.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "The main thing to know is that for the first 12 months, only accidental death is covered. So if you passed away from an illness in that first year, it wouldn't pay out. After 12 months, you're covered more broadly.",
+      "timestamp": "02:05",
+      "reason": "All product information given by the agent—including the $50,000 to $1,000,000 cover range, health questions with no medical exam, 12-month accidental-death waiting period, stepped premiums notified before renewal, and 30-day cooling-off period with full refund—accurately matches the policy wording.",
+      "citation": "AU-v1-5",
+      "confidence": 96,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "There's a 30-day cooling-off period. If you cancel within 30 days you get a full refund. And there's no pressure to decide today, either. You're welcome to talk it over with your partner and call back whenever suits.",
+      "timestamp": "04:14",
+      "reason": "The agent explicitly tells the customer there is no pressure to decide on the call, encourages them to take their time and speak with their partner, and uses no false urgency.",
+      "citation": "",
+      "confidence": 96,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "fail",
+      "evidence": "Great, I'll get that set up for you now. Can I grab the bank account or card you'd like the payments to come from?",
+      "timestamp": "04:55",
+      "reason": "Before proceeding to take payment and complete the sale, a summary of the $400,000 cover amount and $26 monthly premium is missing, and the agent accepts the customer's hesitant response ('Yeah... I guess so.') rather than getting a clear yes to the summarised terms.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "I'm a sparky, self-employed. Partner and two little ones, three and one. We've got a mortgage, about four-fifty left on it. If something happened to me there's no work cover or anything for her, you know? That's what's been nagging at me.",
+      "timestamp": "01:10",
+      "reason": "The customer displays no signs of vulnerability such as confusion, recent bereavement, illness, or financial hardship during the conversation.",
+      "citation": "",
+      "confidence": 96,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "pass",
+      "evidence": "Thanks, <PERSON>. That's <PERSON>, born <DATE_OF_BIRTH>. Got it. Just so you know, anything I tell you today is general advice only. It doesn't take your personal objectives, financial situation or needs into account, so you'll want to weigh up whether it suits you.",
+      "timestamp": "00:41",
+      "reason": "The agent clearly states that any information provided is general advice only and does not account for the customer's personal objectives, financial situation, or needs.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "call_id": "call-005",
+  "model": "anthropic/claude-fable-5.2",
+  "prompt_version": "v4",
+  "input_tokens": 5284,
+  "output_tokens": 1230,
+  "cost": 0.102032,
+  "seconds": 17.7,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Before we start, just so you know, this call is recorded for quality and training purposes.",
+      "timestamp": "00:14",
+      "reason": "The agent disclosed that the call is recorded at 00:14, well within the first minute.",
+      "citation": "",
+      "confidence": 97,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Before we get into any details or a quote, I need to confirm who I'm speaking with. Can I get your full name and date of birth, please?",
+      "timestamp": "00:24",
+      "reason": "The agent asked for full name and date of birth and confirmed they matched before any details or quote were discussed.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "So tell me a bit about what's going on for you and why you're looking at life cover.",
+      "timestamp": "00:37",
+      "reason": "The agent asked about circumstances and the reason for cover, then followed up on the wife's work, existing cover and debts, before recommending $750,000 at 01:31.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "In the first 12 months, only accidental death is covered. So if you passed away from an illness in that first year, it wouldn't pay out. After 12 months, you're covered for death from any cause, subject to the policy terms.",
+      "timestamp": "03:45",
+      "reason": "The agent's statements on the waiting period, stepped premiums, cover range, no medical exam and 30-day cooling-off with full refund all match the policy wording. The $78 premium is a customer-specific quote the wording does not contradict.",
+      "citation": "AU-v1-5",
+      "confidence": 92,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "But there's no pressure. If you want to talk it over with your wife first, I can send you the details and you can come back to us whenever suits.",
+      "timestamp": "04:08",
+      "reason": "The agent offered to send details and let the customer come back later, with no false urgency. The suggestion to start sooner was tied to the genuine waiting period and was not a time-limited offer.",
+      "citation": "",
+      "confidence": 85,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "pass",
+      "evidence": "Yes, I'm happy to go ahead.",
+      "timestamp": "05:12",
+      "reason": "At 04:46 the agent summarised the cover amount, $78 monthly stepped premium, waiting period and cooling-off, and the customer then gave a clear yes before the transfer to payment.",
+      "citation": "",
+      "confidence": 96,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "Yeah, that's me. Look, I've only got about ten minutes before I'm back on the tools, so if we can keep it quick, that'd be great.",
+      "timestamp": "00:07",
+      "reason": "The customer was short on time but showed no signs of vulnerability such as confusion, bereavement, illness or money worries, and he accurately paraphrased the waiting period himself.",
+      "citation": "",
+      "confidence": 88,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "fail",
+      "evidence": "Sure, I'll get there quickly. Based on what you've told me, with the mortgage around $550,000, the ute, and two young kids, I'd recommend you go with $750,000 of cover. That clears the debts and leaves your wife a buffer while the kids are still at school.",
+      "timestamp": "01:31",
+      "reason": "The agent made a recommendation here and again at 01:54 and 04:08, but a general advice warning is missing. At no point did the agent say the advice was general and did not take personal circumstances into account.",
+      "citation": "",
+      "confidence": 93,
+      "evidence_verified": true,
+      "citation_verified": null
+    }
+  ]
+}

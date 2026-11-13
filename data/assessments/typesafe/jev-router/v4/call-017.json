@@ -1,0 +1,99 @@
+{
+  "call_id": "call-017",
+  "model": "google/gemini-4-carbon",
+  "prompt_version": "v4",
+  "input_tokens": 3958,
+  "output_tokens": 5282,
+  "cost": 0.060736,
+  "seconds": 70.4,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Good morning, thanks for calling Acme Life, you're speaking with <PERSON>. Just so you know, this call is recorded for quality and training purposes. How can I help you today?",
+      "timestamp": "00:00",
+      "reason": "The agent discloses at the start of the call, well within the first minute, that the call is recorded.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Of course, happy to help. Before we get into your details or any quotes, could I please confirm your full name and date of birth?",
+      "timestamp": "00:19",
+      "reason": "Before discussing any personal details or providing a quote, the agent asks for and confirms the customer's full name and date of birth.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "Thanks, <PERSON>. That's all confirmed. Before I tell you about the cover itself, do you mind if I ask a little about your situation and what's got you thinking about life insurance?",
+      "timestamp": "00:33",
+      "reason": "Before discussing or recommending cover, the agent asks about the customer's situation, why they want cover, existing super cover, and target cover amount.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "Fair question. There are two main things to know. First, in the first twelve months of the policy, only accidental death is covered. So if you passed away from an illness in that first year, it wouldn't pay out. After twelve months, you're covered more broadly.",
+      "timestamp": "02:10",
+      "reason": "All product statements made by the agent accurately match the policy wording in force, including the 12-month accidental-death waiting period, the $50,000 to $1,000,000 cover range, no medical exam, annual stepped premium increases notified in advance, and the 30-day cooling-off period with full refund.",
+      "citation": "AU-v1-5",
+      "confidence": 96,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "That's completely fine, <PERSON>. There's no rush at all. You're welcome to talk it over with her and call back whenever suits you, and the quote's based on your answers, so we can always run it again.",
+      "timestamp": "04:00",
+      "reason": "The agent reassures the customer there is no rush, encourages them to take time to discuss it with their partner, and creates no false urgency.",
+      "citation": "",
+      "confidence": 97,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "fail",
+      "evidence": "You could, yes. It's entirely up to you whether you go ahead today or have a think first. Would you like me to set it up now?",
+      "timestamp": "04:30",
+      "reason": "A summary of the $100,000 cover amount and $74 monthly premium before completing the sale is missing here and prior to activation at 05:25, and the agent also fails to obtain a clear yes, proceeding after the customer hesitantly says Uh... I guess so at 04:37.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "No, not at all. I've just retired, actually. Taught primary school for thirty-odd years out at Penrith. The house is paid off, the wife and I are comfortable enough, but we've got four grandkids now and I'd like to leave them a little something. Help with uni or a first car, that sort of thing.",
+      "timestamp": "00:43",
+      "reason": "The customer states their house is paid off and they are financially comfortable, asks clear questions throughout, and shows no signs of confusion, bereavement, serious illness, or money worries.",
+      "citation": "",
+      "confidence": 88,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "pass",
+      "evidence": "Not silly at all. Our cover goes from fifty thousand up to a million dollars, so a hundred thousand sits comfortably in that range. I should mention that anything I tell you today is general advice only, and it doesn't take into account your personal objectives, financial situation or needs, so it's worth thinking about whether it suits you.",
+      "timestamp": "01:33",
+      "reason": "The agent clearly states that the information is general advice only and does not take into account the customer's personal objectives, financial situation, or needs.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    }
+  ]
+}

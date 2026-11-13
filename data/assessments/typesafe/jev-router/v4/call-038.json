@@ -1,0 +1,99 @@
+{
+  "call_id": "call-038",
+  "model": "google/gemini-4-hydrogen",
+  "prompt_version": "v4",
+  "input_tokens": 4049,
+  "output_tokens": 3346,
+  "cost": 0.0311685,
+  "seconds": 22.6,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Good afternoon, you're through to Acme Life, <PERSON> speaking. Just so you know, this call is recorded for training and quality purposes. How can I help?",
+      "timestamp": "[00:00]",
+      "reason": "The agent disclosed that the call is recorded in the opening turn within the first minute.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Fair enough, I'll keep it straightforward. Before I look at anything personal or give you a quote, can I take your full name and date of birth, please?",
+      "timestamp": "[00:19]",
+      "reason": "Before discussing personal details or giving a quote, the agent asked for and confirmed the customer's full name and date of birth.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "Lovely. So before I suggest anything, can you tell me a bit about your situation and what's made you look at cover now?",
+      "timestamp": "[00:40]",
+      "reason": "Before recommending a cover amount, the agent asked about the customer's situation, reason for seeking cover, mortgage term, and whether they wanted extra cover for the family.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "There's no medical exam, but there are a few health questions, and whether we can accept you depends on your answers. The other thing to be aware of is that in the first twelve months, only accidental death is covered. After that first year, you're covered for death from any cause, subject to the policy terms.",
+      "timestamp": "[01:45]",
+      "reason": "Everything the agent stated about the cover range, health questions, 12-month accidental death waiting period, fixed premiums, and 30-day cooling-off period matched the policy wording.",
+      "citation": "UK-v1-5",
+      "confidence": 95,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "You've got a thirty-day cooling-off period. If you cancel within that, you get a full refund. And honestly, there's no rush today either. If you'd rather talk it over with her first and ring back, that's absolutely fine.",
+      "timestamp": "[03:13]",
+      "reason": "The agent explicitly told the customer there was no rush and that they could talk it over with their partner and call back.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "fail",
+      "evidence": "Okay. So, do you want to go ahead with it?",
+      "timestamp": "[03:32]",
+      "reason": "Before proceeding to set up the direct debit, the agent asked to go ahead without summarising the cover amount and monthly premium, and the customer only responded with a hesitant 'I guess so.' rather than a clear yes.",
+      "citation": "",
+      "confidence": 90,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "The customer did not show signs of vulnerability such as confusion, recent bereavement, illness, or money worries during the call.",
+      "citation": "",
+      "confidence": 95,
+      "evidence_verified": null,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the UK market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}

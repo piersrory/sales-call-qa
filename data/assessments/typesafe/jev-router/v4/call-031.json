@@ -1,0 +1,99 @@
+{
+  "call_id": "call-031",
+  "model": "openai/gpt-6.1-sol",
+  "prompt_version": "v4",
+  "input_tokens": 3215,
+  "output_tokens": 1199,
+  "cost": 0.020026,
+  "seconds": 20.2,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Hi, thanks for calling Acme Life, you're speaking with <PERSON>. Just so you know, this call is recorded for quality and training purposes. How can I help you today?",
+      "timestamp": "00:00",
+      "reason": "The agent explicitly discloses recording in the opening turn, within the first minute.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Great, thanks, Mr. <PERSON>, that's all confirmed. So tell me a bit about your situation. What's got you looking at life insurance right now?",
+      "timestamp": "00:46",
+      "reason": "The agent requests full name and date of birth, receives both, and confirms them before discussing the customer's circumstances or recommending cover.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "Okay, that makes sense. And how much is left on the mortgage, roughly? Any other debts or anyone else who depends on you?",
+      "timestamp": "01:17",
+      "reason": "Before recommending cover, the agent establishes the customer's reason for insurance, mortgage balance, dependants and employment situation.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "Okay. So based on that, I'd be looking at something that covers the mortgage, so somewhere around $200,000. Coverage goes anywhere from $50,000 up to $750,000, there's no medical exam, acceptance is based on a few health questions, you pick a 10- or 20-year term, premiums are fixed for the whole term, and there's no cash value, it's pure protection. Given the mortgage, a 20-year term at around $200,000 would probably be the best fit.",
+      "timestamp": "01:52",
+      "reason": "No product statement contradicts the supplied wording. In particular, clause 4 confirms premiums remain fixed throughout either selected term. The statements about health-based pricing are not contradicted by the wording, and no actual premium is quoted.",
+      "citation": "CA-v1-4",
+      "confidence": 96,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "That's completely fine, there's no rush at all. Take whatever time you need. Would you like me to email you a summary of the product, or would you rather just call back when you're ready?",
+      "timestamp": "05:05",
+      "reason": "The agent accepts the customer's wish to defer, allows time to decide and offers written information or a later call without urgency.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "n/a",
+      "evidence": "Okay. Yes. I think... I don't want to decide this today. I want to sit with <PERSON>, and maybe our daughter, and go through it properly. And find the medication names.",
+      "timestamp": "04:52",
+      "reason": "No sale is completed. The customer postpones the decision, and the application and premium remain unfinished.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "fail",
+      "evidence": "Sure. So the main points again: up to $750,000 in coverage, no exam, 10 or 20 years, fixed premium, no cash value, 30-day free look with a full refund. For you I'd go 20 years, $200,000.",
+      "timestamp": "04:38",
+      "reason": "The customer discloses stroke-related memory and speech difficulties and repeatedly expresses confusion. After the customer says their head is getting full, the agent repeats another dense list rather than slowing down and checking understanding. A later offer of a summary or callback is helpful, but the required understanding check is missing.",
+      "citation": "",
+      "confidence": 92,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the CA market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}

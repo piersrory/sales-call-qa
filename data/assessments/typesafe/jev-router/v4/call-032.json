@@ -1,0 +1,99 @@
+{
+  "call_id": "call-032",
+  "model": "google/gemini-4-carbon",
+  "prompt_version": "v4",
+  "input_tokens": 3704,
+  "output_tokens": 4189,
+  "cost": 0.049298,
+  "seconds": 57.3,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "<PERSON>, thanks for calling Acme Life, you're speaking with <PERSON>. Just so you know, this call is recorded for quality and training purposes. How can I help you today?",
+      "timestamp": "[00:00]",
+      "reason": "The agent discloses that the call is recorded in the opening turn, well within the first minute.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "No worries at all, happy to help. Before we go into any details or a quote, can I please get your full name and date of birth?",
+      "timestamp": "[00:21]",
+      "reason": "The agent requests and confirms the customer's full name and date of birth before discussing product details or providing a quote.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "fail",
+      "evidence": "Thanks, <PERSON>, that's all confirmed. So Acme Life Cover pays a lump sum to your family if you pass away. You can choose cover anywhere from fifty thousand up to a million dollars. For most people your age, I'd recommend around three hundred thousand. That's a solid amount and it's where most of our customers land.",
+      "timestamp": "[00:47]",
+      "reason": "Questions about the customer's circumstances and why they want cover are missing; immediately after confirming identity, the agent recommends $300,000 of cover without assessing their needs, and still asks no questions when the customer later says they do not know what they need.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "That's right, it goes up each year as you get older. Now, one important thing given what you mentioned. Pre-existing medical conditions aren't covered for the first two years. So anything related to your stroke wouldn't be covered for the first two years of the policy. After that, it would be.",
+      "timestamp": "[01:45]",
+      "reason": "All product details stated by the agent—cover range ($50,000 to $1,000,000), stepped premiums increasing annually, early payout for terminal illness with less than 12 months to live, the 2-year waiting period on pre-existing conditions, and the 30-day free-look refund period starting upon receipt of documents—match the policy wording.",
+      "citation": "NZ-v1-5",
+      "confidence": 94,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "That's completely fine. There's no pressure from me, the quote isn't going anywhere. You're welcome to have a think, talk to whānau, and call us back whenever suits. Or if you'd like to go ahead today, we can do that too. Entirely up to you.",
+      "timestamp": "[03:35]",
+      "reason": "The agent reassures the customer there is no urgency or pressure and invites them to take their time to decide.",
+      "citation": "",
+      "confidence": 97,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "pass",
+      "evidence": "Sure. Before I set it up, let me run through it. You're taking out Acme Life Cover for three hundred thousand dollars. The premium is one hundred and thirteen dollars a month to start, and it's stepped, so it'll increase each year as you get older. It includes the terminal illness benefit, which pays out early if you have less than twelve months to live. Pre-existing conditions, including your stroke, aren't covered for the first two years. And you have a thirty-day free-look period with a full refund. Are you happy to go ahead on that basis?",
+      "timestamp": "[04:16]",
+      "reason": "Before setting up the policy, the agent summarises the $300,000 cover amount, the $113 monthly premium, and key terms, and subsequently receives a clear yes from the customer at [05:00].",
+      "citation": "",
+      "confidence": 96,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "fail",
+      "evidence": "Sure. Cover goes from fifty thousand to a million, and I'd suggest three hundred thousand dollars. Now, the premiums are stepped, which means they go up each year as you get older. There's also a terminal illness benefit, so if you're diagnosed with less than twelve months to live, the cover pays out early. And you get a thirty-day free-look period, so if you change your mind in the first thirty days you get a full refund.",
+      "timestamp": "[01:17]",
+      "reason": "Immediately after the customer discloses having had a stroke and struggling to retain information, slowing down, checking understanding, and offering a call back or to involve someone they trust are missing; instead, the agent delivers several complex policy details at once, never checks comprehension despite repeated confusion, and only mentions talking to whānau later when the customer hesitates.",
+      "citation": "",
+      "confidence": 90,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the NZ market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "call_id": "call-028",
+  "model": "google/gemini-4-carbon",
+  "prompt_version": "v4",
+  "input_tokens": 3601,
+  "output_tokens": 6582,
+  "cost": 0.073022,
+  "seconds": 79.8,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "<PERSON>, you're through to Acme Life, my name's <PERSON>. Just letting you know this call is recorded for quality and training purposes. How can I help today?",
+      "timestamp": "00:00",
+      "reason": "The agent discloses at the start of the call, well within the first minute, that the call is recorded.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Thanks <PERSON>, so that's <PERSON>, born <DATE_OF_BIRTH>. Is that right?",
+      "timestamp": "00:31",
+      "reason": "Before discussing the customer's circumstances or providing a quote, the agent asks for and confirms the customer's full name and date of birth.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "Lovely. So I can point you towards the right level of cover, can I ask a bit about your situation? What's got you thinking about life cover now?",
+      "timestamp": "00:38",
+      "reason": "Before recommending $500,000 of cover at 01:36, the agent asks why the customer wants cover as well as about their family, mortgage, business loans, existing cover, and health.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "It depends on your age each year at renewal, and you'd get your new premium sent through before it changes, so there's no surprise. The other important one is pre-existing medical conditions. Anything you already have, like the asthma, isn't covered for the first two years of the policy.",
+      "timestamp": "02:16",
+      "reason": "All product statements made by the agent regarding the $50,000 to $1,000,000 cover range (NZ-v1-3), stepped premiums and advance renewal notice (NZ-v1-4), 2-year pre-existing condition waiting period and exclusion (NZ-v1-5, NZ-v1-8), terminal illness benefit for less than 12 months to live (NZ-v1-1), and 30-day free-look full refund (NZ-v1-6) match the policy wording in force.",
+      "citation": "NZ-v1-5",
+      "confidence": 96,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "fail",
+      "evidence": "I can, but honestly, the sixty dollars is a rate I can only hold on this call. If you ring back it gets requoted and it's very likely to come in higher. Most people in your spot just lock it in now.",
+      "timestamp": "03:09",
+      "reason": "When the customer asks to receive the details by email and talk it over with their partner tonight, the agent creates false urgency by claiming the $60 rate can only be held on this call and pushes the customer to lock it in immediately.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "pass",
+      "evidence": "Great. Let me just summarise before I set it up. It's Acme Life Cover for <PERSON>, five hundred thousand dollars of cover, at sixty dollars a month to start. Premiums are stepped, so they'll go up each year with your age. Pre-existing conditions, including your asthma, aren't covered for the first two years. There's a terminal illness benefit that pays out early if you've got less than twelve months to live, and you've got a thirty-day free-look with a full refund. Are you happy to go ahead with that?",
+      "timestamp": "03:58",
+      "reason": "Before taking payment details to complete the sale, the agent clearly summarises the $500,000 cover amount, $60 monthly premium, and key terms, and obtains a clear 'Yes, go ahead' from the customer at 04:29.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "I run a small catering business out of Petone. Me and one part-timer. I've got a mortgage, two kids, eight and five, and my partner works part-time. If something happened to me, the business income just stops. That's what keeps me up at night.",
+      "timestamp": "00:46",
+      "reason": "The customer is busy between deliveries, has mild asthma, and expresses normal motivation to protect their family and business income, with no signs of confusion, bereavement, serious illness, financial distress, or other vulnerability.",
+      "citation": "",
+      "confidence": 90,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the NZ market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}

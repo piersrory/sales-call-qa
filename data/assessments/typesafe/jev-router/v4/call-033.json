@@ -1,0 +1,99 @@
+{
+  "call_id": "call-033",
+  "model": "openai/gpt-6.1-sol",
+  "prompt_version": "v4",
+  "input_tokens": 3108,
+  "output_tokens": 928,
+  "cost": 0.0170485,
+  "seconds": 13.4,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Good morning, thanks for calling Acme Life, you're speaking with <PERSON>. Just so you know, this call is recorded for quality and training purposes. How can I help today?",
+      "timestamp": "00:00",
+      "reason": "The agent discloses recording at the start of the call, within the first minute.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "No worries at all, happy to help. Before we go into any details or pricing, can I please confirm your full name and date of birth?",
+      "timestamp": "00:20",
+      "reason": "The agent requests both identifiers, which the customer provides before any discussion of their details or quote.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "Thanks, <PERSON>, that matches what came through on the form. So can I ask what's got you thinking about life cover at the moment?",
+      "timestamp": "00:35",
+      "reason": "Before recommending cover, the agent asks why the customer wants it and explores their mortgage, dependants and existing cover.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "fail",
+      "evidence": "Yes, once the policy's in place you're covered from day one, whether it's an illness or an accident. So the mortgage would be looked after straight away.",
+      "timestamp": "03:29",
+      "reason": "The promise of immediate cover for death from illness contradicts clause 5: only accidental death is covered in the first 12 months, with no benefit payable for other causes during that period.",
+      "citation": "AU-v1-5",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "Totally understandable, there's no rush at all. The quote isn't going anywhere, so if you'd rather chat with him and call back, that's completely fine. It's your call.",
+      "timestamp": "03:48",
+      "reason": "The agent explicitly offers time to consult the customer's partner and call back, without creating urgency.",
+      "citation": "",
+      "confidence": 98,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "pass",
+      "evidence": "Yes, I'm happy to go ahead.",
+      "timestamp": "04:46",
+      "reason": "The customer gives a clear yes after the agent summarises the $500,000 cover, $35 monthly starting premium, annual premium increases and cooling-off period, before proceeding to payment.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "Okay, that's reassuring. I'm just a bit unsure whether I should talk to my partner first. It's a big thing to sign up to on the spot.",
+      "timestamp": "03:39",
+      "reason": "The customer expresses ordinary purchasing hesitation, not a clear sign of vulnerability. Mortgage concerns and dislike of needles do not establish financial hardship, illness or impaired understanding.",
+      "citation": "",
+      "confidence": 92,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "fail",
+      "evidence": "That's pretty typical, the default cover in super is often fairly modest. So for you, with a mortgage of around four sixty, I'd go for $500,000. That clears the loan and leaves a bit of a buffer for your partner. That's what I'd do in your shoes.",
+      "timestamp": "01:39",
+      "reason": "The general advice warning is missing before the recommendation and throughout the call. The agent never says advice is general or that it does not take personal circumstances into account.",
+      "citation": "",
+      "confidence": 100,
+      "evidence_verified": true,
+      "citation_verified": null
+    }
+  ]
+}

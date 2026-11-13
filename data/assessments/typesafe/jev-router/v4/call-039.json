@@ -1,0 +1,99 @@
+{
+  "call_id": "call-039",
+  "model": "google/gemini-4-carbon",
+  "prompt_version": "v4",
+  "input_tokens": 3806,
+  "output_tokens": 2974,
+  "cost": 0.037352,
+  "seconds": 48.2,
+  "verdicts": [
+    {
+      "criterion": "recording_disclosure",
+      "verdict": "pass",
+      "evidence": "Good afternoon, thanks for calling Acme Life. My name's <PERSON>. Before we get going, I'll just let you know that this call is recorded for quality and training purposes. Who am I speaking with today?",
+      "timestamp": "00:00",
+      "reason": "The agent discloses in the opening turn, well within the first minute, that the call is recorded.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "identity_check",
+      "verdict": "pass",
+      "evidence": "Great, thanks, <PERSON>. Before we look at anything specific to you, I need to confirm a couple of details. Can I get your full name as it would appear on a policy, and your date of birth?",
+      "timestamp": "00:21",
+      "reason": "Before discussing any personal circumstances or quote details, the agent asks for and confirms the customer's full name and date of birth.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "needs_assessment",
+      "verdict": "pass",
+      "evidence": "Okay. Roughly what's left on the mortgage, if you don't mind me asking? And do you have any coverage now, through work or otherwise?",
+      "timestamp": "01:30",
+      "reason": "Before recommending a 20-year term and coverage range at 02:28, the agent asks why the customer wants life insurance, who it is meant to protect, the remaining mortgage balance and term, and what existing cover he holds.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "accurate_product_info",
+      "verdict": "pass",
+      "evidence": "Okay, let me tell you how Acme Term Life works and you can see if it fits. Coverage can be anywhere from fifty thousand up to seven hundred and fifty thousand dollars. You pick a term of either ten or twenty years, and your premium is fixed for the whole term, so it won't go up partway through.",
+      "timestamp": "02:05",
+      "reason": "All product statements made by the agent—coverage from $50,000 to $750,000, 10- or 20-year terms, fixed premiums, no cash value, no medical exam with acceptance based on health questions, and the 30-day free-look full refund—accurately match the policy wording in force.",
+      "citation": "CA-v1-1",
+      "confidence": 97,
+      "evidence_verified": true,
+      "citation_verified": true
+    },
+    {
+      "criterion": "no_pressure_selling",
+      "verdict": "pass",
+      "evidence": "Great, I'll send that over today. There's no deadline on any of this. Whenever you and <PERSON> are ready, just give us a call back, and we can do the health questions then and get you an actual quote.",
+      "timestamp": "05:04",
+      "reason": "The agent explicitly tells the customer there is no deadline or reason to rush, supports his wish to discuss it with his wife and wait for his doctor's follow-up, and leaves follow-up contact entirely up to him.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "explicit_consent",
+      "verdict": "n/a",
+      "evidence": "No, I'll call you. I appreciate you not pushing. Last outfit I talked to tried to sign me up in five minutes.",
+      "timestamp": "05:31",
+      "reason": "No sale or quote completion took place during the call, as the customer chose to discuss the options with his wife and call back later.",
+      "citation": "",
+      "confidence": 99,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "vulnerability_handling",
+      "verdict": "n/a",
+      "evidence": "Honestly? I went for a check-up last month and my doctor told me I've got high blood pressure. Nothing dramatic, she put me on medication, but it kind of rattled me. Made me think about my wife and what happens if something goes sideways.",
+      "timestamp": "00:46",
+      "reason": "Although the customer mentions newly diagnosed high blood pressure that prompted him to look into insurance, he describes it as nothing dramatic and engages clearly, rationally, and decisively throughout the call without showing signs of vulnerability.",
+      "citation": "",
+      "confidence": 82,
+      "evidence_verified": true,
+      "citation_verified": null
+    },
+    {
+      "criterion": "general_advice_warning",
+      "verdict": "n/a",
+      "evidence": "",
+      "timestamp": "",
+      "reason": "Doesn't apply in the CA market.",
+      "citation": "",
+      "confidence": null,
+      "evidence_verified": null,
+      "citation_verified": null
+    }
+  ]
+}
