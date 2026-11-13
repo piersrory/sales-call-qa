@@ -184,3 +184,20 @@ It's server-rendered HTML that refreshes itself every 5 seconds, so there's no f
 **Found on the way.**
 - **Enabling sign-in restarted the webhook.** For about a minute it answered 503, so a call ending then would never have been queued. A nightly reconcile against VAPI's call list would catch such a call. Until then, no configuration changes on a demo day.
 - **The demo runs off the laptop.** Testing from a laptop on a corporate network, the gateway reset the Postgres connection and the public IP kept changing. The demo runs entirely in Azure, so neither matters.
+
+## 2026-11-13: Fable 5.2 as a challenger, and any OpenRouter model behind the same interface
+
+**Fable 5.2 against Haiku 5.5 (prompt v4, corrected key).** Fable caught 39 of 40 breaches with no false alarms; Haiku caught 40 with 6. Fable cost $0.11 a call against $0.0018 (61 times), and took 15 seconds against 11. Its miss was call-002's cooling-off timing, which it called "slightly loose… but does not contradict" the wording: the subtle breach the original answer key also missed. Its confidence beat the always-the-hit-rate baseline slightly (Brier 0.019 against 0.020, skill 0.05; Haiku −0.06).
+
+**Cheap first, expensive as a second opinion.** All six of Haiku's false alarms were on `vulnerability_handling` and `no_pressure_selling`, the two rules that need judgement, and Fable raised none there. Taking Fable's verdict only where Haiku flagged one of those two rules (13 calls) gives 40/40 with no false alarms, at about $0.04 a call, on the saved verdicts with no new API calls. The two rules were chosen by looking at these 40 calls, so this is a hypothesis for new calls, not a result. v1's version, Sonnet re-checking every Haiku flag, lost a breach; this asks only about the judgement calls.
+
+**The rubric question didn't go away.** Both models disagree with the key on whether a mild money worry or a recent diagnosis is a vulnerability signal at all. Fable answers "pass" where the key says "n/a", which no longer counts as a false alarm, but it's the same disagreement. Compliance needs to settle it in the rubric.
+
+**OpenRouter adapter.** A model named `vendor/model` goes to OpenRouter (`openrouter.py`) with the same system prompt, the same Pydantic schema, sent as a strict JSON schema with `require_parameters` so only providers that enforce it are used, and `max_tokens`. The reply comes back in the shape the assessor reads from Claude's, so retries, the quote and citation checks and the eval are unchanged. Two things are recorded that Anthropic's API doesn't need: the model that actually answered (TypeSafe's Jev Router picks a model per request) and OpenRouter's reported cost (a router has no fixed price), which the eval uses when a model has no entry in `PRICES`. With real data, sending transcripts through OpenRouter needs the same data-residency check as any supplier.
+
+## 2026-11-13: A nightly check against VAPI's call list
+
+**Problem.** Switching sign-in on restarted the webhook, and for about a minute it answered 503. A call that ended then would never have been queued, and nothing would have noticed.
+
+**Decision.** `uv run reconcile` asks VAPI's API for the voice agent's calls from the last two days (`GET /call`, filtered by assistant). A call that has ended, more than 10 minutes ago, and isn't in `raw_events` is rebuilt as the end-of-call report VAPI would have sent and queued, with `"recovered": "reconcile"` so the audit trail shows it didn't come through the webhook. A test checks that a rebuilt call reads exactly like the same call delivered to the webhook. A call queued meanwhile is left alone, so it's safe to run any time. It runs as a scheduled Container Apps job at 03:00 Sydney, with VAPI's private key from Key Vault.
+

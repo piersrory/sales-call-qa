@@ -95,6 +95,18 @@ The `toolkit/` never names a domain: a new kind of conversation is a new pack fo
 
 These rows use the original answer key, with 38 planted breaches. On the corrected key (below), v4 scores 100% recall (40/40) and 87% precision.
 
+### Champion and challenger (v4, corrected key)
+
+| Run | Recall | Precision | Quotes verified | Brier skill | Cost per call | Seconds per call |
+|---|---|---|---|---|---|---|
+| **Haiku 5.5** | **100%** (40/40, 91–100%) | 87% (40/46, 74–94%) | 95% | −0.06 | **$0.0018** | 11.1 |
+| Fable 5.2 | 98% (39/40, 87–100%) | **100%** (39/39, 91–100%) | 100% | 0.05 | $0.11 | 15.4 |
+| Haiku, with Fable re-judging Haiku's vulnerability and pressure-selling flags | 100% (40/40) | 100% (40/40) | | | about $0.04 | |
+
+The expensive model wasn't simply better. Fable removed all six of Haiku's false alarms, which were all on vulnerability and pressure selling, but missed call-002's cooling-off breach, the subtle one the original answer key also missed. Both models disagree with the key on the same calls about whether a mild money worry counts as vulnerability; Fable says "pass" where the key says "doesn't apply", so it stops counting as a false alarm, but the rubric question is the same. The last row is worked out from the saved verdicts, with no new API calls, and the two rules were chosen by looking at these same 40 calls, so it's a hypothesis to confirm on new calls. Unlike v1's Sonnet re-check of every flag, which lost a breach, it only asks the second model about the two judgement-call rules. Fable 5.2's prices are from Anthropic's release notes (9 Nov 2026).
+
+Any model on OpenRouter can be measured the same way (`uv run assess-calls --model vendor/model`): the same prompt and schema, the same checks and the same report, with the cost OpenRouter reports for each call.
+
 Recall matters most here: a missed breach is the expensive mistake. Precision matters next: too many false alarms and reviewers stop trusting the flags. Costs use Anthropic's list prices as of October 2026.
 
 **How sure these are.** The ranges are 95% Wilson intervals. Haiku's and Sonnet's recall ranges almost completely overlap, so one missed breach in 38 doesn't show Sonnet is worse at catching breaches; the case for Haiku is the tenfold cost difference. Precision from v1 to v2 barely overlaps (47–71% against 69–91%), so that improvement is very likely real. Each rubric item has only four or five planted breaches, where five out of five shows only that recall is at least 57%, so the table below shows where false alarms come from but can't rank the items.
@@ -185,6 +197,8 @@ The quote check earned its keep here too. Redaction had replaced "Doc says it's 
 | Queue in Postgres, assessed by a separate worker | VAPI never waits on a model call, a restart can't lose a call, and the queue's state is one query away, backed up with the data | At-least-once: a call can be assessed twice if a worker dies before committing, so the second save is ignored. Much higher volumes would move the hand-off to a queue service such as Azure Service Bus |
 | Azure Container Apps, Postgres, Key Vault, all in Australia East | The data stays in Australia; secrets reach the apps through a managed identity, never through code or settings | For the demo, the database accepts connections from inside Azure; production would put it on a private network. The trial subscription blocks cloud builds, so the image was cross-built locally; production would build in CI |
 | Microsoft sign-in in front of the results page, with `/call`, `/verdict` and `/webhooks/vapi` left open | The results show transcripts, and an interviewer's Microsoft account isn't in my directory, so a caller sees their own call through a ticket only their phone holds, not by signing in. Azure doesn't document whether its exclusions match exactly or by prefix, so the open paths start no private page's address, and a deployed check confirmed which paths ask for sign-in | The Start a call page is open to anyone with the address, so the voice agent needs limits set in VAPI (call length, and which sites may use the browser key), and the system comes down after the demo |
+| Challenger models through OpenRouter, behind the same interface as Claude | A model from another provider is measured with the same prompt, schema, code checks and eval kit, so swapping provider is a measured decision, not a leap. The model that actually answered and OpenRouter's reported cost are recorded, since a router picks per request | Transcripts then leave Anthropic for OpenRouter and its providers, which with real data needs the same data-residency check as any supplier |
+| A nightly check against VAPI's call list | The webhook can miss a call (a restart, a dropped connection); VAPI keeps every call, so a missed one is rebuilt as its report and queued, marked as recovered | Recovery waits for the next night, so a missed call is late, not lost. It needs VAPI's private key in Key Vault |
 | Raw payload kept untouched, cleaned rows redacted | An audit trail of exactly what arrived, and the ability to reprocess it | `raw_events` holds unredacted text, so it needs tighter access and a retention limit than `calls` |
 | Postgres and hand-written SQL | Raw → cleaned → summary tables, with upserts and window functions | Their platform is Databricks; the mapping is below |
 
@@ -206,7 +220,7 @@ The quote check earned its keep here too. Redaction had replaced "Doc says it's 
 - **"Not covered" still passes.** Only a statement that contradicts the wording is a breach, so an agent who invented a benefit the wording doesn't mention isn't flagged under `accurate_product_info`.
 - **Voice-agent test calls are stored alongside real ones** (the agent ranking excludes them).
 - **The exchange rates are illustrative** (October 2026); a real report would use the rate on the day of sale.
-- **A call can miss the webhook.** Turning sign-in on restarted the webhook, and for about a minute nothing answered. VAPI's retry behaviour isn't checked here, so a call that ended then would never reach the queue. A nightly check against VAPI's list of calls would find and queue it.
+- **A call can miss the webhook.** Turning sign-in on restarted the webhook, and for about a minute nothing answered. VAPI's retry behaviour isn't checked here, so a call that ended then wouldn't reach the queue until the nightly check against VAPI's call list ([reconcile.py](src/sales_call_qa/toolkit/reconcile.py)) found it: late, not lost.
 
 ## What I'd do next with real data
 
@@ -216,7 +230,7 @@ The quote check earned its keep here too. Redaction had replaced "Doc says it's 
 - Confirm the review threshold on new calls, and with enough errors, recalibrate the confidence so its numbers can be read as probabilities.
 - Strengthen redaction with names mentioned during the call and a test set of names from every market, and switch the webhook to HMAC signatures.
 - Run the nightly batch through the Batch API, and put the database on a private network with Entra ID logins instead of a password.
-- Reconcile every night against VAPI's list of calls, so a call that never reached the webhook is still queued (a repeat is ignored, so it's safe to run any time).
+- Test the cheap-then-expensive set-up (Haiku on every call, Fable on Haiku's judgement-call flags) on new calls, since its two rules were chosen from the test set.
 
 ## What I learned
 
@@ -256,6 +270,7 @@ uv run generate-calls             # writes data/calls/, data/labels.csv and data
 
 ```bash
 uv run assess-calls --model claude-haiku-5-5    # skips calls already assessed for this model and prompt
+uv run assess-calls --model typesafe/jev-router # a challenger through OpenRouter (needs OPENROUTER_API_KEY)
 uv run evaluate --version v2                     # the tables above, plus every disagreement
 uv run evaluate --version v3                     # also calibration and the human review table
 uv run evaluate --version v4                     # the wording in force; --labels labels-facts.csv for the original key
@@ -272,6 +287,7 @@ docker exec -i qa-postgres psql -U postgres -c "INSERT INTO fx_rates VALUES ('AU
 
 uv run uvicorn sales_call_qa.toolkit.api:app --port 8001    # the webhook, which queues each call, and the web app
 uv run worker                                               # in another terminal: assesses queued calls
+uv run reconcile --dry-run                                  # VAPI's recent calls the queue is missing (needs VAPI_API_KEY)
 uv run python -m sales_call_qa.toolkit.replay               # in a third: the 40 test calls, through the webhook
 docker exec -i qa-postgres psql -U postgres < sql/breach_rates.sql
 docker exec -i qa-postgres psql -U postgres < sql/checks.sql   # every check should return no rows
@@ -324,6 +340,8 @@ src/sales_call_qa/
 | [toolkit/redact.py](src/sales_call_qa/toolkit/redact.py) | Removes personal data before the model or the cleaned tables see it |
 | [toolkit/api.py](src/sales_call_qa/toolkit/api.py), [pipeline.py](src/sales_call_qa/toolkit/pipeline.py), [vapi.py](src/sales_call_qa/toolkit/vapi.py) | The webhook, which queues each arriving call, and how calls and verdicts are saved (`load-assessments` puts an eval run into the database) |
 | [toolkit/worker.py](src/sales_call_qa/toolkit/worker.py) | The queue worker: claims, assesses, retries, and reclaims calls abandoned by a worker that died |
+| [toolkit/reconcile.py](src/sales_call_qa/toolkit/reconcile.py) | The nightly check against VAPI: queues any finished call the webhook missed |
+| [toolkit/openrouter.py](src/sales_call_qa/toolkit/openrouter.py) | Asks a challenger model on OpenRouter for the same assessment, in the shape the assessor reads from Claude |
 | [toolkit/alerts.py](src/sales_call_qa/toolkit/alerts.py) | The Slack alert |
 | [toolkit/replay.py](src/sales_call_qa/toolkit/replay.py) | Sends the test calls through the webhook in VAPI's format |
 | [toolkit/models.py](src/sales_call_qa/toolkit/models.py) | Settings shared by everything that calls Claude |
@@ -334,4 +352,4 @@ src/sales_call_qa/
 | [packs/life_sales/policies.py](src/sales_call_qa/packs/life_sales/policies.py) | Writes the versioned policy wordings in [policies/](src/sales_call_qa/packs/life_sales/policies/): version 2 changes one figure from 1 Nov 2026 |
 | [sql/](sql/) | The schema, the reporting queries, the data checks, the RAG table, and [migrations/](sql/migrations/) for existing databases |
 | [Dockerfile](Dockerfile) | One image for the webhook, the worker and the MCP server |
-| [tests/](tests/) | 91 tests; none call the API, and the queue tests use a temporary table in the local Postgres |
+| [tests/](tests/) | 104 tests; none call the API, and the queue tests use a temporary table in the local Postgres |
