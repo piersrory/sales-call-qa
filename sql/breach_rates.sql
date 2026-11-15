@@ -1,5 +1,5 @@
 -- Breach rate by market and week, with a rolling 4-week average.
--- One run only: the set-up the evaluation chose (Haiku, prompt v2).
+-- One run only: the live set-up, the champion (Haiku, prompt v4).
 
 WITH per_call AS (
     SELECT c.call_id,
@@ -8,7 +8,7 @@ WITH per_call AS (
            bool_or(a.verdict = 'fail')      AS has_breach
     FROM calls c
     JOIN assessments a USING (call_id)
-    WHERE a.model = 'claude-haiku-5-5' AND a.prompt_version = 'v2'
+    WHERE a.model = 'claude-haiku-5-5' AND a.prompt_version = 'v4'
     GROUP BY c.call_id, c.market, week
 ),
 weekly AS (

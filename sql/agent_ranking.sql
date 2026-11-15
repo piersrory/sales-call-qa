@@ -3,7 +3,7 @@ WITH per_call AS (
     SELECT c.call_id, c.market, c.agent_id, bool_or(a.verdict = 'fail') AS has_breach
     FROM calls c
     JOIN assessments a USING (call_id)
-    WHERE a.model = 'claude-haiku-5-5' AND a.prompt_version = 'v2'
+    WHERE a.model = 'claude-haiku-5-5' AND a.prompt_version = 'v4'
       AND c.agent_id <> 'vapi'  -- the voice agent's demo calls aren't a sales agent
     GROUP BY c.call_id, c.market, c.agent_id
 )

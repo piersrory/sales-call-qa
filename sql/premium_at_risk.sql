@@ -9,6 +9,6 @@ WHERE s.sold
   AND s.call_id IN (
       SELECT call_id FROM assessments
       WHERE verdict = 'fail'
-        AND model = 'claude-haiku-5-5' AND prompt_version = 'v2')
+        AND model = 'claude-haiku-5-5' AND prompt_version = 'v4')
 GROUP BY s.market
 ORDER BY annual_premium_aud DESC;

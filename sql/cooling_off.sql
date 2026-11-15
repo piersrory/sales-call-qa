@@ -3,7 +3,7 @@
 WITH per_call AS (
     SELECT call_id, bool_or(verdict = 'fail') AS has_breach
     FROM assessments
-    WHERE model = 'claude-haiku-5-5' AND prompt_version = 'v2'
+    WHERE model = 'claude-haiku-5-5' AND prompt_version = 'v4'
     GROUP BY call_id
 )
 SELECT p.has_breach,
