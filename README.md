@@ -56,7 +56,7 @@ flowchart LR
 4. **The wording in force** ([references.py](src/sales_call_qa/toolkit/references.py)): the call's start time is turned into the customer's local date (23:30 UTC on 31 Oct is 1 Nov in Sydney), and the assessor is shown every clause of the policy wording in force that day. If a pack's documents were too big for the prompt, it would instead search them with what the agent said.
 5. **Assess** ([assess.py](src/sales_call_qa/toolkit/assess.py)): one Claude call per sales call returns a verdict for each rubric item (pass, fail or n/a), with an exact quote, its timestamp, a one-line reason, a confidence from 0 to 100 and the clause it relied on. Rules that code already knows, such as an Australia-only item, are filled in by code rather than the model.
 6. **Check in code**: every quote must appear in the redacted transcript, and every clause cited must be one the assessor was shown, so a made-up clause or a superseded version is caught. Failures are saved and flagged, not hidden.
-7. **Store and alert**: the run and its eight verdicts go to Postgres in the same transaction that marks the call `assessed`, and any breach is posted to Slack with the agent's quoted words.
+7. **Store and alert**: the run and its eight verdicts go to Postgres in the same transaction that marks the call `assessed`, and any breach is posted to Slack with the agent's quoted words. If `N8N_WEBHOOK_URL` is set, every assessed call is also handed to an n8n workflow, with a shared secret in a header, so the operations team can change who gets told and where it's logged without touching the code. The judgement stays in tested Python; n8n handles the routing.
 8. **Ask and report**: the MCP server ([mcp_server.py](src/sales_call_qa/toolkit/mcp_server.py)) lets an AI assistant search the clauses in force on a date and the assessed calls, read-only. Hand-written SQL ([sql/](sql/)) joins verdicts to sales data.
 9. **Call and see** ([web.py](src/sales_call_qa/toolkit/web.py)): the webhook's app also serves the web app. `/call` starts a call to the voice agent from a phone's browser, and `/qr` shows a QR code for it. `/results` lists every call newest first, with the queue counts, and refreshes itself; a call's page shows each verdict's quote, when it was said, the confidence and the text of the clause it cites, and a quote that isn't word for word in the transcript is shown beside the closest real line. The page and the MCP server share the same read-only queries ([queries.py](src/sales_call_qa/toolkit/queries.py)), so a person and an AI assistant see the same data. Everything shown is escaped, so nothing a caller says can run as code in a reviewer's browser.
 
@@ -257,7 +257,7 @@ Needs Python 3.13, [uv](https://docs.astral.sh/uv/), Docker, and gitleaks (`brew
 
 ```bash
 uv sync
-cp .env.example .env              # add ANTHROPIC_API_KEY, VAPI_WEBHOOK_SECRET, OPENAI_API_KEY (embeddings) and (optional) SLACK_WEBHOOK_URL
+cp .env.example .env              # add ANTHROPIC_API_KEY, VAPI_WEBHOOK_SECRET, OPENAI_API_KEY (embeddings) and (optional) SLACK_WEBHOOK_URL, N8N_WEBHOOK_URL and N8N_WEBHOOK_SECRET
 uv run pre-commit install         # gitleaks blocks any commit containing a secret
 uv run pytest
 ```
@@ -345,7 +345,7 @@ src/sales_call_qa/
 | [toolkit/worker.py](src/sales_call_qa/toolkit/worker.py) | The queue worker: claims, assesses, retries, and reclaims calls abandoned by a worker that died |
 | [toolkit/reconcile.py](src/sales_call_qa/toolkit/reconcile.py) | The nightly check against VAPI: queues any finished call the webhook missed |
 | [toolkit/openrouter.py](src/sales_call_qa/toolkit/openrouter.py) | Asks a challenger model on OpenRouter for the same assessment, in the shape the assessor reads from Claude |
-| [toolkit/alerts.py](src/sales_call_qa/toolkit/alerts.py) | The Slack alert |
+| [toolkit/alerts.py](src/sales_call_qa/toolkit/alerts.py) | The Slack alert, and the optional hand-off to n8n |
 | [toolkit/replay.py](src/sales_call_qa/toolkit/replay.py) | Sends the test calls through the webhook in VAPI's format |
 | [toolkit/models.py](src/sales_call_qa/toolkit/models.py) | Settings shared by everything that calls Claude |
 | [packs/life_sales/\_\_init\_\_.py](src/sales_call_qa/packs/life_sales/__init__.py) | The pack itself: the assessor's domain prompt, which items apply, its documents and each market's time zone |

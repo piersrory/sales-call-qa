@@ -28,7 +28,7 @@ import httpx
 import psycopg
 from dotenv import load_dotenv
 
-from sales_call_qa.toolkit.alerts import alert
+from sales_call_qa.toolkit.alerts import alert, hand_off
 from sales_call_qa.toolkit.assess import assess
 from sales_call_qa.toolkit.pack import REPO_ROOT
 from sales_call_qa.toolkit.pipeline import DATABASE_URL, MODEL, save_assessment, save_call
@@ -127,6 +127,11 @@ async def run(url: str, drain: bool = False) -> None:
                 await alert(record)
             except httpx.HTTPError:
                 log.exception("%s: Slack alert failed", call_id)
+            # Separately, so a Slack outage doesn't stop the hand-off, or the other way round
+            try:
+                await hand_off(record)
+            except httpx.HTTPError:
+                log.exception("%s: n8n hand-off failed", call_id)
 
 
 def main() -> None:

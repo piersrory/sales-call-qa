@@ -1,4 +1,6 @@
-from sales_call_qa.toolkit.alerts import breach_message
+import asyncio
+
+from sales_call_qa.toolkit.alerts import breach_message, hand_off, n8n_request
 from sales_call_qa.toolkit.schemas import AssessmentRecord, CheckedVerdict, Verdict
 
 
@@ -52,3 +54,26 @@ def test_an_unverified_quote_is_marked_in_the_alert():
         record(verdict("recording_disclosure", Verdict.FAIL, verified=False))
     )
     assert "quote not found in the transcript" in message
+
+
+def test_without_an_n8n_url_nothing_is_handed_off(monkeypatch):
+    monkeypatch.delenv("N8N_WEBHOOK_URL", raising=False)
+    assert n8n_request(record(verdict("recording_disclosure", Verdict.FAIL))) is None
+    asyncio.run(hand_off(record()))  # returns without trying to send anything
+
+
+def test_n8n_gets_every_verdict_and_the_secret_in_a_header(monkeypatch):
+    monkeypatch.setenv("N8N_WEBHOOK_URL", "http://localhost:5678/webhook/qa-verdict")
+    monkeypatch.setenv("N8N_WEBHOOK_SECRET", "s3cret")
+    url, headers, body = n8n_request(
+        record(
+            verdict("recording_disclosure", Verdict.FAIL),
+            verdict("identity_check", Verdict.PASS),
+        )
+    )
+    assert url == "http://localhost:5678/webhook/qa-verdict"
+    assert "s3cret" not in url
+    assert headers == {"X-QA-Secret": "s3cret"}
+    assert body["call_id"] == "call-001"
+    # passes go too: deciding what to act on is the workflow's job
+    assert [v["verdict"] for v in body["verdicts"]] == ["fail", "pass"]
