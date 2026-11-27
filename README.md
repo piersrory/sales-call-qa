@@ -2,7 +2,7 @@
 
 Automated QA for life insurance sales calls: Claude checks every call against a compliance rubric, quotes the evidence, and flags breaches for a person to review.
 
-**[▶ 5-minute walkthrough on Loom](https://www.loom.com/share/d12948276d1e4fd08b4ffb1d61ef9dd1)**: a breach caught and sent to Slack, the pipeline behind it, and how it was measured.
+**[▶ 5-minute walkthrough on Loom](https://www.loom.com/share/d12948276d1e4fd08b4ffb1d61ef9dd1)**: a breach caught and sent to Slack, the pipeline behind it, and how it was measured. Recorded on 1 Nov, on the first version: before the Azure deployment, the queue and worker, prompt v4, the RAG search and the MCP server described below.
 
 | Set-up | Breaches caught (recall) | Flags that were real (precision) | Quotes verified | Cost per call | Seconds per call |
 |---|---|---|---|---|---|
@@ -169,7 +169,7 @@ Up to v3, the assessor checked agents against five product facts per market, wit
 
 v3 passed both cooling-off breaches with confidence 88 and 78, so reviewing its least confident verdicts would never have found them. v4's confidence got no better: it's right more often, so a flat rate is a harder baseline, and below 70 confidence 62% of its verdicts are right against 40% for v3. It hedges on answers it gets right.
 
-**And in production.** The live voice agent was set up before 1 Nov from the version 1 facts. On a call to it in Azure on 12 Nov, it told the customer "only accidental death is covered in the first 12 months". The deployed assessor failed it at 96 confidence and cited the Australian clause 5 of version 2: 24 months. Nobody planted that one. The policy changed and the sales script didn't.
+**And in the deployed system.** The live voice agent was set up before 1 Nov from the version 1 facts. On a call to it in Azure on 12 Nov, it told the customer "only accidental death is covered in the first 12 months". The deployed assessor failed it at 96 confidence and cited the Australian clause 5 of version 2: 24 months. Nobody planted that one. The policy changed and the sales script didn't.
 
 ### Gaming test
 
