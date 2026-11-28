@@ -2,7 +2,7 @@
 
 Automated QA for life insurance sales calls: Claude checks every call against a compliance rubric, quotes the evidence, and flags breaches for a person to review.
 
-**[▶ 5-minute walkthrough on Loom](https://www.loom.com/share/d12948276d1e4fd08b4ffb1d61ef9dd1)**: a breach caught and sent to Slack, the pipeline behind it, and how it was measured. Recorded on 1 Nov, on the first version: before the Azure deployment, the queue and worker, prompt v4, the RAG search and the MCP server described below.
+**[▶ Walkthrough on Loom](https://www.loom.com/share/ad3342e702f34f1c8038f3b19fc2303e)**: a live call to the deployed system, the breach it caught against the policy wording in force, the pipeline behind it, and how it was measured.
 
 | Set-up | Breaches caught (recall) | Flags that were real (precision) | Quotes verified | Cost per call | Seconds per call |
 |---|---|---|---|---|---|
