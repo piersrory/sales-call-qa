@@ -203,9 +203,9 @@ The quote check earned its keep here too. Redaction had replaced "Doc says it's 
 | Challenger models through OpenRouter, behind the same interface as Claude | A model from another provider is measured with the same prompt, schema, code checks and eval kit, so swapping provider is a measured decision, not a leap. The model that actually answered and OpenRouter's reported cost are recorded, since a router picks per request | Transcripts then leave Anthropic for OpenRouter and its providers, which with real data needs the same data-residency check as any supplier |
 | A nightly check against VAPI's call list | The webhook can miss a call (a restart, a dropped connection); VAPI keeps every call, so a missed one is rebuilt as its report and queued, marked as recovered | Recovery waits for the next night, so a missed call is late, not lost. It needs VAPI's private key in Key Vault |
 | Raw payload kept untouched, cleaned rows redacted | An audit trail of exactly what arrived, and the ability to reprocess it | `raw_events` holds unredacted text, so it needs tighter access and a retention limit than `calls` |
-| Postgres and hand-written SQL | Raw → cleaned → summary tables, with upserts and window functions | Their platform is Databricks; the mapping is below |
+| Postgres and hand-written SQL | Raw → cleaned → summary tables, with upserts and window functions | A team already on a data platform such as Databricks would want the same layers there; the mapping is below |
 
-## How this maps to Databricks and n8n
+## If it ran on Databricks and n8n
 
 - `raw_events` → `calls` → the SQL summaries are the bronze, silver and gold layers.
 - Postgres `INSERT … ON CONFLICT` is the same idea as Delta's `MERGE`.
